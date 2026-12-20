@@ -21,7 +21,7 @@ from pathlib import Path
 FIELDS = [
     "date_received", "origin", "mailbox", "name", "email", "company", "website", "source",
     "service", "summary", "budget", "timeline", "score", "status", "step", "last_contacted",
-    "times_offered", "call_date", "event_id", "thread", "notes",
+    "proposed_time", "call_date", "event_id", "thread", "notes",
 ]
 ORIGINS = {"inbound", "outbound"}
 SCORES = {"", "hot", "warm", "cold", "spam"}

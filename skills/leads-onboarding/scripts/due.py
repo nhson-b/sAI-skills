@@ -4,7 +4,7 @@ Usage (from the project root):
     python .claude/skills/leads-onboarding/scripts/due.py
     python .claude/skills/leads-onboarding/scripts/due.py --today 2027-01-15 --dir path/to/leads
 
-Follow-ups for status "replied" or "times_offered": step 2 after 1 day, step 3 after
+Follow-ups for status "replied" or "time_asked": step 2 after 1 day, step 3 after
 3 days, step 4 after 7 days; 7 days after step 4 the lead closes as lost.
 Calls: status "call_booked" with a call_date today or tomorrow.
 """
@@ -17,7 +17,7 @@ from datetime import date, timedelta
 from pathlib import Path
 
 GAP_AFTER_STEP = {1: 1, 2: 3, 3: 7}
-OPEN = {"replied", "times_offered"}
+OPEN = {"replied", "time_asked"}
 
 
 def main() -> int:

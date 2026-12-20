@@ -1,39 +1,42 @@
 # Booking the call
 
-Goal: the lead picks a time, and the call is in both calendars with a meeting link. This is the last step.
+Goal: the lead says when they're free, and the call is in both calendars with a meeting link. This is the last step.
 
-Needs the Google Calendar connector for the calendar in `leads/profile.md`. Without it: write `[two times]` in a draft and tell the user to connect the calendar. Never send a booking link: the lead talks to a person, not a scheduling page.
+Don't offer times from the calendar. Ask the lead for theirs.
 
-## 1. Find free times
-- Look in the profile's calendar for free slots of `call_length` (plus `buffer`), inside `call_hours`, from `min_notice` ahead up to `days_ahead`.
-- Use the calendar tool's free-time suggestion if it has one; otherwise list events and find the gaps.
-- Pick two slots on different days, at sensible hours in the lead's time zone (guess it from their country or signature; say which zone in the email).
-- Don't hold slots on the calendar. Re-check before booking instead.
+## 1. Ask for their time
+In the reply, ask in one or two lines, in plain words:
+- Would a 30-minute or a 1-hour call suit them?
+- Which days and times are they free in the next week or two? Their time zone, if it isn't clear.
 
-## 2. Offer them
-In the reply: the two times, written in the lead's time zone, for example "Tue 14 Jan, 10:00 or Thu 16 Jan, 14:30 (UK time)". Then ask for their view: "Does either work, or is there a time that suits you better?" Their answer decides the next step (section 3).
-Set `status` = `times_offered`, `times_offered` = both slots in ISO format (`2027-01-14T10:00+00:00; 2027-01-16T14:30+00:00`).
+For example: "Would a 30-minute or 1-hour call work better for you? Let me know a few days and times you're free in the next week or two, and I'll send an invite."
 
-## 3. Book when they pick
-When the lead picks one of the times, or proposes their own:
-1. Check the calendar again. Still free: book it. Taken: apologise, offer two new times.
-2. Their own time outside `call_hours` or too soon: offer the two nearest free slots instead.
+Set `status` = `time_asked`.
+
+## 2. Book when they answer
+When the lead gives a time (or a few):
+1. Take the first time they gave, at the length they chose (no choice: `call_length` from the profile).
+2. Read the profile's calendar for that slot (needs the Google Calendar connector).
+   - Nothing booked there: book it.
+   - Something already there: don't book. Put it at the top of the report for the user ("Priya asked for Tue 10:00; your calendar has X then: book anyway, or ask for another time?") and draft a reply asking for another time.
+   - A vague answer ("next week sometime"): reply asking for one or two specific times.
 3. Create the event in the profile's calendar:
    - Title: `<business> x <company>: intro call`
-   - Time: the picked slot, `call_length` long.
+   - Time: the slot they gave, in their time zone, at the length they chose.
    - Guests: the lead's email (plus anyone they named). Our side: the profile's call owner.
    - Video link: Google Meet (or the profile's `meeting_link`).
    - Description: one-line summary of what they want, and the prep notes below.
    - Send invitations to guests.
-4. Reply in the thread: confirm the time in their time zone, say an invite is on its way, one line on what the call covers.
-5. Update the row: `status` = `call_booked`, `call_date` = the start (ISO), `event_id` = the event's id, `last_contacted` = today.
+4. Reply in the thread: confirm the time in their time zone and say an invite is on its way.
+5. Update the row: `status` = `call_booked`, `call_date` = the start (ISO), `event_id` = the event's id, `proposed_time` = what they wrote, `last_contacted` = today.
 
 `reply_mode: draft`: don't create the event yet. Put "ready to book" at the top of the report with the slot, the guest and the draft confirmation. Book it when the user says go.
+No calendar connector: draft the confirmation, list the slot in the report, and ask the user to add it to their calendar or connect Google Calendar.
 
-## 4. Prep note (in the report, and the event description)
+## 3. Prep note (in the report, and the event description)
 Who, company, origin (inbound or outbound signal), what they want, what we know, 3 questions to ask.
 
 ## Changes
-- They ask to move it: find two new free times, offer them, then update the same event (don't create a second one).
+- They ask to move it: ask for their new time, then update the same event (don't create a second one).
 - They cancel: cancel the event, `status` = `nurture` or `lost` with the reason in `notes`.
 - The call is tomorrow: the prep note goes in the report. The calendar sends reminders; no extra email.

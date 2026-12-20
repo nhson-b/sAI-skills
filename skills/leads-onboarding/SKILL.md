@@ -1,6 +1,6 @@
 ---
 name: leads-onboarding
-description: Take every interested lead from first reply to a booked call in Google Calendar. Picks up positive replies handed over by email-outbound and new inquiries that arrive on their own (contact forms, inbox), replies fast, qualifies, follows up, offers real free times from the calendar, and books the call with an invite when the lead picks one. Use when the user mentions a lead replied, new inquiries, inbound leads, qualifying, follow-ups with interested leads, booking a call, scheduling a meeting with a lead, or putting lead handling on autopilot. On first use it runs setup, which ends by asking about scheduled tasks.
+description: Take every interested lead from first reply to a booked call in Google Calendar. Picks up positive replies handed over by email-outbound and new inquiries that arrive on their own (contact forms, inbox), replies fast, qualifies, follows up, asks when they're free for a 30-minute or 1-hour call, and books it in Google Calendar with an invite when they answer. Use when the user mentions a lead replied, new inquiries, inbound leads, qualifying, follow-ups with interested leads, booking a call, scheduling a meeting with a lead, or putting lead handling on autopilot. On first use it runs setup, which ends by asking about scheduled tasks.
 ---
 
 # Leads onboarding
@@ -12,7 +12,7 @@ The workflow:
    - **Outbound**: the `email-outbound` skill hands over every lead that replies with interest or a question (see "Handoff from email-outbound").
    - **Inbound**: new inquiries that arrive on their own, found with `inbox_query`.
 2. **Reply and qualify** fast, in the same thread. Follow up if they go quiet. See `references/handle-leads.md`.
-3. **Book the call**: offer two real free times from Google Calendar; when they pick one, create the event and invite them. The workflow ends at `call_booked`. See `references/booking.md`.
+3. **Book the call**: ask the lead when they're free for a 30-minute or 1-hour call; when they say, create the event in Google Calendar and invite them. The workflow ends at `call_booked`. See `references/booking.md`.
 
 ## Where things live (in the user's project)
 
@@ -40,6 +40,6 @@ When `email-outbound` finds a positive reply or an information request, and this
 - Speed wins: a lead answered within an hour converts far better than one answered the next day. Leads come first in every run.
 - Never invent prices, availability, results or promises. Use only what `leads/profile.md` and the calendar say.
 - `reply_mode` decides if replies are sent and calls booked on their own, or drafted for a person. Pricing, complaints, legal and anything unusual are always drafts.
-- Times offered must come from the live calendar, checked again right before booking.
+- Never offer times from the calendar: ask the lead for theirs. Check the calendar for a clash before booking.
 - Reply in the thread and mailbox the lead used. Never switch a lead to another address.
 - Lead data stays in the user's project. Keep that repo private.

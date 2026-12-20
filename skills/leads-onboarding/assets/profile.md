@@ -29,11 +29,7 @@ Filled in during setup. Every step reads this file.
 
 ## Calls
 - calendar: {{calendar id or owner's email}} (connector: {{Google Calendar connector name, or "not connected"}})
-- call_length: 30 minutes
-- buffer: 15 minutes
-- call_hours: {{e.g. Mon to Fri 10:00 to 16:30}}
-- days_ahead: 7 business days
-- min_notice: 24 hours
+- call_length: 30 minutes (default when the lead doesn't choose; they can pick 30 or 60)
 - meeting_link: Google Meet
 
 ## Schedule

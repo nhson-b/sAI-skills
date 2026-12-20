@@ -37,7 +37,7 @@ If `.claude/skills/leads-onboarding/` exists and `leads/profile.md` is set up, a
 2. Run `python .claude/skills/leads-onboarding/scripts/add_lead.py <file.json>`.
 3. Set this lead's `status` = `replied` and add "handed to leads-onboarding" to `notes`. Never email it again from here.
 4. In the report: "handed over" with the name, so the user knows where it went.
-- Offer two times taken only from the user's real calendar, and ask if either works or what suits them better. No booking links. No calendar access: write `[two times]`.
+- Ask when they're free for a 30-minute or 1-hour call. Don't offer times or booking links.
 - On a booked call: `call_booked`.
 
 ## 2. Find who is due

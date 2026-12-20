@@ -24,11 +24,10 @@ Explain the two modes, then ask:
 Ask: business hours and time zone, public prices (or none), voice (reuse it if already written).
 
 ## 5. Calendar and calls
-Explain: the last step books the call straight into Google Calendar, so the Google Calendar connector must be connected for the calendar the calls go in.
+Explain: replies ask the lead when they're free for a 30-minute or 1-hour call. When they answer, the call goes straight into Google Calendar, so the Google Calendar connector must be connected for the calendar the calls go in.
 Ask:
 - Which calendar (usually the call owner's main calendar).
-- Call length (default 30 minutes) and buffer between meetings (default 15).
-- Call hours (default the business hours) and how far ahead to offer (default the next 2 to 7 business days, at least 24 hours' notice).
+- Default call length when the lead doesn't choose (30 minutes).
 - Video link: Google Meet (default) or a fixed link.
 
 ## 6. Scheduled tasks (always ask)

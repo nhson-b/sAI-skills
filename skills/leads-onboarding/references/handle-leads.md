@@ -5,7 +5,7 @@ Goal: every interested lead gets a fast, specific reply, a fair score, and a cle
 ## 1. Collect
 - **From outbound**: rows already in `leads/pipeline.csv` with `origin: outbound` and `status: new` (handed over by `email-outbound`).
 - **Inbound**: search the inquiry inbox with `inbox_query` from `leads/profile.md`, since the last run. Also take anything the user pasted. Save new ones with `scripts/add_lead.py` (`origin: inbound`). It skips duplicates (same email and thread).
-- **Replies**: for every open lead (`replied`, `times_offered`), check its `mailbox` for new messages in its `thread` since `last_contacted`.
+- **Replies**: for every open lead (`replied`, `time_asked`), check its `mailbox` for new messages in its `thread` since `last_contacted`.
 - Skip newsletters, vendors pitching the business, job applicants, and existing clients (list those in the report).
 
 ## 2. Qualify
@@ -22,8 +22,8 @@ Aim for under an hour, in business hours.
 
 | Score | Reply |
 |---|---|
-| hot | Thank them for something specific. Confirm you can help. Offer two times and ask if either works or what suits them better (`booking.md`). One question to prep the call. |
-| warm | Specific thanks. Ask the 2 or 3 questions that decide fit (need, timeline, budget range). Offer two times as an option. |
+| hot | Thank them for something specific. Confirm you can help. Ask if a 30-minute or 1-hour call suits them and when they're free (`booking.md`). One question to prep the call. |
+| warm | Specific thanks. Ask the 2 or 3 questions that decide fit (need, timeline, budget range). Say you're happy to talk when they're ready. |
 | cold | Honest and kind: what you do and don't do. Leave the door open. Always a draft. |
 
 Every reply:
@@ -34,7 +34,7 @@ Every reply:
 
 Where drafts go: a Gmail draft in the lead's `mailbox` (its connector) if connected, else `leads/drafts/YYYY-MM-DD-<name>.md`.
 - Drafted, not sent: `status` = `drafted`.
-- Sent (by you, or by the user: check that mailbox's Sent mail, or the user says so): `status` = `replied` (or `times_offered` if it offered times), `step` = `1`, `last_contacted` = the send date.
+- Sent (by you, or by the user: check that mailbox's Sent mail, or the user says so): `status` = `replied` (or `time_asked` if it asked for their time), `step` = `1`, `last_contacted` = the send date.
 
 ## 4. Follow up
 ```
@@ -43,7 +43,7 @@ python .claude/skills/leads-onboarding/scripts/due.py
 
 | Step | Days after the last message | Angle |
 |---|---|---|
-| 2 | 1 | Short nudge, the two times again (re-checked) or two new ones |
+| 2 | 1 | Short nudge: still keen to talk? A 30-minute or 1-hour call, whenever suits them |
 | 3 | 3 | Answer the question they're most likely stuck on (process, timing, price range if public) |
 | 4 | 7 | Close the loop: "Should I close this for now?" |
 
@@ -58,5 +58,5 @@ python .claude/skills/leads-onboarding/scripts/add_lead.py <file.json>
 Fields: `name`, `email` (required), `origin` (`inbound` or `outbound`), `mailbox`, `thread`, `company`, `website`, `source`, `service`, `summary`, `budget`, `timeline`, `score`, `notes`.
 
 ## Statuses
-`new` > `drafted` > `replied` > `times_offered` > `call_booked`. Closed: `lost`, `not_a_fit`, `spam`, `nurture` (date to check back in `notes`).
+`new` > `drafted` > `replied` > `time_asked` > `call_booked`. Closed: `lost`, `not_a_fit`, `spam`, `nurture` (date to check back in `notes`).
 After the call the user may set `won` or `lost`; this skill's job ends at `call_booked`.
