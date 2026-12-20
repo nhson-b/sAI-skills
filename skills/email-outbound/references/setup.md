@@ -50,13 +50,13 @@ Ask first: "Do you have your own domain to send from, or should we start with a 
 - Follow `domain-setup.md`: pick a secondary domain, set up a Google Workspace mailbox on it, add SPF, DKIM and DMARC, then run `scripts/check_domain.py <domain>` until every line says OK.
 - Connect the mailbox to Claude as a Gmail connector.
 - Set `mailbox_type: domain` and `domain`.
-- Don't set `status: on` until the domain check passes.
+- Nothing sends until the domain check passes (`sending-rules.md`).
 
 Both options:
 - New mailboxes warm up: 2 a day for two weeks, then 5, then 10 (see `sending-rules.md`).
 - Ask: sending address, connector name, sender first name, postal address (or none yet), countries to email, warm-up start date (today if new).
 - Pick `send_countries` with `sending-rules.md` "Countries": with no postal address, leave out the US and Canada.
-- Fill `outbound/sending.md`. Leave `status: off` until the user says go, then set `status: on`.
+- Fill `outbound/sending.md`. `status` is `on` by default: sending starts as soon as every field is filled and the connector is there. Tell the user that, and that `status: off` pauses it.
 
 ## 7. Scheduled tasks (always ask)
 Ask: "Do you want this to run on its own every day?" Explain the two tasks:
@@ -81,4 +81,4 @@ If yes:
 If no: write "Schedule: run by hand" in `outbound/sending.md`. Remind them they can say "schedule outbound" later.
 
 ## 8. Wrap up
-Show the filled files for a quick check. List what's still missing (for example the connector, or `status: off`) and the next run time.
+Show the filled files for a quick check. List what's still missing (for example the connector or an empty field: sending waits for it) and the next run time.

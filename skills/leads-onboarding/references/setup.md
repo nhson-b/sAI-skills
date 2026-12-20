@@ -19,8 +19,8 @@ Ask: business name, services (with a typical price range or "on request"), who t
 
 ## 4. Replies
 Explain the two modes, then ask:
-- `draft` (default): every reply and booking waits for a person. Safe start.
-- `send`: hot and warm replies, follow-ups and bookings happen on their own. Pricing, complaints and anything unusual stay drafts.
+- `send` (default): replies, nudges and bookings go out on their own. Pricing, complaints and anything unusual stay drafts for a person.
+- `draft`: every reply and booking waits for a person. Pick it if the user wants to check each one first.
 Ask: business hours and time zone, public prices (or none), voice (reuse it if already written).
 
 ## 5. Calendar and calls

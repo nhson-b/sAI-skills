@@ -2,7 +2,7 @@
 
 Rules: `.claude/skills/email-outbound/references/sending-rules.md`.
 
-status: off
+status: on
 mailbox_type: {{gmail or domain}}
 domain: {{sending domain, empty for gmail}}
 from_account: {{dedicated sending address}}
