@@ -28,7 +28,7 @@ When the lead gives a time (or a few):
    - Description: one-line summary of what they want, and the prep notes below.
    - Send invitations to guests.
 4. Reply in the thread: confirm the time in their time zone and say an invite is on its way.
-5. Update the row: `status` = `call_booked`, `call_date` = the start (ISO), `event_id` = the event's id, `proposed_time` = what they wrote, `last_contacted` = today.
+5. Update the lead's row in `outbound/leads.csv`: `status` = `call_booked`, `call_date` = the start (ISO), `event_id` = the event's id, `last_contacted` = today. Add what they wrote about times to `notes`.
 
 `reply_mode: draft`: don't create the event yet. Put "ready to book" at the top of the report with the slot, the guest and the draft confirmation. Book it when the user says go.
 No calendar connector: draft the confirmation, list the slot in the report, and ask the user to add it to their calendar or connect Google Calendar.

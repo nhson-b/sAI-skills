@@ -22,21 +22,20 @@ Classify each and act:
 
 | Reply | Action |
 |---|---|
-| Positive, or asks for info | `replied`. If `leads-onboarding` is installed: hand over (see below) and stop. Otherwise draft an answer as a Gmail draft, top of the report. Goal: the first call. |
+| Positive, or asks for info | If `leads-onboarding` is installed: `interested` (see below). Otherwise `replied`, and draft an answer as a Gmail draft, top of the report. Goal: the first call. |
 | Objection or "not now" | `replied`. Draft a short, respectful answer. Note any "check back" date in `notes`. |
 | Referral to someone else | `replied`. Draft a thank-you, add the new person as a lead if their email is public. |
 | Clear no | `not_a_fit`. No answer needed. |
 | Unsubscribe or "stop" | `do_not_contact`. Never email again. |
 | Out of office | Don't stop. Note the return date in `notes`, wait until then. |
 
-- Never send a reply to a prospect on your own. Drafts only (or hand over to `leads-onboarding`, which follows its own reply rules).
+- Never send a reply to a prospect on your own. Drafts only (or mark them `interested` for `leads-onboarding`, which follows its own reply rules).
 
 ### Hand over to leads-onboarding
-If `.claude/skills/leads-onboarding/` exists and `leads/profile.md` is set up, a positive reply or information request goes there instead of a draft here:
-1. Write the lead to a scratch JSON file: `name`, `email`, `company`, `website`, `origin: outbound`, `mailbox` = `from_account`, `thread` = the Gmail thread id, `summary` = one line of what they said, `notes` = "signal: <signal_type>, <signal>; campaign <campaign>".
-2. Run `python .claude/skills/leads-onboarding/scripts/add_lead.py <file.json>`.
-3. Set this lead's `status` = `replied` and add "handed to leads-onboarding" to `notes`. Never email it again from here.
-4. In the report: "handed over" with the name, so the user knows where it went.
+If `.claude/skills/leads-onboarding/` exists and `leads/profile.md` is set up, a positive reply or information request is handed over in the same row of `outbound/leads.csv`, no copy:
+1. `status` = `interested`, `thread` = the Gmail thread id, and add one line of what they said to `notes`.
+2. That's all. From here `leads-onboarding` owns the row: it replies, asks for their time and books the call. This skill never emails an `interested`, `time_asked` or `call_booked` lead.
+3. In the report: "interested, handed over" with the name.
 - Ask when they're free for a 30-minute or 1-hour call. Don't offer times or booking links.
 - On a booked call: `call_booked`.
 

@@ -43,6 +43,10 @@ FIELDS = [
     "campaign",
     "step",
     "last_contacted",
+    "origin",
+    "thread",
+    "call_date",
+    "event_id",
     "notes",
 ]
 REQUIRED = ["score", "company", "website", "signal_type", "signal", "signal_url"]
@@ -126,6 +130,7 @@ def main() -> int:
             score=row["score"].lower(),
             confidence=row["confidence"].lower(),
             status=row["status"] or "new",
+            origin=row["origin"] or "outbound",
         )
         added.append(row)
 

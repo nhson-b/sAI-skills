@@ -86,5 +86,6 @@ It dedupes by website domain, sets `date_found` and `status: new`, and appends t
 - Signal types that found nothing, so the queries can improve.
 
 ## Status values
-`new` > `drafted` > `contacted` > `replied` > `call_booked` > `won` / `lost` / `not_a_fit` / `do_not_contact`.
+`new` > `drafted` > `contacted` > `replied` (any reply) or `interested` (wants to talk) > `time_asked` > `call_booked` > `won` / `lost` / `not_a_fit` / `do_not_contact`.
+`interested`, `time_asked` and `call_booked` are worked by `leads-onboarding` in this same table. `origin` is `outbound` here, `inbound` for leads who emailed first.
 `hold`: drafted but not sendable yet (country not in `send_countries`).

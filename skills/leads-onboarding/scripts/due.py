@@ -1,12 +1,13 @@
-"""List what needs doing: leads not answered yet, drafts not sent, follow-ups due, and calls coming up.
+"""List what needs doing in the shared leads table: interested leads to answer, nudges due, and calls coming up.
 
 Usage (from the project root):
     python .claude/skills/leads-onboarding/scripts/due.py
-    python .claude/skills/leads-onboarding/scripts/due.py --today 2027-01-15 --dir path/to/leads
+    python .claude/skills/leads-onboarding/scripts/due.py --today 2027-01-15 --csv path/to/leads.csv
 
-Follow-ups for status "replied" or "time_asked": step 2 after 1 day, step 3 after
-3 days, step 4 after 7 days; 7 days after step 4 the lead closes as lost.
-Calls: status "call_booked" with a call_date today or tomorrow.
+Reads outbound/leads.csv. "interested": needs a reply (or its drafted reply sent).
+Nudges for "time_asked": step 2 after 1 day, step 3 after 3 days, step 4 after
+7 days; 7 days after step 4 the lead closes as lost.
+Calls: "call_booked" with a call_date today or tomorrow.
 """
 
 import argparse
@@ -17,29 +18,30 @@ from datetime import date, timedelta
 from pathlib import Path
 
 GAP_AFTER_STEP = {1: 1, 2: 3, 3: 7}
-OPEN = {"replied", "time_asked"}
+OPEN = {"time_asked"}
 
 
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
-    parser.add_argument("--dir", default="leads")
+    parser.add_argument("--csv", default="outbound/leads.csv", help="the shared leads table")
     parser.add_argument("--today", default=date.today().isoformat(), help="YYYY-MM-DD")
     args = parser.parse_args()
     today = date.fromisoformat(args.today)
-    csv_path = Path(args.dir) / "pipeline.csv"
+    csv_path = Path(args.csv)
     if not csv_path.exists():
-        print(f"No pipeline at {csv_path}. Run setup first.")
+        print(f"No leads table at {csv_path}. Run setup first.")
         return 1
 
     new, drafted, due, closing, calls, problems = [], [], [], [], [], []
     with csv_path.open(newline="", encoding="utf-8") as f:
         for r in csv.DictReader(f):
-            who = f"{r['name']} ({r.get('company') or r['email']}, {r.get('origin') or 'inbound'})"
+            who = f"{r.get('contact_name') or '?'} ({r.get('company') or r.get('contact_email')}, {r.get('origin') or 'outbound'})"
             status = r.get("status", "")
-            if status == "new":
-                new.append((r.get("score") or "unscored", r["date_received"], who))
-            elif status == "drafted":
-                drafted.append((r.get("score") or "unscored", who))
+            if status == "interested":
+                if "reply drafted" in r.get("notes", ""):
+                    drafted.append((r.get("score") or "unscored", who))
+                else:
+                    new.append((r.get("score") or "unscored", r.get("last_contacted") or r.get("date_found", ""), who))
             elif status == "call_booked":
                 m = re.search(r"\d{4}-\d{2}-\d{2}", r.get("call_date", ""))
                 if m and today <= date.fromisoformat(m.group()) <= today + timedelta(days=1):
@@ -58,11 +60,11 @@ def main() -> int:
                 elif step >= 1 and days >= GAP_AFTER_STEP[step]:
                     due.append((step + 1, days, status, who))
 
-    print(f"Calls today/tomorrow {len(calls)} | new {len(new)} | drafts not sent {len(drafted)} | follow-ups due {len(due)} | to close {len(closing)}")
+    print(f"Calls today/tomorrow {len(calls)} | interested, no reply yet {len(new)} | drafts not sent {len(drafted)} | follow-ups due {len(due)} | to close {len(closing)}")
     for when, who in sorted(calls):
         print(f"  CALL {when} | {who}: prep note needed")
-    for score, received, who in sorted(new):
-        print(f"  NEW [{score}] {who}, received {received}")
+    for score, _, who in sorted(new):
+        print(f"  INTERESTED [{score}] {who}: reply and ask for their time")
     for score, who in sorted(drafted):
         print(f"  DRAFT waiting to be sent [{score}] {who}")
     for step, days, status, who in sorted(due):
