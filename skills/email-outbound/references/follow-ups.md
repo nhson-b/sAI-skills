@@ -22,14 +22,21 @@ Classify each and act:
 
 | Reply | Action |
 |---|---|
-| Positive, or asks for info | `replied`. Draft an answer as a Gmail draft, top of the report. Goal: the first call. |
+| Positive, or asks for info | `replied`. If `leads-onboarding` is installed: hand over (see below) and stop. Otherwise draft an answer as a Gmail draft, top of the report. Goal: the first call. |
 | Objection or "not now" | `replied`. Draft a short, respectful answer. Note any "check back" date in `notes`. |
 | Referral to someone else | `replied`. Draft a thank-you, add the new person as a lead if their email is public. |
 | Clear no | `not_a_fit`. No answer needed. |
 | Unsubscribe or "stop" | `do_not_contact`. Never email again. |
 | Out of office | Don't stop. Note the return date in `notes`, wait until then. |
 
-- Never send a reply to a prospect on your own. Drafts only.
+- Never send a reply to a prospect on your own. Drafts only (or hand over to `leads-onboarding`, which follows its own reply rules).
+
+### Hand over to leads-onboarding
+If `.claude/skills/leads-onboarding/` exists and `leads/profile.md` is set up, a positive reply or information request goes there instead of a draft here:
+1. Write the lead to a scratch JSON file: `name`, `email`, `company`, `website`, `origin: outbound`, `mailbox` = `from_account`, `thread` = the Gmail thread id, `summary` = one line of what they said, `notes` = "signal: <signal_type>, <signal>; campaign <campaign>".
+2. Run `python .claude/skills/leads-onboarding/scripts/add_lead.py <file.json>`.
+3. Set this lead's `status` = `replied` and add "handed to leads-onboarding" to `notes`. Never email it again from here.
+4. In the report: "handed over" with the name, so the user knows where it went.
 - Times and booking links in drafts only from the user's real calendar or booking page. Otherwise write `[two times]` and `[booking link]`.
 - On a booked call: `call_booked`.
 

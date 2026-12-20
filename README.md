@@ -8,7 +8,7 @@ One folder per skill. Every skill works with Claude (Claude Code, Claude apps, t
 | Skill | What it does |
 |---|---|
 | [email-outbound](skills/email-outbound/) | B2B cold email end to end: find leads with buying signals, write first emails, send follow-ups, stop on reply, run on a schedule. |
-| [client-onboarding](skills/client-onboarding/) | Inbound leads to onboarded clients: fast replies, qualifying, booking calls, follow-ups, then welcome, intake, safe access, kickoff and a 30-day plan. |
+| [leads-onboarding](skills/leads-onboarding/) | Interested leads to a booked call: takes positive replies from email-outbound and new inquiries, replies fast, qualifies, follows up, offers free times from Google Calendar and books the call. |
 
 The full list lives in [`skills/README.md`](skills/README.md).
 

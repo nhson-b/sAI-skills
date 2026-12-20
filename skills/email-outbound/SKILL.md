@@ -11,6 +11,7 @@ Three stages share one pipeline file:
 1. **Find leads**: companies that fit the ideal client and show a hot signal now. See `references/find-leads.md`.
 2. **First emails**: one personalized email per lead, one campaign per signal. See `references/first-emails.md`.
 3. **Follow-ups**: check replies first, then send day 3, 7, 14 and 21+ steps. Stop on any reply. See `references/follow-ups.md`.
+4. **Handoff**: a lead that replies with interest goes to the `leads-onboarding` skill if it's installed, which takes it to a booked call.
 
 Sending rules, the warm-up ramp and compliance live in `references/sending-rules.md`. Every stage follows them.
 Two ways to send, chosen in setup: a free Gmail (no domain needed), or a mailbox on the user's own domain (`references/domain-setup.md`, checked with `scripts/check_domain.py`).
