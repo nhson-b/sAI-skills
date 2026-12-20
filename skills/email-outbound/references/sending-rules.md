@@ -1,0 +1,51 @@
+# Sending rules
+
+Every stage that sends follows these. `outbound/sending.md` holds the settings.
+
+## The switch
+Send only if `status: on` and these are filled: `from_account`, `gmail_connector`, `sender_name`, `send_countries`, `opt_out_line`, `warmup_start`. `postal_address` may be empty (see Countries).
+Otherwise: draft, don't send, and say what's missing.
+
+## Ramp (warm-up)
+Today's cap comes from days since `warmup_start`:
+
+| Step | Days since `warmup_start` | Emails per day |
+|---|---|---|
+| 1 | 0 to 13 | 2 |
+| 2 | 14 to 20 | 5 |
+| 3 | 21 and later | 10 |
+
+- Count today's sends: leads with `last_contacted` = today.
+- Follow-ups go first. New emails fill what's left.
+- On the first day of a new step, check before sending: search the mailbox for bounces (`from:mailer-daemon newer_than:7d`) and Gmail warnings. Bounces under 2% of the last 7 days' sends and no warning: move up. Otherwise stay on the previous cap, report it, recheck tomorrow.
+- 10 a day is the ceiling per mailbox. More volume means more mailboxes on a secondary domain, each with its own ramp.
+
+## Every send
+- Only from `from_account`, through `gmail_connector`. Never any other connected mailbox.
+- Plain text. No links, images or attachments. No open or click tracking.
+- At least 2 minutes between sends.
+- One contact per company. Never the same step twice.
+- Ends with `sender_name` (two lines), `opt_out_line`, and `postal_address` if set.
+- After each send, update the lead row and log `Sent:` under the draft.
+
+## Never send to
+- A lead whose `country` isn't in `send_countries`.
+- Status `hold`, `replied`, `do_not_contact`, `not_a_fit`, `lost`, `call_booked` or `won`.
+- Countries that need prior consent for B2B email (for example Germany, Italy).
+- UK sole traders and partnerships (they count as individuals).
+
+## Countries
+- US (CAN-SPAM) and Canada (CASL) need a postal address in every email. Canada also needs consent or a clear business reason.
+- UK, Australia, New Zealand: B2B to a company address is fine with a clear sender and a working opt-out.
+- EU: check the country first. Some allow B2B with an opt-out, some need consent.
+- Not legal advice. When unsure about a country, leave it out of `send_countries`.
+
+## Stop rules
+- Gmail error, or bounces above 2%: stop sending, set `status: off`, report.
+- Opt-out requests are honored at once: `do_not_contact`, forever.
+
+## Deliverability basics
+- Dedicated mailbox, never a personal or main business inbox.
+- Secondary domain with SPF, DKIM and DMARC once there's budget.
+- Send only to emails published by the company or from a licensed tool. Guessed addresses bounce.
+- Change volume slowly. Sudden jumps get flagged.

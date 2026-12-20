@@ -1,0 +1,44 @@
+# First emails
+
+Goal: one personalized first email per ready lead, grouped into one campaign per signal, sent within today's cap.
+
+## 1. Pick leads
+- Status `new`, score `hot` or `warm`, a `contact_email` with an `email_source`.
+- Draft as many as today's room: today's cap minus today's sends (`sending-rules.md`).
+- No email: list as "needs contact" in the report, leave `new`.
+- Skip consent-only leads (`sending-rules.md`, Countries).
+
+## 2. One campaign per signal
+Group leads by `signal_type`. Each group is a campaign named `YYYY-MM-<signal_type>` (e.g. `2027-01-hiring`), in `outbound/campaigns/<campaign>/`.
+Each campaign names the problem that signal points to, in the prospect's words, and links it to the part of the offer that solves it.
+
+## 3. Write the sequence once per campaign
+`sequence.md`: the angle, then step 1 in two variants (A and B) to test, then the plan for steps 2 to 5 (see `follow-ups.md`).
+Skip any "proof" variant until the profile has a real result.
+
+## 4. Write each email
+`drafts.md`: per lead, the domain, variant, subject and body.
+
+The email:
+- **Subject**: 2 to 5 words, lowercase is fine, reads like a colleague wrote it. No clickbait, no "quick question".
+- **Line 1**: their signal, specific and true, from `signal` and `signal_url`. Not a compliment.
+- **Line 2 to 3**: the problem that signal usually brings, and what you'd do about it. One idea only.
+- **Ask**: low effort. Offer something useful (a short teardown, a 3-point idea list) or ask if it's worth a chat. No calendar link in email 1.
+- **Length**: 50 to 90 words. Plain text. No links, no images, no attachments.
+- **End**: sender name on two lines (first name, then business), then the opt-out line, then the postal address if set.
+
+Check before saving:
+- Swap test: if you could swap in another company's name and it still works, rewrite line 1.
+- No invented facts, results or clients.
+- No AI tells: "I hope this finds you well", "it's not X, it's Y", triple lists of adjectives, em dashes.
+- Follows the Voice in `outbound/profile.md`.
+
+## 5. Send
+- After drafting: lead `status` = `drafted`, `campaign` = the campaign, `step` = `0`. Stops a lead being drafted twice.
+- If `outbound/sending.md` allows (see `sending-rules.md`), send each drafted lead's email in the cap. The user's switch (`status: on`) is their standing approval.
+- After each send: `status` = `contacted`, `step` = `1`, `last_contacted` = today, and `Sent: <date time UTC>` under the draft.
+- Leads in countries not in `send_countries`: `status` = `hold`.
+- Sending off or a field missing: leave leads `drafted`, say what's missing.
+
+## 6. Report
+Drafts per campaign, leads skipped and why, emails sent and to whom, anything blocking sends.

@@ -1,0 +1,90 @@
+# Find leads
+
+Goal: add companies that fit the ideal client and show a hot signal now to `outbound/leads.csv`.
+
+## Run size: top up, don't stockpile
+Hot signals go stale in weeks, so find only what sending can use.
+- Count ready leads: status `new` or `drafted`, score `hot` or `warm`, a `contact_email`, country in `send_countries`.
+- Target: 2 days of sending, so 2 x today's cap (`sending-rules.md`, Ramp). Find enough to reach it, at most 20 per run.
+- Already at the target: skip the search and say so.
+- Run by hand with no number given: 10.
+- Countries in `send_countries` first. Other ideal-client markets only to fill the run (they go on `hold`).
+
+## 1. Search
+Read only public pages and official APIs. Never log in to LinkedIn or scrape it. If a site blocks bots, note it and move on.
+
+### Job boards (for hiring signals, no account needed)
+1. Workable: `https://jobs.workable.com/search?query=<role or business type>&location=<country>`.
+2. Greenhouse, Lever, Ashby: find a company's board with web search (`site:job-boards.greenhouse.io <business type> <role>`, `site:jobs.lever.co ...`, `site:jobs.ashbyhq.com ...`), then read its public API for every open role with dates:
+   - Greenhouse: `https://boards-api.greenhouse.io/v1/boards/<company>/jobs`
+   - Lever: `https://api.lever.co/v0/postings/<company>?mode=json`
+   - Ashby: `https://api.ashbyhq.com/posting-api/job-board/<company>`
+   Several open roles at once is a stronger signal.
+- Skip recruitment agencies and ads "on behalf of a client". The hiring company must be named.
+
+### Web search
+Use each signal's queries from `outbound/profile.md`. Swap in each sub-type and market from the ideal client.
+Also good: indexed public LinkedIn posts, trade press (client wins, acquisitions, new offices), directories, company careers pages.
+
+Prefer signals from the last 30 days. Older than 90 days: drop.
+
+## 2. Verify
+Keep a lead only if all are true:
+- It fits the ideal client (type, size, market).
+- You opened the source page and it says what you claim. Its URL goes in `signal_url`.
+- The company website exists.
+- Size checked (LinkedIn size band, team page, job ads). Note the source in `notes`. Can't find it: `unknown`.
+
+Then find the decision maker (title from the profile) on the company site or by public search.
+- Never guess names or emails. Leave contact fields empty if not found.
+- Record only an email published on the company's own site (the person's address, or hello@/info@ as fallback). Put that page in `email_source`.
+- A licensed data tool the user has (Hunter, Apollo and the like) is fine too. Name it in `email_source`.
+
+## 3. Score
+- `hot`: fits + signal from the last 30 days + decision maker found.
+- `warm`: fits + older or softer signal, or no decision maker yet.
+- `cold`: loose fit or weak signal. Save only if the run is short.
+- Skip: outside the ideal client, closed, or the signal can't be confirmed.
+
+`confidence`: `high` = two independent sources, `medium` = one credible source, `low` = unclear.
+
+## 4. Save
+Write a JSON array to a scratch file, one object per lead:
+
+```json
+{
+  "score": "hot",
+  "confidence": "medium",
+  "company": "Example Digital",
+  "website": "https://exampledigital.com",
+  "service_type": "SEO",
+  "company_size": "11-50",
+  "country": "UK",
+  "signal_type": "hiring",
+  "signal": "Hiring an automation specialist to speed up client reporting",
+  "signal_url": "https://...",
+  "signal_date": "2027-01-10",
+  "contact_name": "",
+  "contact_title": "",
+  "contact_linkedin": "",
+  "contact_email": "",
+  "email_source": "",
+  "notes": ""
+}
+```
+
+Required: `score`, `company`, `website`, `signal_type`, `signal`, `signal_url`. `signal_type` must be a slug from `outbound/profile.md`.
+
+```
+python .claude/skills/email-outbound/scripts/add_leads.py <file.json>
+```
+It dedupes by website domain, sets `date_found` and `status: new`, and appends to `outbound/leads.csv`.
+
+## 5. Report
+- The script's summary line.
+- Top 3 hot leads, one line each on why to contact them first.
+- Signal types that found nothing, so the queries can improve.
+
+## Status values
+`new` > `drafted` > `contacted` > `replied` > `call_booked` > `won` / `lost` / `not_a_fit` / `do_not_contact`.
+`hold`: drafted but not sendable yet (country not in `send_countries`).
