@@ -8,6 +8,7 @@ One folder per skill. Every skill works with Claude (Claude Code, Claude apps, t
 | Skill | What it does |
 |---|---|
 | [email-leads-generation](skills/email-leads-generation/) | B2B lead generation end to end: finds leads with a buying signal, sends cold emails and follow-ups on a warm-up ramp, replies to every yes, asks when they're free, books the call in Google Calendar. |
+| [inbound-leads](skills/inbound-leads/) | For businesses with more inbound leads than they can handle: catches leads from Gmail, website forms (Typeform, Tally) and WhatsApp (Twilio), replies within the hour on autopilot, qualifies, follows up, and ends each lead with a booked call or a payment-link sale. Escalates anything off-script to the owner. |
 
 The full list lives in [`skills/README.md`](skills/README.md).
 

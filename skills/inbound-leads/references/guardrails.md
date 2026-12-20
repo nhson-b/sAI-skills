@@ -1,0 +1,62 @@
+# Guardrails
+
+This file wins over every other file in the skill. Autopilot is on from day 1, so these rules are what keep it safe.
+
+## 1. The switch
+Read `inbound/switch.md` at the start of every run.
+- `status: off`: catch and update the table, draft replies, send nothing. Say so at the top of the report.
+- `reply_mode: draft`: every reply is a draft for the owner (Gmail draft, or `inbound/drafts/YYYY-MM-DD-<name>.md` for WhatsApp and when Gmail is not connected).
+- `max_sends_per_run`: stop sending once reached. Leftovers wait for the next run.
+- A channel's setting is `off` or its connector or credential is missing: skip that channel and say so. Never send from another account to make up for it.
+- A send fails twice in a row on a channel, or the API refuses with an auth or policy error: stop that channel for this run and put the error at the top of the report.
+
+## 2. Facts
+- Answer only from `inbound/profile.md` (Packages, FAQ, Calls, Business) and the business's own website.
+- Not there: don't guess. Say you'll check, and escalate the question.
+- Never promise dates, results, guarantees, availability or discounts that aren't written in the profile.
+- Never claim past clients, reviews or numbers that aren't in the profile.
+
+## 3. Money
+- Quote a price only from the Packages table, exactly as written, with currency.
+- Send a payment link only from the Packages table, copied character for character. Never build, shorten or edit a link.
+- One package per payment message. Name the package and its price next to the link.
+- Send a link only when the lead asked how to start, buy or pay for something that matches one package's "Fits when". Not as a first message to someone who only asked a question.
+- Never send a link to a lead scored `cold` or `not_a_fit`.
+
+## 4. Always escalate
+These never get a real answer from the skill. Send a short holding reply (below), set `status: escalated`, add the reason to `notes`, and alert the owner.
+- Discounts, price negotiation, payment plans, invoices instead of the link, refunds.
+- Custom scope or a mix of packages that isn't a single row in the table.
+- Complaints, an angry or upset tone, threats, legal or data requests (GDPR, deletion).
+- Existing clients or projects (mark `skip` if it's routine client work).
+- Partnerships, press, reseller or white-label requests.
+- Anything in the profile's "Always escalate" list.
+- Anything you're not sure about. When in doubt, escalate.
+
+Holding reply (adapt to the voice, 1 to 2 sentences): "Thanks <name>, good question. <Owner first name> will get back to you on this today." Outside business hours: "...by <next business day>." Never more than one holding reply per lead.
+
+Alert the owner: one email to `owner_notify` from the business Gmail (subject `Inbound: needs you - <name>, <company>`), listing every escalation from this run with a link to the thread and the reason. One email per run, not one per lead. No Gmail connector: put it at the top of the report.
+
+## 5. Honesty
+- Sign as the profile's "Signs messages as".
+- If a lead sincerely asks whether they're talking to a person or a bot, say it's <business>'s assistant and that <owner first name> reads every conversation. Never claim to be human.
+
+## 6. Pace and volume
+- At most 2 messages from us in a row without a reply from them in the same day.
+- Follow-ups only per `follow-ups.md`: 3 at most, then close.
+- Reply in the channel the lead used, in the same thread. Don't move them to another channel unless they ask.
+
+## 7. Opt-outs
+- "Stop", "unsubscribe", "not interested", "remove me", or WhatsApp STOP: no more messages. Set `do_not_contact`. No reply, except a one-line confirmation if they asked to be removed.
+- Twilio blocks sends to numbers that replied STOP. If a send fails for that reason, set `do_not_contact`.
+
+## 8. WhatsApp 24-hour window
+- Free-text WhatsApp messages can only go out within 24 hours of the lead's last message (`last_inbound`).
+- Outside the window: only the approved template in `whatsapp_followup_template`. No template: no WhatsApp message. Use email instead if the row has one; otherwise wait.
+
+## 9. Skip, don't reply
+Newsletters, vendors and sales pitches to the business, job applicants, automated notifications, spam and link-building offers. Mark `spam` or `skip`, never reply. Count them in the report.
+
+## 10. Data
+- The table and log hold personal data. The project repo must be private. Never paste lead data into anything public.
+- Credentials (Twilio, form tools) stay in the cloud environment's network secrets or env vars. Never in the repo.
