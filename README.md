@@ -7,7 +7,7 @@ One folder per skill. Every skill works with Claude (Claude Code, Claude apps, t
 
 | Skill | What it does |
 |---|---|
-| [leads-generation](skills/leads-generation/) | B2B lead generation end to end: finds leads with a buying signal, sends cold emails and follow-ups on a warm-up ramp, replies to every yes, asks when they're free, books the call in Google Calendar. |
+| [email-leads-generation](skills/email-leads-generation/) | B2B lead generation end to end: finds leads with a buying signal, sends cold emails and follow-ups on a warm-up ramp, replies to every yes, asks when they're free, books the call in Google Calendar. |
 
 The full list lives in [`skills/README.md`](skills/README.md).
 
@@ -48,4 +48,4 @@ template/
 
 ## License
 
-MIT. See [LICENSE](LICENSE). `leads-generation` bundles two MIT guides from [marketingskills](https://github.com/coreyhaines31/marketingskills) (cold-email, prospecting), each with its own LICENSE and SOURCE.md.
+MIT. See [LICENSE](LICENSE). `email-leads-generation` bundles two MIT guides from [marketingskills](https://github.com/coreyhaines31/marketingskills) (cold-email, prospecting), each with its own LICENSE and SOURCE.md.

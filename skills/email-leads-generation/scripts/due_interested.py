@@ -1,8 +1,8 @@
 """List what needs doing in the shared leads table: interested leads to answer, nudges due, and calls coming up.
 
 Usage (from the project root):
-    python .claude/skills/leads-generation/scripts/due_interested.py
-    python .claude/skills/leads-generation/scripts/due_interested.py --today 2027-01-15 --csv path/to/leads.csv
+    python .claude/skills/email-leads-generation/scripts/due_interested.py
+    python .claude/skills/email-leads-generation/scripts/due_interested.py --today 2027-01-15 --csv path/to/leads.csv
 
 Reads leads/leads.csv. "interested": needs a reply (or its drafted reply sent).
 Nudges for "time_asked": step 2 after 1 day, step 3 after 3 days, step 4 after

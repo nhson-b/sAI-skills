@@ -1,8 +1,8 @@
 """Add leads who emailed first to the shared leads table (leads/leads.csv).
 
 Usage (from the project root):
-    python .claude/skills/leads-generation/scripts/add_inbound.py inquiries.json
-    python .claude/skills/leads-generation/scripts/add_inbound.py inquiries.json --csv path/to/leads.csv
+    python .claude/skills/email-leads-generation/scripts/add_inbound.py inquiries.json
+    python .claude/skills/email-leads-generation/scripts/add_inbound.py inquiries.json --csv path/to/leads.csv
 
 Input: a JSON array. Required: name, email. Optional: company, website, country,
 thread, summary, score (hot, warm, cold), status (interested or not_a_fit, default

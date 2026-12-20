@@ -1,6 +1,6 @@
 # Sending settings
 
-Rules: `.claude/skills/leads-generation/references/sending-rules.md`.
+Rules: `.claude/skills/email-leads-generation/references/sending-rules.md`.
 
 status: on
 mailbox_type: {{gmail or domain}}

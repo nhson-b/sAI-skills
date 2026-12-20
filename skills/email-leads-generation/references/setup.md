@@ -71,7 +71,7 @@ Ask: "Do you want this to run on its own every day?" Explain the three tasks:
 - Pick minutes off the hour (e.g. 7:31, 8:31, 10:31). Ask the user's and the prospects' time zones; show both.
 
 If yes:
-1. The project must be a private git repo on GitHub (it holds leads), with this skill committed at `.claude/skills/leads-generation/`. Each run clones it, works, then commits `leads/` and pushes. Check both first.
+1. The project must be a private git repo on GitHub (it holds leads), with this skill committed at `.claude/skills/email-leads-generation/`. Each run clones it, works, then commits `leads/` and pushes. Check both first.
 2. Create the tasks with the scheduling tool this environment offers (a scheduled-task or trigger tool, or the `/schedule` command), using the prompts in `scheduling.md`, filled in. Only a tool whose tasks survive the session counts.
 3. Connectors per task: the sending mailbox for all three, plus Google Calendar and the inquiry inbox (if any) for the interested-leads task. No personal mailboxes.
 4. Connectors usually can't be attached by Claude: tell the user to open each task and add them, plus the repo and the cloud environment.

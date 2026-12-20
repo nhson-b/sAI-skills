@@ -27,7 +27,7 @@ Records can take up to a few hours to show up.
 
 ## Check it
 ```
-python .claude/skills/leads-generation/scripts/check_domain.py <domain>
+python .claude/skills/email-leads-generation/scripts/check_domain.py <domain>
 ```
 - Every line must say OK before sending. The script reads public DNS, so it needs web access.
 - DKIM uses selector `google` by default (Workspace), and `selector1`/`selector2` (Microsoft 365). Pass `--selector <name>` for others.

@@ -4,7 +4,7 @@ Fill in the `<...>` parts. Each prompt must stand alone: a scheduled run starts 
 
 ## Follow-ups (daily)
 ```
-Run the leads-generation skill's follow-up stage in the repo <owner/repo>, branch <branch>.
+Run the email-leads-generation skill's follow-up stage in the repo <owner/repo>, branch <branch>.
 
 1. Follow references/follow-ups.md. Using only the Gmail connector for <sending address>, check replies from every `contacted` lead since their `last_contacted`. Any reply stops the sequence. A yes or a question: status interested, save the thread id. Other replies: drafts for the owner, never sent.
 2. Find due follow-ups with scripts/due_followups.py and draft them.
@@ -15,7 +15,7 @@ Run the leads-generation skill's follow-up stage in the repo <owner/repo>, branc
 
 ## Interested leads (daily, 1 hour after follow-ups)
 ```
-Run the leads-generation skill's interested-leads and booking stages in the repo <owner/repo>, branch <branch>.
+Run the email-leads-generation skill's interested-leads and booking stages in the repo <owner/repo>, branch <branch>.
 
 1. Follow references/interested-leads.md on the rows of leads/leads.csv: every interested lead, new inquiries matching inbox_query in leads/profile.md (add them as interested rows), and new messages from every interested or time_asked lead in its own thread. Use only these connectors: <sending mailbox>, <inquiry inbox, if any>, Google Calendar.
 2. Reply per reply_mode in leads/profile.md, asking when they're free for a 30-minute or 1-hour call. Never offer times. Nudge quiet ones (scripts/due_interested.py). Pricing, complaints and anything unusual are drafts only.
@@ -26,7 +26,7 @@ Run the leads-generation skill's interested-leads and booking stages in the repo
 
 ## Leads and first emails (weekdays, 3 hours after follow-ups)
 ```
-Run the leads-generation skill's find-leads and first-emails stages in the repo <owner/repo>, branch <branch>.
+Run the email-leads-generation skill's find-leads and first-emails stages in the repo <owner/repo>, branch <branch>.
 
 1. Find leads: follow references/find-leads.md. Size the run by its top-up rule (2 days of sending, at most 20); if already there, skip the search. Countries in send_countries first. Save with scripts/add_leads.py.
 2. First emails: follow references/first-emails.md for hot and warm leads with status new.

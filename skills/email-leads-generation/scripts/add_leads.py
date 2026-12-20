@@ -1,8 +1,8 @@
 """Add leads to leads/leads.csv, skipping duplicates.
 
 Usage (from the project root):
-    python .claude/skills/leads-generation/scripts/add_leads.py leads.json
-    python .claude/skills/leads-generation/scripts/add_leads.py leads.json --dir path/to/outbound
+    python .claude/skills/email-leads-generation/scripts/add_leads.py leads.json
+    python .claude/skills/email-leads-generation/scripts/add_leads.py leads.json --dir path/to/outbound
 
 Input: a JSON array of lead objects. Required keys: score, company, website,
 signal_type, signal, signal_url. signal_type must be a slug from the Hot signals

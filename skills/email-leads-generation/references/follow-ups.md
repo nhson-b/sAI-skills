@@ -35,7 +35,7 @@ Classify each and act:
 
 ## 2. Find who is due
 ```
-python .claude/skills/leads-generation/scripts/due_followups.py
+python .claude/skills/email-leads-generation/scripts/due_followups.py
 ```
 Lists `contacted` leads whose next step is due today.
 

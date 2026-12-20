@@ -28,7 +28,7 @@ Where drafts go: a Gmail draft in the lead's mailbox (its connector) if connecte
 
 ## 3. Nudge if they go quiet
 ```
-python .claude/skills/leads-generation/scripts/due_interested.py
+python .claude/skills/email-leads-generation/scripts/due_interested.py
 ```
 
 | Step | Days after our last message | Angle |
@@ -43,6 +43,6 @@ Any message from them stops the nudges: answer it, or book (`booking.md`).
 ## Add someone who emailed first
 JSON array in a scratch file, then:
 ```
-python .claude/skills/leads-generation/scripts/add_inbound.py <file.json>
+python .claude/skills/email-leads-generation/scripts/add_inbound.py <file.json>
 ```
 Fields: `name`, `email` (required), `company`, `website`, `country`, `thread`, `summary` (one line of what they want), `score`, `status` (`interested` or `not_a_fit`), `notes`. It skips anyone already in the table.

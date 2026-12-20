@@ -1,5 +1,5 @@
 ---
-name: leads-generation
+name: email-leads-generation
 description: B2B lead generation end to end, from a buying signal to a call booked in Google Calendar. Finds leads that show a hot signal now, writes and sends personalized cold emails, follows up on day 3, 7, 14 and 21, stops on reply, then takes every lead who says yes (or emails first) to a booked call - replies fast, asks when they're free for a 30-minute or 1-hour call, nudges, and books it with an invite. Also sets up and checks a sending mailbox or domain (SPF, DKIM, DMARC). Use when the user wants to find leads, build a lead list, write or send cold emails, send follow-ups, check replies, handle interested leads or inquiries, book calls with leads, check a sending domain, or put lead generation on autopilot. On first use it runs setup, which ends by asking about scheduled tasks.
 ---
 

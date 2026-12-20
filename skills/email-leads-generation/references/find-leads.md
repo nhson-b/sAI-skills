@@ -77,7 +77,7 @@ Write a JSON array to a scratch file, one object per lead:
 Required: `score`, `company`, `website`, `signal_type`, `signal`, `signal_url`. `signal_type` must be a slug from `leads/profile.md`.
 
 ```
-python .claude/skills/leads-generation/scripts/add_leads.py <file.json>
+python .claude/skills/email-leads-generation/scripts/add_leads.py <file.json>
 ```
 It dedupes by website domain, sets `date_found` and `status: new`, and appends to `leads/leads.csv`.
 
