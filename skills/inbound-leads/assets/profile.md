@@ -9,6 +9,8 @@ Filled in during setup. Every step reads this file. The skill answers leads only
 - Owner: {{name}}, {{email for escalations}}
 - Signs messages as: {{e.g. "Anna, Acme Studio" or "The Acme team"}}
 - Business hours: {{e.g. Mon to Fri 9:00 to 18:00}}, time zone {{IANA zone, e.g. Europe/London}}
+- Days off: {{e.g. sat,sun}}
+- Same-day cutoff: {{e.g. 16:00: after this, holding replies promise the next business day}}
 
 ## Packages
 Only these can be sold by message. Price and link are copied exactly, never changed.

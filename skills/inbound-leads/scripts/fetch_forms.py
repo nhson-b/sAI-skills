@@ -110,7 +110,7 @@ def tally(form_id: str, since, raw):
     if raw is None:
         page_no = 1
         while True:
-            page = _http.request("GET", f"https://api.tally.so/forms/{form_id}/submissions?page={page_no}&filter=completed", headers())
+            page = _http.request("GET", f"https://api.tally.so/forms/{form_id}/submissions?page={page_no}", headers())
             pages.append(page)
             subs = page.get("submissions") or []
             oldest = min((t.parse_time(s.get("submittedAt", "")) for s in subs if s.get("submittedAt")), default=None)
@@ -119,6 +119,9 @@ def tally(form_id: str, since, raw):
             page_no += 1
     out = []
     for page in pages:
+        if "submissions" not in page:
+            print(f"! Tally form {form_id}: unexpected response shape (keys: {', '.join(sorted(page)) or 'none'}). "
+                  "The Tally parsing is not yet checked against a live account: compare with the Tally dashboard.", file=sys.stderr)
         titles = {q.get("id"): q.get("title") or q.get("id") for q in page.get("questions") or []}
         for s in page.get("submissions") or []:
             when = t.parse_time(s.get("submittedAt", ""))

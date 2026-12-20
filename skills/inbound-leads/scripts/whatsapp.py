@@ -6,7 +6,9 @@ Usage (from the project root):
     python .claude/skills/inbound-leads/scripts/whatsapp.py send --sid AC... --from whatsapp:+447700900000 --to whatsapp:+447700900123 --template HX... --vars '{"1":"Sam"}'
 
 inbox: inbound messages to the business number since --since, as a JSON array
-(from, profile_name, body, sent_at ISO UTC, media, sid), oldest first.
+(direction, from, to, profile_name, body, sent_at ISO UTC, media, sid), oldest
+first. --include-outbound adds messages sent from the business number (the
+owner's own replies from Twilio, drafts the owner sent), direction "outbound".
 send: free text (only inside the 24-hour window) or an approved template
 (Content SID). Prints the message SID and status, or the Twilio error code.
 
@@ -53,12 +55,14 @@ def wa(number: str) -> str:
     return number if number.startswith("whatsapp:") else f"whatsapp:{number}"
 
 
-def parse_messages(pages, since):
-    out = []
+def parse_messages(pages, since, include_outbound=False):
+    out, seen = [], set()
     for page in pages:
         for m in page.get("messages") or []:
-            if m.get("direction") != "inbound":
+            inbound = m.get("direction") == "inbound"
+            if (not inbound and not include_outbound) or m.get("sid") in seen:
                 continue
+            seen.add(m.get("sid"))
             try:
                 when = parsedate_to_datetime(m.get("date_sent") or m.get("date_created"))
             except (TypeError, ValueError):
@@ -66,7 +70,9 @@ def parse_messages(pages, since):
             if when < since:
                 continue
             out.append({
+                "direction": "inbound" if inbound else "outbound",
                 "from": m.get("from"),
+                "to": m.get("to"),
                 "profile_name": m.get("profile_name") or "",
                 "body": m.get("body") or "",
                 "sent_at": t.iso(when),
@@ -85,15 +91,18 @@ def inbox(args) -> int:
     if args.raw:
         pages = [json.loads(Path(args.raw).read_text(encoding="utf-8"))]
     else:
-        q = urlencode({"To": wa(args.to), "DateSent>": since.strftime("%Y-%m-%d"), "PageSize": 100})
-        url = f"{API}/2010-04-01/Accounts/{args.sid}/Messages.json?{q}"
         pages = []
-        while url and len(pages) < 20:
-            page = _http.request("GET", url, auth(args.sid))
-            pages.append(page)
-            nxt = page.get("next_page_uri")
-            url = f"{API}{nxt}" if nxt else None
-    print(json.dumps(parse_messages(pages, since), ensure_ascii=False, indent=2))
+        filters = [{"To": wa(args.to)}] + ([{"From": wa(args.to)}] if args.include_outbound else [])
+        for f in filters:
+            q = urlencode({**f, "DateSent>": since.strftime("%Y-%m-%d"), "PageSize": 100})
+            url, n = f"{API}/2010-04-01/Accounts/{args.sid}/Messages.json?{q}", 0
+            while url and n < 20:
+                page = _http.request("GET", url, auth(args.sid))
+                pages.append(page)
+                n += 1
+                nxt = page.get("next_page_uri")
+                url = f"{API}{nxt}" if nxt else None
+    print(json.dumps(parse_messages(pages, since, args.include_outbound), ensure_ascii=False, indent=2))
     return 0
 
 
@@ -123,6 +132,7 @@ def main() -> int:
     p.add_argument("--to", required=True, help="the business WhatsApp number")
     p.add_argument("--since", required=True)
     p.add_argument("--raw")
+    p.add_argument("--include-outbound", action="store_true", help="also list messages sent from the business number")
     p = sub.add_parser("send")
     p.add_argument("--sid", default=os.environ.get("TWILIO_ACCOUNT_SID", ""))
     p.add_argument("--from", dest="sender", required=True, help="the business WhatsApp number")

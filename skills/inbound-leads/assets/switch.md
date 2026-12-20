@@ -12,6 +12,7 @@ gmail: {{on or off}}
 gmail_account: {{the business inbox leads write to}}
 gmail_connector: {{connector name and tool prefix}}
 inquiry_query: {{Gmail search that finds new inquiries, e.g. to:hello@acme.com -from:me -category:promotions}}
+payment_query: {{Gmail search for payment emails, e.g. from:notifications@stripe.com subject:"Payment", or "none"}}
 form_notification_query: {{Gmail search for form notification emails, e.g. from:wordpress@acme.com subject:"New submission", or "none"}}
 
 ## Forms
@@ -34,6 +35,7 @@ whatsapp_credential: {{"network secret for api.twilio.com" or "env TWILIO_AUTH_T
 
 ## Last run
 last_run: {{ISO timestamp, set by every run}}
+run_lock:
 
 ## Schedule
 {{filled in by setup: task name and times, or "run by hand"}}

@@ -1,1 +1,1 @@
-date_caught,channel,source_ref,name,company,email,phone,website,country,message,score,fit_reason,intent,path,package,status,step,last_inbound,last_outbound,thread,call_date,event_id,link_sent_date,paid_date,notes
+date_caught,channel,source_ref,name,company,email,phone,website,country,message,score,fit_reason,intent,path,package,status,step,last_inbound,wa_last_inbound,last_outbound,draft,thread,call_date,event_id,link_sent_date,paid_date,notes

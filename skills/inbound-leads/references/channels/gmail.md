@@ -5,8 +5,11 @@ The business inbox leads write to, and where most form tools send their notifica
 ## Catch
 1. Search threads with `inquiry_query`, limited to messages since the run's start point (add `after:<unix seconds>` or `newer_than:2d` and filter by date yourself).
 2. If `form_notification_query` isn't "none", search it the same way. A form notification is sent by the form tool, not by the lead: take the lead's name, email, phone and message from the email body. Their address is in the body, not in From. Reply-To often holds it too.
-3. For known open leads, also read each lead's own `thread` for new messages since `last_inbound`. A reply in an existing thread may not match `inquiry_query`.
-4. Skip messages sent by the business itself (`from:me`, the owner, team addresses).
+3. For known open leads, also read each lead's own `thread` for new messages since the run's start point, from them and from the business. A reply in an existing thread may not match `inquiry_query`.
+4. Messages sent by the business itself (`from:me`, the owner, team addresses) are not leads. But in a known lead's thread they matter:
+   - Row has a pending `draft`: a message from the business after the draft date means the owner sent it (or wrote their own). Update the row (`respond.md` section 4).
+   - Row is `escalated`: a message from the business after the holding reply means the owner answered. Leave `escalated` (`guardrails.md` section 4).
+   - Any other open row: a message from the business that the skill didn't send (not in `inbound/sent-log.csv`) means the owner replied by hand. Set `last_outbound` to its time, and the status that matches what they said.
 
 ## Reply
 - Reply in the same thread with the connector's reply tool, so it lands in their conversation.
@@ -18,4 +21,6 @@ The business inbox leads write to, and where most form tools send their notifica
 The escalation email goes from this account to `owner_notify` (`guardrails.md` section 4).
 
 ## Payments
-If the payment provider emails the business on each payment (Stripe "Payment received", PayPal "You've got money"), search for those since the last run and match them to `link_sent` rows by the buyer's email or name. Matched: `won` (`close.md`).
+If `payment_query` in `inbound/switch.md` isn't "none" (e.g. `from:notifications@stripe.com subject:"Payment"`), search it since the last run. For each payment email:
+- The buyer's email in it matches a `link_sent` row's `email`, and the amount matches that row's package price (when the email shows one): `won` (`close.md`, Paid).
+- Only the name matches, or the amount differs, or the email matches no row: don't mark anything. List it in the report as "possible payment, please confirm" with the buyer details.

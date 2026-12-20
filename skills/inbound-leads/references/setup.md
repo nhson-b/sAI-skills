@@ -14,7 +14,7 @@ Whoever is in the chat may be the business owner or someone setting it up for th
 Copy from this skill's `assets/` into `inbound/`: `profile.md`, `switch.md`, `leads.csv`, `sent-log.csv`. Create `inbound/drafts/`.
 
 ## 2. The business
-Ask: business name, what you do and for whom (one line), website, owner name and the email for "needs you" alerts, how messages should be signed, business hours and time zone.
+Ask: business name, what you do and for whom (one line), website, owner name and the email for "needs you" alerts, how messages should be signed, business hours, days off and time zone, and the latest time the owner can still answer an escalation the same day (default 2 hours before closing).
 Write Business, and `owner_notify` in the switch.
 
 ## 3. Where leads come from
@@ -33,7 +33,7 @@ Ask:
 - "What's custom or quoted only after a call?"
 - "When should someone go to a call rather than buy?" (budget, scope, number of services). Write "Which path".
 - "When someone pays, what happens next?" (onboarding form, kickoff email). Add to FAQ.
-- "Does the payment provider email you on each payment?" If yes, note the sender (e.g. `from:notifications@stripe.com`) for the Payments check.
+- "Does the payment provider email you on each payment?" If yes, write a Gmail search for those emails to `payment_query` (e.g. `from:notifications@stripe.com subject:"Payment"`) and test it on the last few payments. No: `payment_query: none`; `won` then comes only from the owner.
 
 ## 5. Calls
 Ask: do you have a booking page (Calendly, Cal.com, Google appointment schedule)? Yes: `booking_method: link`, the URL. No: `booking_method: ask`, and calls are booked in Google Calendar from the times the lead gives.
@@ -55,6 +55,8 @@ For each channel that's on:
 - **Forms**: Typeform or Tally: save the token as a network secret for the host (or env `FORMS_TOKEN`), then run `fetch_forms.py` with a `--since` a week back. Google Forms: link the Sheet, connect Google Drive, find `sheet_id`, then run the download and `sheet_rows.py --after-row 0`. Show what it found.
 - **WhatsApp** (once approved): save the Twilio credential, run `whatsapp.py inbox` for the last day, and send one test message to the owner's own WhatsApp after they message the number first.
 - **Calendar**: list next week's events to check the connector works.
+
+Recommend `reply_mode: draft` for the first week or two: the owner sees every reply before it goes, then switches to `send`. It's their call; autopilot from day 1 is supported.
 
 Then a dry run: set `status: off`, run the full run (`run.md`) on the last 3 days of leads. Everything is drafted, nothing sent. Show the owner the drafts. Fix the profile where a draft is wrong. Then set `status: on`.
 The dry run catches the last 3 days' leads into the table. Old ones the owner already handled: mark `skip` before going live, so autopilot doesn't reply to them twice.

@@ -10,8 +10,10 @@ Optional: name, company, website, country, message, source_ref, thread, received
 
 New people are added as status "new", step 0. Anyone already in the table (same
 email, or same phone) is not added: the script prints MATCH with the row's
-status, so the message is handled as a reply. If the match was missing an email
-or phone that the new message has, it is filled in.
+status, so the message is handled as a reply. A local number that fits more
+than one row prints AMBIGUOUS and changes nothing. If the match was missing an email
+or phone that the new message has, it is filled in; a WhatsApp message also
+sets wa_last_inbound (the 24-hour window). last_inbound is left to update_lead.py.
 """
 
 import argparse
@@ -55,14 +57,22 @@ def main() -> int:
         received = t.parse_time(str(it.get("received", ""))) or t.now_utc()
 
         hits = t.find(rows, email, phone)
+        if len(hits) > 1 and email:
+            by_email = [h for h in hits if t.norm_email(h.get("email", "")) == email]
+            hits = by_email or hits
+        if len(hits) > 1:
+            names = "; ".join(t.who(h) for h in hits)
+            matched.append(f"AMBIGUOUS {channel} message from {email or phone} matches {len(hits)} rows: {names}. Nothing changed: decide which person it is, then update that row.")
+            continue
         if hits:
             r = hits[0]
             if email and not r.get("email"):
                 r["email"], changed = email, True
             if phone and not r.get("phone"):
                 r["phone"], changed = phone, True
-            extra = f" (+{len(hits) - 1} more rows match: merge them)" if len(hits) > 1 else ""
-            matched.append(f"MATCH [{r.get('status')}] {t.who(r)} <- new {channel} message{extra}")
+            if channel == "whatsapp":
+                r["wa_last_inbound"], changed = t.iso(received), True
+            matched.append(f"MATCH [{r.get('status')}] {t.who(r)} <- new {channel} message")
             continue
 
         r = {k: "" for k in fields}
@@ -81,6 +91,7 @@ def main() -> int:
             "status": "new",
             "step": "0",
             "last_inbound": t.iso(received),
+            "wa_last_inbound": t.iso(received) if channel == "whatsapp" else "",
         })
         rows.append(r)
         added.append(f"ADDED {t.who(r)}")

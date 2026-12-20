@@ -19,7 +19,7 @@ Never offer times from the calendar. Ask for theirs.
    - Create the event: title `<business> x <their company or name>: intro call`, their time zone, `call_length`, the lead as guest, `meeting_link` (Google Meet by default), the prep note in the description, invitations sent.
    - Reply: confirm the time in their time zone, say the invite is on its way.
    - `status: call_booked`, `call_date`, `event_id`.
-4. `reply_mode: draft`: don't create the event. Put "ready to book" with the slot at the top of the report.
+4. `reply_mode: draft`: don't create the event. Set `draft` (e.g. `2027-01-12 booking Tue 10:00 -> call_booked`) and put "ready to book" with the slot at the top of the report.
 No calendar connector: draft the confirmation and list the slot in the report for the owner to add.
 
 ### Prep note
@@ -35,7 +35,7 @@ Only with the money rules in `guardrails.md` section 3.
 3. `status: link_sent`, `path: buy`, `package`, `link_sent_date`, `step=0`, `--log "payment link: <package>"`.
 
 ### Paid
-- The lead says they paid, the payment email from the provider matches them (`channels/gmail.md`, Payments), or the owner says so.
+- A payment email matches them by email (`channels/gmail.md`, Payments), or the owner says so. Never on a name match alone.
 - `status: won`, `paid_date`. Reply with a short thank you and the next step from the profile. Put it at the top of the report.
 - They say they paid but no payment email shows up: thank them, say <owner> will confirm, and flag it in the report. Don't mark `won` on their word alone if the business has payment emails coming in.
 

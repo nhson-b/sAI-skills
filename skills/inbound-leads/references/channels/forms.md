@@ -10,7 +10,7 @@ Pick one per form, not both, or every submission comes in twice (the table would
 ## Credentials (Typeform and Tally)
 The script needs an API token for the form tool:
 - Typeform: a personal access token with `responses:read` and `forms:read` (typeform.com > Account > Personal tokens). Host: `api.typeform.com`.
-- Tally: an API key (tally.so > Settings > API keys). Host: `api.tally.so`.
+- Tally: an API key (tally.so > Settings > API keys). Host: `api.tally.so`. The Tally parsing has not been checked against a live account yet: on the first Tally client, compare the script's output with the submissions in the Tally dashboard before going live, and fix the script if they differ.
 
 In a cloud session, save it as a network secret for that host (the environment's settings, or the request-credential tool). The proxy adds it to requests; the script needs nothing. Elsewhere, set env `FORMS_TOKEN`. Never put the token in the repo.
 

@@ -15,16 +15,17 @@ Costs: Twilio and Meta charge per message or conversation. Tell the business up 
 
 ## Catch
 ```
-python .claude/skills/inbound-leads/scripts/whatsapp.py inbox --sid <AC...> --to <whatsapp:+...> --since <ISO time>
+python .claude/skills/inbound-leads/scripts/whatsapp.py inbox --sid <AC...> --to <whatsapp:+...> --since <ISO time> --include-outbound
 ```
-Prints a JSON array of inbound messages: `from` (as `whatsapp:+...`), `profile_name` when Twilio has it, `body`, `sent_at` (ISO, UTC), `media` (count), `sid`.
+Prints a JSON array of messages: `direction` (`inbound` from leads, `outbound` from the business number), `from`, `to` (as `whatsapp:+...`), `profile_name` when Twilio has it, `body`, `sent_at` (ISO, UTC), `media` (count), `sid`.
+Outbound messages the skill didn't send (not in `inbound/sent-log.csv`) are the owner's: use them like owner replies in Gmail (`channels/gmail.md`, Catch step 4) to clear pending drafts and to leave `escalated`.
 Group messages by sender: several messages in a row are one turn. For each sender:
 - Phone is the number without `whatsapp:`. Add or match with `add_leads.py` (`channel: whatsapp`, `phone`, `source_ref: whatsapp:+...`, `received: <last sent_at>`).
-- Set `last_inbound` to their latest message time. This opens the 24-hour window.
+- `add_leads.py` sets `wa_last_inbound` for new and known people. For known people also set `last_inbound` with `update_lead.py`. `wa_last_inbound` is what opens the 24-hour window.
 - Media (photos, voice notes, files): the script can't read them. Say "sent a <n> media message(s)" in `message`, and if the text alone isn't enough to answer, escalate.
 
 ## Send
-Inside the 24-hour window (`last_inbound` less than 24 hours ago):
+Inside the 24-hour window (`wa_last_inbound` less than 24 hours ago):
 ```
 python .claude/skills/inbound-leads/scripts/whatsapp.py send --sid <AC...> --from <whatsapp:+...> --to <whatsapp:+...> --body "<text>"
 ```
@@ -39,4 +40,4 @@ It prints the message SID and status, or the error. Errors that matter:
 
 WhatsApp style: shorter than email. 1 to 4 short lines. No subject, no signature block; the first message can end with "- <Signs messages as>". Links are fine, one per message.
 
-`reply_mode: draft`: write the message to `inbound/drafts/YYYY-MM-DD-<name>-whatsapp.md` with the number and the exact text, and list it in the report. The owner sends it from Twilio or says "send it".
+`reply_mode: draft`: write the message to `inbound/drafts/YYYY-MM-DD-<name>-whatsapp.md` with the number and the exact text, set the row's `draft`, and list it in the report. The owner sends it from Twilio (the next run sees it with `--include-outbound`) or says "send it".

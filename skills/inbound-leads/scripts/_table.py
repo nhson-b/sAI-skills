@@ -35,7 +35,7 @@ def save(csv_path: Path, fields, rows) -> None:
         w = csv.DictWriter(f, fieldnames=fields, extrasaction="ignore")
         w.writeheader()
         for r in rows:
-            w.writerow({k: r.get(k, "") for k in fields})
+            w.writerow({k: safe_cell(k, r.get(k, "")) for k in fields})
     tmp.replace(csv_path)
 
 
@@ -50,14 +50,35 @@ def norm_phone(s: str) -> str:
     return digits[2:] if digits.startswith("00") else digits
 
 
+def has_country_code(s: str) -> bool:
+    s = (s or "").strip().lower().removeprefix("whatsapp:").strip()
+    return s.startswith("+") or s.startswith("00")
+
+
 def same_phone(a: str, b: str) -> bool:
-    a, b = norm_phone(a), norm_phone(b)
-    if not a or not b:
+    """Same number. Both with a country code: exact match only. One written
+    locally (07700 900123): match on the last 9 digits."""
+    da, db = norm_phone(a), norm_phone(b)
+    if not da or not db:
         return False
-    if a == b:
+    if da == db:
         return True
-    # One side may lack the country code or the trunk 0: match on the last 9 digits.
-    return len(a) >= 9 and len(b) >= 9 and a[-9:] == b[-9:]
+    if has_country_code(a) and has_country_code(b):
+        return False
+    return len(da) >= 9 and len(db) >= 9 and da[-9:] == db[-9:]
+
+
+# Free-text fields a lead controls. A cell starting with = + - @ runs as a
+# formula when the CSV is opened in Sheets or Excel: store it with a leading '.
+TEXT_FIELDS = {"name", "company", "website", "country", "message", "fit_reason", "package", "notes", "draft", "lead", "summary", "to"}
+FORMULA_START = ("=", "+", "-", "@", "\t", "\r")
+
+
+def safe_cell(field: str, value) -> str:
+    v = "" if value is None else str(value)
+    if field in TEXT_FIELDS and v.startswith(FORMULA_START) and not (field == "to" and v.startswith("+") and v[1:].replace(" ", "").isdigit()):
+        return "'" + v
+    return v
 
 
 def find(rows, email: str = "", phone: str = ""):
