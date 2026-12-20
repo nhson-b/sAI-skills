@@ -46,6 +46,7 @@ Today's cap comes from days since `warmup_start`:
 - Opt-out requests are honored at once: `do_not_contact`, forever.
 
 ## Deliverability basics
+More depth: `cold-email/references/deliverability.md` and `sending-ops.md`. Compliance detail: `prospecting/references/compliance.md`.
 - Dedicated mailbox, never a personal or main business inbox.
 - Free Gmail is fine to start. A secondary domain with SPF, DKIM and DMARC (`domain-setup.md`) is safer and scales to more mailboxes.
 - Send only to emails published by the company or from a licensed tool. Guessed addresses bounce.

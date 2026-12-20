@@ -17,6 +17,7 @@ Each campaign names the problem that signal points to, in the prospect's words, 
 Skip any "proof" variant until the profile has a real result.
 
 ## 4. Write each email
+Deeper copy advice: `cold-email/GUIDE.md`, `cold-email/references/frameworks.md`, `subject-lines.md`, `personalization.md`, `outbound-plays.md`.
 `drafts.md`: per lead, the domain, variant, subject and body.
 
 The email:

@@ -64,5 +64,9 @@ Starting copies are in `assets/`. Scripts:
 - Never offer times from the calendar: ask the lead for theirs. Check for a clash before booking.
 - The table holds personal data. Keep the project repo private.
 
-## Works well with
-If the `cold-email` and `prospecting` skills (github.com/coreyhaines31/marketingskills, MIT) are installed, use them for deeper copy and scoring advice. This skill works without them.
+## Built-in guides
+Two deeper guides ship inside this skill (from github.com/coreyhaines31/marketingskills, MIT, see each `SOURCE.md`):
+- `references/prospecting/GUIDE.md` and its `references/`: signals, scoring, enrichment, list sizing, compliance. Use for stage 1.
+- `references/cold-email/GUIDE.md` and its `references/`: copy, subject lines, personalization, follow-ups, reply handling, deliverability. Use for stages 2 to 4.
+
+Read them when a stage needs more depth. Read `leads/profile.md` wherever they say `product-marketing.md`. Where they disagree with this skill's own references, this skill wins.

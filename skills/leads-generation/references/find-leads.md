@@ -41,6 +41,7 @@ Then find the decision maker (title from the profile) on the company site or by 
 - A licensed data tool the user has (Hunter, Apollo and the like) is fine too. Name it in `email_source`.
 
 ## 3. Score
+Deeper scoring and signal advice: `prospecting/GUIDE.md` (Phase 3 and 4) and `prospecting/references/`.
 - `hot`: fits + signal from the last 30 days + decision maker found.
 - `warm`: fits + older or softer signal, or no decision maker yet.
 - `cold`: loose fit or weak signal. Save only if the run is short.

@@ -17,6 +17,7 @@ Goal: the right follow-up at the right time to every contacted lead, and stop th
 - Best send time: Tuesday to Thursday, mid-morning or early afternoon in the lead's time zone.
 
 ## 1. Check replies first
+More on classifying replies: `cold-email/references/reply-handling.md` (but never offer times or booking links: interested leads go to `interested-leads.md`).
 Search the sending mailbox for replies from every `contacted` lead's `contact_email` since `last_contacted`. Also use any replies the user pasted.
 Classify each and act:
 
