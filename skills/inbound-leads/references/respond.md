@@ -24,7 +24,7 @@ Write `score` and a one-line `fit_reason`. Set `intent`:
 | `wants_call` | Book (`close.md`, Call). |
 | `question` | Answer from the FAQ or website, then offer the next step (call or package, per "Which path"). |
 | `unclear` | Ask the one or two qualifying questions you can't answer from their message. |
-| Anything in `guardrails.md` section 4 | Holding reply and escalate. |
+| Anything in `guardrails.md` section 4 | Answer the parts the FAQ covers, hold back the escalated part, escalate (`guardrails.md` section 4). |
 
 A message can have several parts: answer the question and make the move in the same reply.
 

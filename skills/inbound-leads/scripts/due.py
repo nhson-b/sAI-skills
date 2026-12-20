@@ -9,11 +9,18 @@ minutes is late). Wrote back: open leads whose last_inbound is after our
 last_outbound. Follow-ups for replied, time_asked and link_sent: step 1 after
 1 day, step 2 after 3 days, step 3 after 7 days, close as lost 7 days after step 3.
 WhatsApp: open leads on WhatsApp with hours left in their 24-hour window.
+Escalations: age in business time (weekend days don't count), flagged after
+1 business day. Pass the business's --tz and --weekend from inbound/profile.md.
 """
 
 import argparse
 import sys
-from datetime import timedelta
+from datetime import datetime, time, timedelta, timezone
+
+try:
+    from zoneinfo import ZoneInfo
+except ImportError:  # Python < 3.9
+    ZoneInfo = None
 from pathlib import Path
 
 import _table as t
@@ -32,12 +39,40 @@ def age(delta: timedelta) -> str:
     return f"{mins // 1440}d"
 
 
+DAYS = {"mon": 0, "tue": 1, "wed": 2, "thu": 3, "fri": 4, "sat": 5, "sun": 6}
+
+
+def business_time(start, end, tz, weekend) -> timedelta:
+    """Time between start and end, leaving out whole weekend days in the business's time zone."""
+    if end <= start:
+        return timedelta(0)
+    total = timedelta(0)
+    a, b = start.astimezone(tz), end.astimezone(tz)
+    day = a.date()
+    while day <= b.date():
+        lo = datetime.combine(day, time.min, tzinfo=tz)
+        hi = lo + timedelta(days=1)
+        if day.weekday() not in weekend:
+            total += min(hi, b) - max(lo, a)
+        day += timedelta(days=1)
+    return total
+
+
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument("--csv", default="inbound/leads.csv")
     parser.add_argument("--now", default="", help="ISO time, default now (UTC)")
+    parser.add_argument("--tz", default="UTC", help="the business's time zone, e.g. Europe/London")
+    parser.add_argument("--weekend", default="sat,sun", help="days off, e.g. sat,sun or fri,sat; 'none' for 7 days a week")
     args = parser.parse_args()
     now = t.parse_time(args.now) or t.now_utc()
+    tz = timezone.utc
+    if args.tz != "UTC" and ZoneInfo is not None:
+        try:
+            tz = ZoneInfo(args.tz)
+        except Exception:
+            print(f"! unknown time zone {args.tz}; using UTC", file=sys.stderr)
+    weekend = set() if args.weekend.strip().lower() == "none" else {DAYS[d.strip()[:3].lower()] for d in args.weekend.split(",") if d.strip()[:3].lower() in DAYS}
 
     csv_path = Path(args.csv)
     if not csv_path.exists():
@@ -113,8 +148,9 @@ def main() -> int:
     for start, w in sorted(calls):
         print(f"  CALL {t.iso(start)} | {w}: prep note")
     for when, w, notes in sorted(esc):
-        flag = " (over 1 day)" if now - when > timedelta(days=1) else ""
-        print(f"  ESCALATED {age(now - when)}{flag} | {w} | {notes}")
+        waited = business_time(when, now, tz, weekend)
+        flag = " (over 1 business day)" if waited > timedelta(days=1) else ""
+        print(f"  ESCALATED {age(waited)} in business time{flag} | {w} | {notes}")
     for score, w in drafts:
         print(f"  DRAFT waiting for the owner [{score}] | {w}")
     for p in problems:

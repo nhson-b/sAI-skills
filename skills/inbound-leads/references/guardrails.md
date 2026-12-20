@@ -24,7 +24,7 @@ Read `inbound/switch.md` at the start of every run.
 - Never send a link to a lead scored `cold` or `not_a_fit`.
 
 ## 4. Always escalate
-These never get a real answer from the skill. Send a short holding reply (below), set `status: escalated`, add the reason to `notes`, and alert the owner.
+The skill never answers these topics itself. Send a holding reply (below), set `status: escalated`, add the reason to `notes`, and alert the owner.
 - Discounts, price negotiation, payment plans, invoices instead of the link, refunds.
 - Custom scope or a mix of packages that isn't a single row in the table.
 - Complaints, an angry or upset tone, threats, legal or data requests (GDPR, deletion).
@@ -33,7 +33,9 @@ These never get a real answer from the skill. Send a short holding reply (below)
 - Anything in the profile's "Always escalate" list.
 - Anything you're not sure about. When in doubt, escalate.
 
-Holding reply (adapt to the voice, 1 to 2 sentences): "Thanks <name>, good question. <Owner first name> will get back to you on this today." Outside business hours: "...by <next business day>." Never more than one holding reply per lead.
+Holding reply (adapt to the voice): "Thanks <name>, good question. <Owner first name> will get back to you on this today." Outside business hours: "...by <next business day>." Never more than one holding reply per lead.
+
+A message with an escalated part and other parts: answer the other parts the FAQ or Packages cover, from the profile only, and hold back only the escalated part. Say which part the owner will answer ("On the discount, <owner> will get back to you by Monday."). Don't make the move (no payment link, no booking link) while something is escalated: the owner's answer may change it. Nothing besides the escalated part is covered by the profile: the plain holding reply.
 
 Alert the owner: one email to `owner_notify` from the business Gmail (subject `Inbound: needs you - <name>, <company>`), listing every escalation from this run with a link to the thread and the reason. One email per run, not one per lead. No Gmail connector: put it at the top of the report.
 

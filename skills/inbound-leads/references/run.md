@@ -13,7 +13,7 @@ Follow `catch.md` for each channel that's on. New people go in with `add_leads.p
 
 ## 2. See what's due
 ```
-python .claude/skills/inbound-leads/scripts/due.py
+python .claude/skills/inbound-leads/scripts/due.py --tz <time zone from the profile> --weekend <days off, default sat,sun>
 ```
 It lists, in order: new leads (oldest first, with their age), leads who wrote back, follow-ups due, open WhatsApp windows closing soon, calls today and tomorrow, escalations still open.
 
