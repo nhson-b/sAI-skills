@@ -27,13 +27,13 @@ Records can take up to a few hours to show up.
 
 ## Check it
 ```
-python .claude/skills/email-outbound/scripts/check_domain.py <domain>
+python .claude/skills/leads-generation/scripts/check_domain.py <domain>
 ```
 - Every line must say OK before sending. The script reads public DNS, so it needs web access.
 - DKIM uses selector `google` by default (Workspace), and `selector1`/`selector2` (Microsoft 365). Pass `--selector <name>` for others.
 - No script access? Check the same four records with a public tool such as MXToolbox and read the results to the user.
 
 ## Then
-- Connect the mailbox as a connector, fill `from_account`, `gmail_connector` and `domain` in `outbound/sending.md`.
+- Connect the mailbox as a connector, fill `from_account`, `gmail_connector` and `domain` in `leads/sending.md`.
 - `warmup_start` = the first send day. Same ramp as any new mailbox.
 - More volume later: add more mailboxes on the same domain, each with its own ramp, rather than pushing one past 10 a day.

@@ -1,13 +1,13 @@
 # Handle leads
 
 Goal: every interested lead gets a fast, specific reply that asks when they're free for a call.
-The table is `outbound/leads.csv`. Change rows in place; never copy a lead.
+The table is `leads/leads.csv`. Change rows in place; never copy a lead.
 
 ## 1. Collect
-- **Outbound "yes"**: rows with `status: interested` and `origin: outbound`. Email-outbound set them; they already fit the ideal client, so no scoring.
+- **Outbound "yes"**: rows with `status: interested` and `origin: outbound`. The follow-up stage set them; they already fit the ideal client, so no scoring.
 - **Someone emails first**: search the inquiry inbox with `inbox_query` from `leads/profile.md`, since the last run. Also take anything the user pasted. Skip anyone already in the table (same email): if they're there, it's a reply, see below.
   Score each new one from what they wrote, their website and the fit rules in the profile:
-  - fits (`hot` or `warm`): add with `scripts/add_lead.py` as `status: interested`, `origin: inbound`.
+  - fits (`hot` or `warm`): add with `scripts/add_inbound.py` as `status: interested`, `origin: inbound`.
   - weak fit (`cold`): add as `not_a_fit`, and draft a kind "not a fit" reply for the user.
   - `spam` (bots, link-building pitches, scams): don't add, no reply. Count them in the report.
 - **Replies**: for every `interested` or `time_asked` row, check its mailbox for new messages in its `thread` since `last_contacted`.
@@ -28,7 +28,7 @@ Where drafts go: a Gmail draft in the lead's mailbox (its connector) if connecte
 
 ## 3. Nudge if they go quiet
 ```
-python .claude/skills/leads-onboarding/scripts/due.py
+python .claude/skills/leads-generation/scripts/due_interested.py
 ```
 
 | Step | Days after our last message | Angle |
@@ -43,6 +43,6 @@ Any message from them stops the nudges: answer it, or book (`booking.md`).
 ## Add someone who emailed first
 JSON array in a scratch file, then:
 ```
-python .claude/skills/leads-onboarding/scripts/add_lead.py <file.json>
+python .claude/skills/leads-generation/scripts/add_inbound.py <file.json>
 ```
 Fields: `name`, `email` (required), `company`, `website`, `country`, `thread`, `summary` (one line of what they want), `score`, `status` (`interested` or `not_a_fit`), `notes`. It skips anyone already in the table.

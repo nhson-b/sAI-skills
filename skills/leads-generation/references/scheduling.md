@@ -1,0 +1,36 @@
+# Scheduled task prompts
+
+Fill in the `<...>` parts. Each prompt must stand alone: a scheduled run starts fresh, with no memory of earlier chats.
+
+## Follow-ups (daily)
+```
+Run the leads-generation skill's follow-up stage in the repo <owner/repo>, branch <branch>.
+
+1. Follow references/follow-ups.md. Using only the Gmail connector for <sending address>, check replies from every `contacted` lead since their `last_contacted`. Any reply stops the sequence. A yes or a question: status interested, save the thread id. Other replies: drafts for the owner, never sent.
+2. Find due follow-ups with scripts/due_followups.py and draft them.
+3. Send only as leads/sending.md allows: status on, countries in send_countries, today's cap from its Ramp, follow-ups first. Never use any other Gmail account. If the connector is missing, send nothing and say so. On a Gmail error or bounces above 2%, set status off and stop.
+4. Commit changes to leads/ and push to <branch>.
+5. Report: interested leads first, then other replies, follow-ups sent, anything that needs the owner.
+```
+
+## Interested leads (daily, 1 hour after follow-ups)
+```
+Run the leads-generation skill's interested-leads and booking stages in the repo <owner/repo>, branch <branch>.
+
+1. Follow references/interested-leads.md on the rows of leads/leads.csv: every interested lead, new inquiries matching inbox_query in leads/profile.md (add them as interested rows), and new messages from every interested or time_asked lead in its own thread. Use only these connectors: <sending mailbox>, <inquiry inbox, if any>, Google Calendar.
+2. Reply per reply_mode in leads/profile.md, asking when they're free for a 30-minute or 1-hour call. Never offer times. Nudge quiet ones (scripts/due_interested.py). Pricing, complaints and anything unusual are drafts only.
+3. Book per references/booking.md: when a lead gives a time, check the calendar for a clash, create the event with a Google Meet link and invite them (a clash, or draft mode: report it instead).
+4. Commit changes to leads/ and push to <branch>.
+5. Report only if something happened: calls booked first (with prep notes), then anything waiting on the owner, then replies and nudges sent.
+```
+
+## Leads and first emails (weekdays, 3 hours after follow-ups)
+```
+Run the leads-generation skill's find-leads and first-emails stages in the repo <owner/repo>, branch <branch>.
+
+1. Find leads: follow references/find-leads.md. Size the run by its top-up rule (2 days of sending, at most 20); if already there, skip the search. Countries in send_countries first. Save with scripts/add_leads.py.
+2. First emails: follow references/first-emails.md for hot and warm leads with status new.
+3. Send only as leads/sending.md allows: status on, only from <sending address> through its Gmail connector, countries in send_countries, today's cap minus today's sends. Set other countries to hold. If the connector is missing, send nothing and say so. On a Gmail error or bounces above 2%, set status off and stop.
+4. Commit changes to leads/ (nothing secret) and push to <branch>.
+5. Report: leads added (or why the search was skipped), emails sent and to whom, leads on hold, anything that needs the owner.
+```

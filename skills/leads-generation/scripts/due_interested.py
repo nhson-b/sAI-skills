@@ -1,10 +1,10 @@
 """List what needs doing in the shared leads table: interested leads to answer, nudges due, and calls coming up.
 
 Usage (from the project root):
-    python .claude/skills/leads-onboarding/scripts/due.py
-    python .claude/skills/leads-onboarding/scripts/due.py --today 2027-01-15 --csv path/to/leads.csv
+    python .claude/skills/leads-generation/scripts/due_interested.py
+    python .claude/skills/leads-generation/scripts/due_interested.py --today 2027-01-15 --csv path/to/leads.csv
 
-Reads outbound/leads.csv. "interested": needs a reply (or its drafted reply sent).
+Reads leads/leads.csv. "interested": needs a reply (or its drafted reply sent).
 Nudges for "time_asked": step 2 after 1 day, step 3 after 3 days, step 4 after
 7 days; 7 days after step 4 the lead closes as lost.
 Calls: "call_booked" with a call_date today or tomorrow.
@@ -23,7 +23,7 @@ OPEN = {"time_asked"}
 
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
-    parser.add_argument("--csv", default="outbound/leads.csv", help="the shared leads table")
+    parser.add_argument("--csv", default="leads/leads.csv", help="the shared leads table")
     parser.add_argument("--today", default=date.today().isoformat(), help="YYYY-MM-DD")
     args = parser.parse_args()
     today = date.fromisoformat(args.today)

@@ -1,8 +1,8 @@
-"""Add leads who emailed first to the shared leads table (outbound/leads.csv).
+"""Add leads who emailed first to the shared leads table (leads/leads.csv).
 
 Usage (from the project root):
-    python .claude/skills/leads-onboarding/scripts/add_lead.py inquiries.json
-    python .claude/skills/leads-onboarding/scripts/add_lead.py inquiries.json --csv path/to/leads.csv
+    python .claude/skills/leads-generation/scripts/add_inbound.py inquiries.json
+    python .claude/skills/leads-generation/scripts/add_inbound.py inquiries.json --csv path/to/leads.csv
 
 Input: a JSON array. Required: name, email. Optional: company, website, country,
 thread, summary, score (hot, warm, cold), status (interested or not_a_fit, default
@@ -36,7 +36,7 @@ def domain_of(url: str) -> str:
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument("input")
-    parser.add_argument("--csv", default="outbound/leads.csv", help="the shared leads table")
+    parser.add_argument("--csv", default="leads/leads.csv", help="the shared leads table")
     args = parser.parse_args()
 
     csv_path = Path(args.csv)

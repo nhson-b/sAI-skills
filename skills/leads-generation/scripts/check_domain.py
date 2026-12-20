@@ -1,8 +1,8 @@
 """Check a sending domain's email records: MX, SPF, DKIM, DMARC.
 
 Usage:
-    python .claude/skills/email-outbound/scripts/check_domain.py example.com
-    python .claude/skills/email-outbound/scripts/check_domain.py example.com --selector s1
+    python .claude/skills/leads-generation/scripts/check_domain.py example.com
+    python .claude/skills/leads-generation/scripts/check_domain.py example.com --selector s1
 
 Uses public DNS over HTTPS (dns.google), so it needs web access but no tools.
 DKIM selector defaults to google (Google Workspace); Microsoft 365 uses selector1 and selector2.

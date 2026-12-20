@@ -9,7 +9,7 @@ Goal: one personalized first email per ready lead, grouped into one campaign per
 - Skip consent-only leads (`sending-rules.md`, Countries).
 
 ## 2. One campaign per signal
-Group leads by `signal_type`. Each group is a campaign named `YYYY-MM-<signal_type>` (e.g. `2027-01-hiring`), in `outbound/campaigns/<campaign>/`.
+Group leads by `signal_type`. Each group is a campaign named `YYYY-MM-<signal_type>` (e.g. `2027-01-hiring`), in `leads/campaigns/<campaign>/`.
 Each campaign names the problem that signal points to, in the prospect's words, and links it to the part of the offer that solves it.
 
 ## 3. Write the sequence once per campaign
@@ -31,11 +31,11 @@ Check before saving:
 - Swap test: if you could swap in another company's name and it still works, rewrite line 1.
 - No invented facts, results or clients.
 - No AI tells: "I hope this finds you well", "it's not X, it's Y", triple lists of adjectives, em dashes.
-- Follows the Voice in `outbound/profile.md`.
+- Follows the Voice in `leads/profile.md`.
 
 ## 5. Send
 - After drafting: lead `status` = `drafted`, `campaign` = the campaign, `step` = `0`. Stops a lead being drafted twice.
-- If `outbound/sending.md` allows (see `sending-rules.md`), send each drafted lead's email in the cap. The user's switch (`status: on`) is their standing approval.
+- If `leads/sending.md` allows (see `sending-rules.md`), send each drafted lead's email in the cap. The user's switch (`status: on`) is their standing approval.
 - After each send: `status` = `contacted`, `step` = `1`, `last_contacted` = today, and `Sent: <date time UTC>` under the draft.
 - Leads in countries not in `send_countries`: `status` = `hold`.
 - Sending off or a field missing: leave leads `drafted`, say what's missing.

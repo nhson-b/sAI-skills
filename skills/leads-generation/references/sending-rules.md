@@ -1,6 +1,6 @@
 # Sending rules
 
-Every stage that sends follows these. `outbound/sending.md` holds the settings.
+Every stage that sends follows these. `leads/sending.md` holds the settings.
 
 ## The switch
 Send only if `status: on` and these are filled: `from_account`, `gmail_connector`, `sender_name`, `send_countries`, `opt_out_line`, `warmup_start`. `postal_address` may be empty (see Countries).
@@ -16,7 +16,7 @@ Today's cap comes from days since `warmup_start`:
 | 2 | 14 to 20 | 5 |
 | 3 | 21 and later | 10 |
 
-- Count today's sends: leads with `status` = `contacted` and `last_contacted` = today. Replies to interested leads (`leads-onboarding`) don't count: they aren't cold email.
+- Count today's sends: leads with `status` = `contacted` and `last_contacted` = today. Replies to interested leads (`interested-leads.md`) don't count: they aren't cold email.
 - Follow-ups go first. New emails fill what's left.
 - On the first day of a new step, check before sending: search the mailbox for bounces (`from:mailer-daemon newer_than:7d`) and Gmail warnings. Bounces under 2% of the last 7 days' sends and no warning: move up. Otherwise stay on the previous cap, report it, recheck tomorrow.
 - 10 a day is the ceiling per mailbox. More volume means more mailboxes on a secondary domain, each with its own ramp.
@@ -31,7 +31,7 @@ Today's cap comes from days since `warmup_start`:
 
 ## Never send to
 - A lead whose `country` isn't in `send_countries`.
-- Status `hold`, `replied`, `interested`, `time_asked`, `call_booked`, `do_not_contact`, `not_a_fit`, `lost`, `spam` or `won`. (`interested` onwards belong to `leads-onboarding`.)
+- Status `hold`, `replied`, `interested`, `time_asked`, `call_booked`, `do_not_contact`, `not_a_fit`, `lost`, `spam` or `won`. (`interested` onwards are handled by `interested-leads.md`.)
 - Countries that need prior consent for B2B email (for example Germany, Italy).
 - UK sole traders and partnerships (they count as individuals).
 

@@ -1,6 +1,6 @@
 # Find leads
 
-Goal: add companies that fit the ideal client and show a hot signal now to `outbound/leads.csv`.
+Goal: add companies that fit the ideal client and show a hot signal now to `leads/leads.csv`.
 
 ## Run size: top up, don't stockpile
 Hot signals go stale in weeks, so find only what sending can use.
@@ -23,7 +23,7 @@ Read only public pages and official APIs. Never log in to LinkedIn or scrape it.
 - Skip recruitment agencies and ads "on behalf of a client". The hiring company must be named.
 
 ### Web search
-Use each signal's queries from `outbound/profile.md`. Swap in each sub-type and market from the ideal client.
+Use each signal's queries from `leads/profile.md`. Swap in each sub-type and market from the ideal client.
 Also good: indexed public LinkedIn posts, trade press (client wins, acquisitions, new offices), directories, company careers pages.
 
 Prefer signals from the last 30 days. Older than 90 days: drop.
@@ -73,12 +73,12 @@ Write a JSON array to a scratch file, one object per lead:
 }
 ```
 
-Required: `score`, `company`, `website`, `signal_type`, `signal`, `signal_url`. `signal_type` must be a slug from `outbound/profile.md`.
+Required: `score`, `company`, `website`, `signal_type`, `signal`, `signal_url`. `signal_type` must be a slug from `leads/profile.md`.
 
 ```
-python .claude/skills/email-outbound/scripts/add_leads.py <file.json>
+python .claude/skills/leads-generation/scripts/add_leads.py <file.json>
 ```
-It dedupes by website domain, sets `date_found` and `status: new`, and appends to `outbound/leads.csv`.
+It dedupes by website domain, sets `date_found` and `status: new`, and appends to `leads/leads.csv`.
 
 ## 5. Report
 - The script's summary line.
@@ -87,5 +87,5 @@ It dedupes by website domain, sets `date_found` and `status: new`, and appends t
 
 ## Status values
 `new` > `drafted` > `contacted` > `replied` (any reply) or `interested` (wants to talk) > `time_asked` > `call_booked` > `won` / `lost` / `not_a_fit` / `do_not_contact`.
-`interested`, `time_asked` and `call_booked` are worked by `leads-onboarding` in this same table. `origin` is `outbound` here, `inbound` for leads who emailed first.
+`interested`, `time_asked` and `call_booked` are handled by `interested-leads.md` and `booking.md`, in this same table. `origin` is `outbound` here, `inbound` for leads who emailed first.
 `hold`: drafted but not sendable yet (country not in `send_countries`).

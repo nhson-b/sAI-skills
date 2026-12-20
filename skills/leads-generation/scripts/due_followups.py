@@ -1,8 +1,8 @@
 """List leads whose next follow-up is due.
 
 Usage (from the project root):
-    python .claude/skills/email-outbound/scripts/due_followups.py
-    python .claude/skills/email-outbound/scripts/due_followups.py --today 2027-01-15 --dir path/to/outbound
+    python .claude/skills/leads-generation/scripts/due_followups.py
+    python .claude/skills/leads-generation/scripts/due_followups.py --today 2027-01-15 --dir path/to/outbound
 
 A lead is due when status is "contacted", step is 1 to 4, and the days since
 last_contacted reach the gap for its next step (cadence: day 0, 3, 7, 14, 21+).
@@ -14,7 +14,7 @@ import sys
 from datetime import date
 from pathlib import Path
 
-DEFAULT_DIR = Path("outbound")
+DEFAULT_DIR = Path("leads")
 
 # step already sent -> days to wait before the next step
 GAP_AFTER_STEP = {1: 3, 2: 4, 3: 7, 4: 7}
