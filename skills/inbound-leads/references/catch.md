@@ -4,10 +4,10 @@ Goal: every new lead and every new message from a known lead, from every channel
 
 ## Per channel
 - Gmail inbox and form notification emails: `channels/gmail.md`
-- Typeform or Tally: `channels/forms.md`
+- Typeform, Tally or Google Forms (via its Sheet): `channels/forms.md`
 - WhatsApp through Twilio: `channels/whatsapp.md`
 
-Each gives you, per message: who (name, email or phone), when, what they wrote, and a reference back to it (Gmail thread id, form response id, WhatsApp number).
+Each gives you, per message: who (name, email or phone), when, what they wrote, and a reference back to it (Gmail thread id, form response id or sheet row, WhatsApp number).
 
 ## Sort each message
 1. **Is it a lead?** Someone asking about the business's services, prices, availability, or asking to talk. Not a lead: newsletters, vendors pitching, job applicants, automated mail, spam. Mark per `guardrails.md` section 9 and move on. Don't add pure spam to the table; count it.

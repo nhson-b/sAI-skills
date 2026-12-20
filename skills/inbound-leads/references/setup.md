@@ -20,7 +20,7 @@ Write Business, and `owner_notify` in the switch.
 ## 3. Where leads come from
 Ask: "Where do new leads reach you today? Email, a website form, WhatsApp, DMs, calls?" And: "Roughly how many a week, and what happens to them now?" (this is the before-picture for the report later).
 - Email: which inbox? Turn `gmail: on`.
-- Website form: which tool? Typeform or Tally: offer the direct API (`channels/forms.md`). Anything else: does it email the inbox on each submission? Then it goes through Gmail with `form_notification_query`. If it doesn't email anyone, ask them to turn notifications on in the form tool.
+- Website form: which tool? Typeform or Tally: offer the direct API (`channels/forms.md`). Google Forms: the linked Sheet route (`channels/forms.md`, Google Forms), since its email alerts have no answers in them. Anything else: does it email the inbox on each submission, with the answers in the email? Then it goes through Gmail with `form_notification_query`. If it doesn't email anyone, ask them to turn notifications on in the form tool.
 - WhatsApp: explain the Twilio route and its approval time and costs (`channels/whatsapp.md`). Set it to `off` until the sender is approved; Gmail and forms can go live today.
 - Social DMs (Instagram, Facebook, LinkedIn): not in this version. Tell them so. If those DMs matter, suggest an auto-reply there pointing to the form or WhatsApp.
 - Phone calls: not handled. Same suggestion.
@@ -52,7 +52,7 @@ Ask for the 5 to 10 questions leads ask most, with the answer they'd give. Offer
 ## 9. Connect and test
 For each channel that's on:
 - **Gmail**: connect the business inbox as a Gmail connector. Write `gmail_account`, `gmail_connector`. Build `inquiry_query` with the owner: run it, show the last 10 matches, adjust until it finds enquiries and nothing else. Same for `form_notification_query`.
-- **Forms**: save the token as a network secret for the host (or env `FORMS_TOKEN`), then run `fetch_forms.py` with a `--since` a week back. Show what it found.
+- **Forms**: Typeform or Tally: save the token as a network secret for the host (or env `FORMS_TOKEN`), then run `fetch_forms.py` with a `--since` a week back. Google Forms: link the Sheet, connect Google Drive, find `sheet_id`, then run the download and `sheet_rows.py --after-row 0`. Show what it found.
 - **WhatsApp** (once approved): save the Twilio credential, run `whatsapp.py inbox` for the last day, and send one test message to the owner's own WhatsApp after they message the number first.
 - **Calendar**: list next week's events to check the connector works.
 
@@ -72,7 +72,7 @@ Ask: "Do you want this to run on its own, every hour in business hours?" Explain
 If yes:
 1. The project must be a private git repo with this skill committed at `.claude/skills/inbound-leads/`. Each run clones it, works, commits `inbound/` and pushes. Check first.
 2. Create the task with the scheduling tool this environment offers (a scheduled-task or trigger tool, or the `/schedule` command), using the prompt in `scheduling.md`, filled in. Only a tool whose tasks survive the session counts.
-3. Connectors for the task: the business Gmail and Google Calendar. Credentials for Twilio and the form tool must be on the task's cloud environment as network secrets.
+3. Connectors for the task: the business Gmail and Google Calendar, plus Google Drive for a Google Forms sheet. Credentials for Twilio and the form tool must be on the task's cloud environment as network secrets.
 4. If Claude can't attach connectors or the environment to the task, tell the owner exactly what to add.
 5. No suitable scheduling tool: give the filled prompt and times to paste into their scheduler, and save them to `inbound/schedule-prompt.md`.
 6. Write the schedule into `inbound/switch.md` under "Schedule".

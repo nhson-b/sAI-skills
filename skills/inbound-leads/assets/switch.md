@@ -16,9 +16,13 @@ form_notification_query: {{Gmail search for form notification emails, e.g. from:
 
 ## Forms
 forms: {{on or off}}
-forms_provider: {{typeform or tally}}
-form_ids: {{comma separated}}
-forms_credential: {{"network secret for api.typeform.com" / "api.tally.so", or "env FORMS_TOKEN"}}
+forms_provider: {{typeform, tally or gsheet}}
+form_ids: {{typeform or tally: comma separated; gsheet: leave empty}}
+forms_credential: {{"network secret for api.typeform.com" / "api.tally.so", or "env FORMS_TOKEN"; gsheet: the Google Drive connector name}}
+sheet_id: {{gsheet only: Drive file id of the form's response sheet}}
+sheet_last_row: {{gsheet only: last response row handled, set by every run; 0 at the start}}
+sheet_date_order: {{gsheet only: dmy or mdy}}
+sheet_timezone: {{gsheet only: e.g. Europe/London}}
 
 ## WhatsApp
 whatsapp: {{on or off}}
