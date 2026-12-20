@@ -18,6 +18,11 @@ Orange: the goal. Blue: the owner steps in. Everything else runs on its own.
 
 ### email-leads-generation: from hot signal to booked call
 
+![email-leads-generation workflow map](docs/maps/email-leads-generation.png)
+
+<details>
+<summary>Edit this map (Mermaid source)</summary>
+
 ```mermaid
 flowchart LR
   subgraph S1["Stages 1 to 3: find leads, cold emails, follow-ups"]
@@ -40,9 +45,18 @@ flowchart LR
   class L goal
 ```
 
+After editing, re-render the image: `npx -p @mermaid-js/mermaid-cli mmdc -i map.mmd -o docs/maps/email-leads-generation.png -s 2 -b white`
+
+</details>
+
 Runs on its own as three scheduled tasks: follow-ups daily, interested leads an hour later, new leads and first emails on weekdays.
 
 ### inbound-leads-management: from inbound lead to booked call or sale
+
+![inbound-leads-management workflow map](docs/maps/inbound-leads-management.png)
+
+<details>
+<summary>Edit this map (Mermaid source)</summary>
 
 ```mermaid
 flowchart TB
@@ -82,6 +96,10 @@ flowchart TB
   class G1,G2 goal
   class O1,O1b,F5 owner
 ```
+
+After editing, re-render the image: `npx -p @mermaid-js/mermaid-cli mmdc -i map.mmd -o docs/maps/inbound-leads-management.png -s 2 -b white`
+
+</details>
 
 Runs on its own as one scheduled task, hourly in business hours, one run at a time. Safety: kill switch (`status: off`), draft mode for the first weeks, a cap on sends per run, prices and links only from the Packages table.
 
