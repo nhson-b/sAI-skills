@@ -40,6 +40,14 @@ Then find the decision maker (title from the profile) on the company site or by 
 - Record only an email published on the company's own site (the person's address, or hello@/info@ as fallback). Put that page in `email_source`.
 - A licensed data tool the user has (Hunter, Apollo and the like) is fine too. Name it in `email_source`.
 
+Then look for a public WhatsApp number (first) or phone number, for calls and WhatsApp messages. A minute or two per lead, no more.
+- Optional, not a filter. No number found: leave it empty and keep the lead. Never drop or down-score a lead for it.
+- Where to look: contact page, footer, a "Chat on WhatsApp" button or `wa.me/` / `api.whatsapp.com/send?phone=` link, Google Business Profile, the company's public Facebook or Instagram page.
+- `contact_whatsapp`: only a number clearly on WhatsApp (wa.me link, WhatsApp button or icon, or the page says so). The decision maker's own number first, company number as fallback.
+- `contact_phone`: a published business number not marked as WhatsApp. Skip it if it's the same as `contact_whatsapp`.
+- International format, no spaces: `+447700900123`. The page goes in `phone_source`.
+- Never guess a number or take one from a data broker or leaked list. A licensed data tool the user has is fine; name it in `phone_source`.
+
 ## 3. Score
 Deeper scoring and signal advice: `prospecting/GUIDE.md` (Phase 3 and 4) and `prospecting/references/`.
 - `hot`: fits + signal from the last 30 days + decision maker found.
@@ -70,11 +78,14 @@ Write a JSON array to a scratch file, one object per lead:
   "contact_linkedin": "",
   "contact_email": "",
   "email_source": "",
+  "contact_whatsapp": "",
+  "contact_phone": "",
+  "phone_source": "",
   "notes": ""
 }
 ```
 
-Required: `score`, `company`, `website`, `signal_type`, `signal`, `signal_url`. `signal_type` must be a slug from `leads/profile.md`.
+Required: `score`, `company`, `website`, `signal_type`, `signal`, `signal_url`. `signal_type` must be a slug from `leads/profile.md`. `contact_whatsapp` or `contact_phone` needs `phone_source`.
 
 ```
 python .claude/skills/email-leads-generation/scripts/add_leads.py <file.json>
@@ -84,6 +95,7 @@ It dedupes by website domain, sets `date_found` and `status: new`, and appends t
 ## 5. Report
 - The script's summary line.
 - Top 3 hot leads, one line each on why to contact them first.
+- How many leads got a WhatsApp number and how many a phone number.
 - Signal types that found nothing, so the queries can improve.
 
 ## Status values

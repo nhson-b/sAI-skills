@@ -39,6 +39,9 @@ FIELDS = [
     "contact_linkedin",
     "contact_email",
     "email_source",
+    "contact_whatsapp",
+    "contact_phone",
+    "phone_source",
     "status",
     "campaign",
     "step",
@@ -72,6 +75,24 @@ def domain_of(url: str) -> str:
     return host.removeprefix("www.")
 
 
+def upgrade_header(csv_path: Path) -> list[str]:
+    """Rewrite the CSV with the current FIELDS if its header is older (keeps all data)."""
+    if not csv_path.exists():
+        return FIELDS
+    with csv_path.open(newline="", encoding="utf-8") as f:
+        reader = csv.DictReader(f)
+        header = reader.fieldnames or []
+        rows = list(reader)
+    if all(k in header for k in FIELDS):
+        return header
+    fields = FIELDS + [h for h in header if h not in FIELDS]
+    with csv_path.open("w", newline="", encoding="utf-8") as f:
+        writer = csv.DictWriter(f, fieldnames=fields, lineterminator="\n")
+        writer.writeheader()
+        writer.writerows(rows)
+    return fields
+
+
 def load_existing(csv_path: Path) -> set[str]:
     if not csv_path.exists():
         return set()
@@ -97,6 +118,7 @@ def main() -> int:
         print("No signal slugs in the Hot signals section of profile.md. Run setup first.", file=sys.stderr)
         return 1
 
+    fields = upgrade_header(csv_path)
     seen = load_existing(csv_path)
     added, skipped, invalid = [], [], []
     today = date.today().isoformat()
@@ -118,6 +140,10 @@ def main() -> int:
         if str(lead.get("contact_email", "")).strip() and not str(lead.get("email_source", "")).strip():
             invalid.append((lead["company"], "contact_email needs email_source (page where it is published)"))
             continue
+        has_number = any(str(lead.get(k, "")).strip() for k in ("contact_whatsapp", "contact_phone"))
+        if has_number and not str(lead.get("phone_source", "")).strip():
+            invalid.append((lead["company"], "contact_whatsapp/contact_phone needs phone_source (page where it is published)"))
+            continue
         domain = domain_of(lead["website"])
         if domain in seen:
             skipped.append(lead["company"])
@@ -137,7 +163,7 @@ def main() -> int:
     csv_path.parent.mkdir(parents=True, exist_ok=True)
     new_file = not csv_path.exists()
     with csv_path.open("a", newline="", encoding="utf-8") as f:
-        writer = csv.DictWriter(f, fieldnames=FIELDS)
+        writer = csv.DictWriter(f, fieldnames=fields, restval="", lineterminator="\n")
         if new_file:
             writer.writeheader()
         writer.writerows(added)
