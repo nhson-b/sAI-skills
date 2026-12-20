@@ -1,1 +1,51 @@
 # sAI-skills
+
+The skills sAI builds to remove bottlenecks in digital service businesses with AI.
+One folder per skill. Every skill works with Claude (Claude Code, Claude apps, the Agent SDK).
+
+## What's inside
+
+| Skill | What it does |
+|---|---|
+| _none yet_ | |
+
+The full list lives in [`skills/README.md`](skills/README.md).
+
+## Use a skill
+
+Copy the skill's folder into your project's `.claude/skills/` folder:
+
+```bash
+git clone https://github.com/nhson-b/sAI-skills.git
+cp -r sAI-skills/skills/<skill-name> your-project/.claude/skills/
+```
+
+Claude picks it up in the next session. Ask for the task in your own words, or type `/<skill-name>`.
+
+## Structure
+
+```
+skills/
+  <skill-name>/
+    SKILL.md        # what the skill does and the steps Claude follows
+    references/     # optional: longer guides, checklists, examples
+    scripts/        # optional: helper scripts the skill runs
+template/
+  SKILL.md          # starting point for a new skill
+```
+
+## Add a skill
+
+1. Copy `template/` to `skills/<skill-name>/` (lowercase, hyphens).
+2. Fill in `SKILL.md`. Keep it under 500 lines; move detail into `references/`.
+3. Add a row to the table above and to `skills/README.md`.
+
+## Rules
+
+- This repo is public. No client names, client data, leads, pricing, accounts or credentials. Those stay in private repos.
+- Skills are generic know-how: steps, checklists, prompts, scripts. Business-specific settings go in the project that uses the skill.
+- Skills copied from other repos keep their license and a `SOURCE.md` with the link and date.
+
+## License
+
+MIT. See [LICENSE](LICENSE).
