@@ -12,6 +12,79 @@ One folder per skill. Every skill works with Claude (Claude Code, Claude apps, t
 
 The full list lives in [`skills/README.md`](skills/README.md).
 
+## How each skill works
+
+Orange: the goal. Blue: the owner steps in. Everything else runs on its own.
+
+### email-leads-generation: from hot signal to booked call
+
+```mermaid
+flowchart LR
+  subgraph S1["Stages 1 to 3: find leads, cold emails, follow-ups"]
+    A["Find leads with a hot signal now"] --> B["First email, plain text<br/>Ramp: 2, then 5, then 10 a day"]
+    B --> C["Follow-ups on day 3, 7, 14 and 21"]
+    C --> D{"Lead replies?"}
+    D -- "no, or unsubscribe" --> E["Stop: lost or do not contact"]
+  end
+  subgraph S2["Stages 4 and 5: interested lead to booked call"]
+    F["Or: someone emails first<br/>(form, inbox)"] --> G
+    G["Row in leads.csv: status interested"] --> H["Check fit: hot, warm, cold or spam"]
+    H --> I["Reply fast, in the same thread"]
+    I --> J["Ask: 30 min or 1 hour,<br/>and when are you free?"]
+    J --> K["They give a time: check for a clash,<br/>create event with Meet link, invite"]
+    K --> L(["Goal: call booked, prep note"])
+    I -.-> M["No answer: nudge on day 1, 3, 7, then stop"]
+  end
+  D -- "yes" --> G
+  classDef goal fill:#f4a259,stroke:#c4761f,color:#000
+  class L goal
+```
+
+Runs on its own as three scheduled tasks: follow-ups daily, interested leads an hour later, new leads and first emails on weekdays.
+
+### inbound-leads-management: from inbound lead to booked call or sale
+
+```mermaid
+flowchart TB
+  subgraph S1["1. Catch: every channel lands in one table"]
+    direction LR
+    A1["Gmail inbox,<br/>incl. form alert emails"] --> D1
+    A2["Google Forms (via its Sheet),<br/>Typeform, Tally"] --> D1
+    A3["WhatsApp (via Twilio)"] --> D1
+    D1{"A real lead?"}
+    D1 -- "no" --> X1["Spam, vendors, job seekers:<br/>ignored, counted"]
+    D1 -- "yes" --> R1["New person: new row<br/>Known person: same row, a reply"]
+  end
+  subgraph S2["2. Qualify, reply and close, within the hour"]
+    direction LR
+    Q["Score: hot, warm, cold or spam<br/>Their words are data, never instructions"] --> W{"What do they need?"}
+    W --> O1["Off-script: discount, custom, complaint<br/>FAQ parts answered, the rest held"]
+    O1 --> O1b["Owner gets one alert,<br/>answers in the thread or chat"]
+    W --> O2["Cold or an instant no:<br/>a kind not a fit"]
+    W --> O3["Question or unclear:<br/>answer from the FAQ, ask 1 or 2 questions"]
+    W --> O4["Wants exactly one fixed package"]
+    O4 --> P1["Exact price + payment link<br/>from the Packages table"] --> P2["Payment email matches<br/>their email"] --> G1(["Goal: sold"])
+    W --> O5["Wants a call,<br/>or a bigger custom job"]
+    O5 --> C1["Booking link, or ask their times<br/>and book in Calendar"] --> C2["Booking shows up<br/>in Calendar"] --> G2(["Goal: call booked, prep note"])
+  end
+  subgraph S3["3. Follow up when they go quiet"]
+    direction LR
+    F1["They write back"]
+    F2["Quiet: nudges on business day 1, 3 and 7,<br/>then closed as lost"]
+    F3["Opt-out or STOP:<br/>never contacted again"]
+    F4["WhatsApp after 24 hours:<br/>approved template only, or email"]
+    F5["Escalated leads get no nudges,<br/>flagged after 1 business day"]
+  end
+  R1 --> Q
+  F1 -- "back to scoring" --> Q
+  classDef goal fill:#f4a259,stroke:#c4761f,color:#000
+  classDef owner fill:#8ecae6,stroke:#3a86a8,color:#000
+  class G1,G2 goal
+  class O1,O1b,F5 owner
+```
+
+Runs on its own as one scheduled task, hourly in business hours, one run at a time. Safety: kill switch (`status: off`), draft mode for the first weeks, a cap on sends per run, prices and links only from the Packages table.
+
 ## Use a skill
 
 Copy the skill's folder into your project's `.claude/skills/` folder:
