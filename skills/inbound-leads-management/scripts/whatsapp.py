@@ -1,9 +1,9 @@
 """Read and send WhatsApp messages through Twilio.
 
 Usage (from the project root):
-    python .claude/skills/inbound-leads/scripts/whatsapp.py inbox --sid AC... --to whatsapp:+447700900000 --since 2027-01-12T08:00Z
-    python .claude/skills/inbound-leads/scripts/whatsapp.py send --sid AC... --from whatsapp:+447700900000 --to whatsapp:+447700900123 --body "Hi Sam, ..."
-    python .claude/skills/inbound-leads/scripts/whatsapp.py send --sid AC... --from whatsapp:+447700900000 --to whatsapp:+447700900123 --template HX... --vars '{"1":"Sam"}'
+    python .claude/skills/inbound-leads-management/scripts/whatsapp.py inbox --sid AC... --to whatsapp:+447700900000 --since 2027-01-12T08:00Z
+    python .claude/skills/inbound-leads-management/scripts/whatsapp.py send --sid AC... --from whatsapp:+447700900000 --to whatsapp:+447700900123 --body "Hi Sam, ..."
+    python .claude/skills/inbound-leads-management/scripts/whatsapp.py send --sid AC... --from whatsapp:+447700900000 --to whatsapp:+447700900123 --template HX... --vars '{"1":"Sam"}'
 
 inbox: inbound messages to the business number since --since, as a JSON array
 (direction, from, to, profile_name, body, sent_at ISO UTC, media, sid), oldest

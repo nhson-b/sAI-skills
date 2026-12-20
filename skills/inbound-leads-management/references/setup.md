@@ -72,14 +72,14 @@ Ask: "Do you want this to run on its own, every hour in business hours?" Explain
 - Weekends: ask. Leads come in on weekends too; replying then is an edge.
 
 If yes:
-1. The project must be a private git repo with this skill committed at `.claude/skills/inbound-leads/`. Each run clones it, works, commits `inbound/` and pushes. Check first.
+1. The project must be a private git repo with this skill committed at `.claude/skills/inbound-leads-management/`. Each run clones it, works, commits `inbound/` and pushes. Check first.
 2. Create the task with the scheduling tool this environment offers (a scheduled-task or trigger tool, or the `/schedule` command), using the prompt in `scheduling.md`, filled in. Only a tool whose tasks survive the session counts.
 3. Connectors for the task: the business Gmail and Google Calendar, plus Google Drive for a Google Forms sheet. Credentials for Twilio and the form tool must be on the task's cloud environment as network secrets.
 4. If Claude can't attach connectors or the environment to the task, tell the owner exactly what to add.
 5. No suitable scheduling tool: give the filled prompt and times to paste into their scheduler, and save them to `inbound/schedule-prompt.md`.
 6. Write the schedule into `inbound/switch.md` under "Schedule".
 
-If no: write "Schedule: run by hand". They can say "schedule inbound leads" later.
+If no: write "Schedule: run by hand". They can say "schedule inbound leads management" later.
 
 ## 11. Wrap up
 Show the filled files for a quick check. List what's still missing (connectors, the WhatsApp approval, packages without links) and when the first live run is.

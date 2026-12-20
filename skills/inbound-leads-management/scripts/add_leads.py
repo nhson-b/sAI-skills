@@ -1,8 +1,8 @@
 """Add caught leads to the inbound table (inbound/leads.csv), one row per person across channels.
 
 Usage (from the project root):
-    python .claude/skills/inbound-leads/scripts/add_leads.py caught.json
-    python .claude/skills/inbound-leads/scripts/add_leads.py caught.json --csv path/to/leads.csv
+    python .claude/skills/inbound-leads-management/scripts/add_leads.py caught.json
+    python .claude/skills/inbound-leads-management/scripts/add_leads.py caught.json --csv path/to/leads.csv
 
 Input: a JSON array. Required: channel (gmail, form, whatsapp) and email or phone.
 Optional: name, company, website, country, message, source_ref, thread, received

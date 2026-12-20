@@ -1,7 +1,7 @@
 # The run
 
 One run catches, replies, closes and follows up. Scheduled runs do the whole thing; a run by hand can do part of it.
-All scripts run from the project root: `python .claude/skills/inbound-leads/scripts/<name>.py`.
+All scripts run from the project root: `python .claude/skills/inbound-leads-management/scripts/<name>.py`.
 
 ## 0. Start
 1. One run at a time. If the project is a git repo, pull first. If `run_lock` in `inbound/switch.md` is set and less than 50 minutes old, another run is going: stop and report "Skipped: another run in progress". Otherwise set `run_lock` to now, and (git) commit and push that one change before doing anything else. Older than 50 minutes: a run died; take over.
@@ -14,7 +14,7 @@ Follow `catch.md` for each channel that's on. New people go in with `add_leads.p
 
 ## 2. See what's due
 ```
-python .claude/skills/inbound-leads/scripts/due.py --tz <time zone from the profile> --weekend <days off, default sat,sun>
+python .claude/skills/inbound-leads-management/scripts/due.py --tz <time zone from the profile> --weekend <days off, default sat,sun>
 ```
 It lists, in order: new leads (oldest first, with their age), leads who wrote back, follow-ups due, open WhatsApp windows closing soon, calls today and tomorrow, escalations still open.
 

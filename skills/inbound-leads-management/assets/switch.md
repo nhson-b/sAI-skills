@@ -1,6 +1,6 @@
 # Inbound switch
 
-Rules: `.claude/skills/inbound-leads/references/guardrails.md`.
+Rules: `.claude/skills/inbound-leads-management/references/guardrails.md`.
 
 status: on
 reply_mode: send

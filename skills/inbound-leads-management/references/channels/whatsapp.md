@@ -15,7 +15,7 @@ Costs: Twilio and Meta charge per message or conversation. Tell the business up 
 
 ## Catch
 ```
-python .claude/skills/inbound-leads/scripts/whatsapp.py inbox --sid <AC...> --to <whatsapp:+...> --since <ISO time> --include-outbound
+python .claude/skills/inbound-leads-management/scripts/whatsapp.py inbox --sid <AC...> --to <whatsapp:+...> --since <ISO time> --include-outbound
 ```
 Prints a JSON array of messages: `direction` (`inbound` from leads, `outbound` from the business number), `from`, `to` (as `whatsapp:+...`), `profile_name` when Twilio has it, `body`, `sent_at` (ISO, UTC), `media` (count), `sid`.
 Outbound messages the skill didn't send (not in `inbound/sent-log.csv`) are the owner's: use them like owner replies in Gmail (`channels/gmail.md`, Catch step 4) to clear pending drafts and to leave `escalated`.
@@ -27,11 +27,11 @@ Group messages by sender: several messages in a row are one turn. For each sende
 ## Send
 Inside the 24-hour window (`wa_last_inbound` less than 24 hours ago):
 ```
-python .claude/skills/inbound-leads/scripts/whatsapp.py send --sid <AC...> --from <whatsapp:+...> --to <whatsapp:+...> --body "<text>"
+python .claude/skills/inbound-leads-management/scripts/whatsapp.py send --sid <AC...> --from <whatsapp:+...> --to <whatsapp:+...> --body "<text>"
 ```
 Outside it, only the template:
 ```
-python .claude/skills/inbound-leads/scripts/whatsapp.py send --sid <AC...> --from <whatsapp:+...> --to <whatsapp:+...> --template <HX...> --vars '{"1":"Sam"}'
+python .claude/skills/inbound-leads-management/scripts/whatsapp.py send --sid <AC...> --from <whatsapp:+...> --to <whatsapp:+...> --template <HX...> --vars '{"1":"Sam"}'
 ```
 It prints the message SID and status, or the error. Errors that matter:
 - 63016: outside the window. Use the template.

@@ -41,7 +41,7 @@ A message can have several parts: answer the question and make the move in the s
 ## 4. Send and update
 Send per `reply_mode` and the channel file. Then, for each lead:
 ```
-python .claude/skills/inbound-leads/scripts/update_lead.py --lead <email or phone> --set status=replied step=0 last_outbound=now --log "reply: <one-line summary>"
+python .claude/skills/inbound-leads-management/scripts/update_lead.py --lead <email or phone> --set status=replied step=0 last_outbound=now --log "reply: <one-line summary>"
 ```
 Statuses after the move: `replied` (answered or asked questions), `time_asked` or `link_sent` (`close.md`), `escalated`, `not_a_fit`.
 `step=0` means no follow-up sent yet. `--log` adds a line to `inbound/sent-log.csv` (channel and recipient come from the row).

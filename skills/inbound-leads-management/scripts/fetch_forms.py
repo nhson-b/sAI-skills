@@ -1,9 +1,9 @@
 """Fetch new form submissions from Typeform or Tally and print them as JSON.
 
 Usage (from the project root):
-    python .claude/skills/inbound-leads/scripts/fetch_forms.py --provider typeform --forms abc123,def456 --since 2027-01-12T08:00Z
-    python .claude/skills/inbound-leads/scripts/fetch_forms.py --provider tally --forms wM9xYz --since 2027-01-12T08:00Z
-    python .claude/skills/inbound-leads/scripts/fetch_forms.py --provider typeform --forms abc123 --since 2027-01-01 --raw saved_response.json
+    python .claude/skills/inbound-leads-management/scripts/fetch_forms.py --provider typeform --forms abc123,def456 --since 2027-01-12T08:00Z
+    python .claude/skills/inbound-leads-management/scripts/fetch_forms.py --provider tally --forms wM9xYz --since 2027-01-12T08:00Z
+    python .claude/skills/inbound-leads-management/scripts/fetch_forms.py --provider typeform --forms abc123 --since 2027-01-01 --raw saved_response.json
 
 Prints a JSON array: provider, form_id, response_id, submitted_at (ISO UTC),
 fields ({question title: answer}). Only submissions at or after --since.

@@ -1,9 +1,9 @@
 ---
-name: inbound-leads
+name: inbound-leads-management
 description: Handles every inbound lead for a business that gets more leads than it can answer. Catches new leads from the Gmail inbox (including website form notifications), form tools (Typeform, Tally, Google Forms via its Sheet) and WhatsApp (via Twilio), replies within the hour on autopilot, qualifies them, answers questions from approved facts, follows up when they go quiet, and ends each lead in one of two ways - a call booked in Google Calendar, or a sale through the business's own payment link for a fixed package. Escalates anything off-script (custom scope, discounts, complaints) to the owner. Use when the user wants to handle inbound leads or inquiries, reply to new leads, catch leads from forms or WhatsApp, qualify leads, book calls with inbound leads, send payment links, follow up on quiet leads, check the inbound pipeline, or put inbound lead handling on autopilot. On first use it runs a setup interview, which ends by asking about the scheduled task.
 ---
 
-# Inbound leads
+# Inbound leads management
 
 Every lead that reaches the business gets a fast, specific reply and a clear next step: a call or a purchase. Every lead is one row in `inbound/leads.csv` that moves along:
 

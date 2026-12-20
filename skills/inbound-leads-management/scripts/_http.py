@@ -34,7 +34,7 @@ def request(method: str, url: str, headers=None, form=None, timeout: int = 30):
     data = urllib.parse.urlencode(form).encode() if form is not None else None
     req = urllib.request.Request(url, data=data, method=method)
     req.add_header("Accept", "application/json")
-    req.add_header("User-Agent", "inbound-leads-skill/1.0")
+    req.add_header("User-Agent", "inbound-leads-management-skill/1.0")
     if data is not None:
         req.add_header("Content-Type", "application/x-www-form-urlencoded")
     for k, v in (headers or {}).items():

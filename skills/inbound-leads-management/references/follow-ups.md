@@ -25,7 +25,7 @@ After step 3 with no answer for 7 more business days: `status: lost`, `notes: no
 
 ## Update
 ```
-python .claude/skills/inbound-leads/scripts/update_lead.py --lead <email or phone> --set step=<n> last_outbound=now --log "follow-up <n>"
+python .claude/skills/inbound-leads-management/scripts/update_lead.py --lead <email or phone> --set step=<n> last_outbound=now --log "follow-up <n>"
 ```
 Drafted, not sent: set `draft` instead (`respond.md` section 4) and leave `step` until it's sent.
 Any message from them stops the follow-ups and sets `step=0` (`respond.md` section 5).

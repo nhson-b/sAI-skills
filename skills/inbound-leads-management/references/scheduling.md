@@ -6,7 +6,7 @@ Cron example, hourly 8:07 to 19:07 Monday to Friday in London: `CRON_TZ=Europe/L
 
 ## Inbound run (hourly, business hours)
 ```
-Run the inbound-leads skill's full run in the repo <owner/repo>, branch <branch> (read CLAUDE.md if there is one, then .claude/skills/inbound-leads/SKILL.md and references/guardrails.md first).
+Run the inbound-leads-management skill's full run in the repo <owner/repo>, branch <branch> (read CLAUDE.md if there is one, then .claude/skills/inbound-leads-management/SKILL.md and references/guardrails.md first).
 
 1. Read inbound/switch.md and inbound/profile.md. Respect run_lock (references/run.md step 0). status off: catch and draft only, send nothing.
 2. Follow references/run.md: catch new leads and messages since last_run from every channel that's on (Gmail with only the connector for <business inbox>; forms with scripts/fetch_forms.py, or for Google Forms the Drive connector download plus scripts/sheet_rows.py, then set sheet_last_row; WhatsApp with scripts/whatsapp.py), then qualify, reply, close and follow up.

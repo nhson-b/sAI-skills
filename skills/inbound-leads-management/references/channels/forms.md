@@ -16,7 +16,7 @@ In a cloud session, save it as a network secret for that host (the environment's
 
 ## Catch
 ```
-python .claude/skills/inbound-leads/scripts/fetch_forms.py --provider typeform --forms <id1,id2> --since <ISO time>
+python .claude/skills/inbound-leads-management/scripts/fetch_forms.py --provider typeform --forms <id1,id2> --since <ISO time>
 ```
 It prints a JSON array, one item per submission: `provider`, `form_id`, `response_id`, `submitted_at`, and `fields` (question title to answer). Read the fields to find the name, email, phone, company, website and message, then add them with `add_leads.py` (`channel: form`, `source_ref: <provider>:<response_id>`).
 
@@ -36,7 +36,7 @@ Each run:
 1. Download the sheet with the Drive connector: `download_file_content`, `fileId` = `sheet_id`, `exportMimeType` = `text/csv`. It exports the first tab, which is the form's responses tab unless someone moved it. Save the returned content (base64 is fine) to a scratch file.
 2. Run:
 ```
-python .claude/skills/inbound-leads/scripts/sheet_rows.py <file> --after-row <sheet_last_row> --date-order <sheet_date_order> --tz <sheet_timezone>
+python .claude/skills/inbound-leads-management/scripts/sheet_rows.py <file> --after-row <sheet_last_row> --date-order <sheet_date_order> --tz <sheet_timezone>
 ```
 3. It prints the new responses as JSON (same shape as above, `provider: gsheet`, `response_id: row-<n>`) and `last_row: <n>` on stderr. Add the leads with `add_leads.py` (`channel: form`, `source_ref: gsheet:row-<n>`, `received: submitted_at`).
 4. Once they're saved, set `sheet_last_row` in `inbound/switch.md` to that `last_row`.

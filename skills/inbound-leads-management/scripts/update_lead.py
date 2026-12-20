@@ -1,10 +1,10 @@
 """Change one lead's row in the inbound table, and log a sent message.
 
 Usage (from the project root):
-    python .claude/skills/inbound-leads/scripts/update_lead.py --lead sam@acme.com --set status=replied step=0 last_outbound=now --log "reply: answered timeline, asked budget"
-    python .claude/skills/inbound-leads/scripts/update_lead.py --lead +447700900123 --set status=link_sent path=buy package="Starter site" link_sent_date=now --log "payment link: Starter site"
-    python .claude/skills/inbound-leads/scripts/update_lead.py --lead sam@acme.com --set "draft=2027-01-12 reply -> link_sent"
-    python .claude/skills/inbound-leads/scripts/update_lead.py --lead sam@acme.com --set status=link_sent draft= last_outbound=2027-01-12T10:40Z
+    python .claude/skills/inbound-leads-management/scripts/update_lead.py --lead sam@acme.com --set status=replied step=0 last_outbound=now --log "reply: answered timeline, asked budget"
+    python .claude/skills/inbound-leads-management/scripts/update_lead.py --lead +447700900123 --set status=link_sent path=buy package="Starter site" link_sent_date=now --log "payment link: Starter site"
+    python .claude/skills/inbound-leads-management/scripts/update_lead.py --lead sam@acme.com --set "draft=2027-01-12 reply -> link_sent"
+    python .claude/skills/inbound-leads-management/scripts/update_lead.py --lead sam@acme.com --set status=link_sent draft= last_outbound=2027-01-12T10:40Z
 
 --lead: the lead's email or phone. --set: field=value pairs; "now" means the
 current UTC time; "field=" empties it. --note: appended to notes with today's date. --log "kind:

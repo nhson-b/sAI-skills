@@ -1,8 +1,8 @@
 """New Google Forms responses from the form's linked Google Sheet, exported as CSV.
 
 Usage (from the project root):
-    python .claude/skills/inbound-leads/scripts/sheet_rows.py export.csv --after-row 41
-    python .claude/skills/inbound-leads/scripts/sheet_rows.py export.b64 --after-row 41 --date-order dmy --tz Europe/London
+    python .claude/skills/inbound-leads-management/scripts/sheet_rows.py export.csv --after-row 41
+    python .claude/skills/inbound-leads-management/scripts/sheet_rows.py export.b64 --after-row 41 --date-order dmy --tz Europe/London
 
 The input is the response sheet downloaded through the Google Drive connector
 (download_file_content, exportMimeType text/csv). Plain CSV or the base64 the

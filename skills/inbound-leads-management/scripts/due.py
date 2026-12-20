@@ -1,8 +1,8 @@
 """List what needs doing now in the inbound table: new leads, replies, follow-ups, WhatsApp windows, calls, escalations, drafts.
 
 Usage (from the project root):
-    python .claude/skills/inbound-leads/scripts/due.py --tz Europe/London
-    python .claude/skills/inbound-leads/scripts/due.py --tz Europe/London --weekend sat,sun --now 2027-01-15T10:00Z --csv path/to/leads.csv
+    python .claude/skills/inbound-leads-management/scripts/due.py --tz Europe/London
+    python .claude/skills/inbound-leads-management/scripts/due.py --tz Europe/London --weekend sat,sun --now 2027-01-15T10:00Z --csv path/to/leads.csv
 
 New: status "new" with no pending draft, oldest first, with age (over 60
 minutes is late). Wrote back: open or booked leads whose last_inbound is after
