@@ -38,14 +38,25 @@ Ask: how should emails sound? Any words or styles to avoid? Default: casual but 
 Write the Voice section.
 
 ## 6. Sending
-Explain first, in one or two lines each:
-- Use a dedicated sending mailbox, never the user's personal or main business inbox, so a ban can't hit it. Best: a secondary domain with SPF, DKIM and DMARC. A new Gmail works to start.
-- The mailbox must be connected to Claude as a Gmail connector. Note the connector's name and tool prefix.
-- New mailboxes warm up: 2 a day for two weeks, then 5, then 10 (see `sending-rules.md`).
+Ask first: "Do you have your own domain to send from, or should we start with a free Gmail?"
 
-Ask: sending address, connector name, sender first name, postal address (or none yet), countries to email, warm-up start date (today if new).
-Pick `send_countries` with `sending-rules.md` "Countries": with no postal address, leave out the US and Canada.
-Fill `outbound/sending.md`. Leave `status: off` until the user says go, then set `status: on`.
+**Option A: no domain (free Gmail)**
+- Create a new Gmail just for outreach. Never the user's personal inbox, so a ban can't hit it. Real name and photo on the account.
+- Connect it to Claude as a Gmail connector. Note the connector's name and tool prefix.
+- Set `mailbox_type: gmail`.
+- Fine to start. Once there's revenue, move to option B: lower ban risk and room for more mailboxes.
+
+**Option B: own domain**
+- Follow `domain-setup.md`: pick a secondary domain, set up a Google Workspace mailbox on it, add SPF, DKIM and DMARC, then run `scripts/check_domain.py <domain>` until every line says OK.
+- Connect the mailbox to Claude as a Gmail connector.
+- Set `mailbox_type: domain` and `domain`.
+- Don't set `status: on` until the domain check passes.
+
+Both options:
+- New mailboxes warm up: 2 a day for two weeks, then 5, then 10 (see `sending-rules.md`).
+- Ask: sending address, connector name, sender first name, postal address (or none yet), countries to email, warm-up start date (today if new).
+- Pick `send_countries` with `sending-rules.md` "Countries": with no postal address, leave out the US and Canada.
+- Fill `outbound/sending.md`. Leave `status: off` until the user says go, then set `status: on`.
 
 ## 7. Scheduled tasks (always ask)
 Ask: "Do you want this to run on its own every day?" Explain the two tasks:

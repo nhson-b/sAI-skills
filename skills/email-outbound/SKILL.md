@@ -1,6 +1,6 @@
 ---
 name: email-outbound
-description: Run B2B cold email outbound end to end. Find leads that show a buying signal right now, write personalized first emails, send follow-ups on day 3, 7, 14 and 21, stop on reply, and run it all on a schedule. Use when the user wants to set up outbound, find leads, build a lead list, write or send cold emails, send follow-ups, check replies, or put outbound on autopilot. On first use it runs setup, which ends by asking about scheduled tasks.
+description: Run B2B cold email outbound end to end. Find leads that show a buying signal right now, write personalized first emails, send follow-ups on day 3, 7, 14 and 21, stop on reply, and run it all on a schedule. Use when the user wants to set up outbound, find leads, build a lead list, write or send cold emails, send follow-ups, check replies, or put outbound on autopilot, or set up and check a sending domain or mailbox (SPF, DKIM, DMARC, switching from Gmail to a domain). On first use it runs setup, which ends by asking about scheduled tasks.
 ---
 
 # Email outbound
@@ -13,6 +13,7 @@ Three stages share one pipeline file:
 3. **Follow-ups**: check replies first, then send day 3, 7, 14 and 21+ steps. Stop on any reply. See `references/follow-ups.md`.
 
 Sending rules, the warm-up ramp and compliance live in `references/sending-rules.md`. Every stage follows them.
+Two ways to send, chosen in setup: a free Gmail (no domain needed), or a mailbox on the user's own domain (`references/domain-setup.md`, checked with `scripts/check_domain.py`).
 
 ## Where things live (in the user's project)
 
@@ -36,6 +37,7 @@ Starting copies are in `assets/`. The scripts in `scripts/` read and write `outb
    - "follow up", "check replies" → follow-ups.
    - "run outbound", "do today's outbound" → follow-ups first, then find leads, then first emails.
    - "put it on autopilot", "schedule it" → the scheduling part of `references/setup.md`.
+   - "use my domain", "switch to a domain", "check my domain" → `references/domain-setup.md`.
 3. End every run with a short report. Lead with replies and anything that needs the user.
 
 ## Ground rules

@@ -4,6 +4,7 @@ Every stage that sends follows these. `outbound/sending.md` holds the settings.
 
 ## The switch
 Send only if `status: on` and these are filled: `from_account`, `gmail_connector`, `sender_name`, `send_countries`, `opt_out_line`, `warmup_start`. `postal_address` may be empty (see Countries).
+With `mailbox_type: domain`, `scripts/check_domain.py <domain>` must also pass (all OK). Run it before the first send and whenever bounces rise.
 Otherwise: draft, don't send, and say what's missing.
 
 ## Ramp (warm-up)
@@ -46,6 +47,6 @@ Today's cap comes from days since `warmup_start`:
 
 ## Deliverability basics
 - Dedicated mailbox, never a personal or main business inbox.
-- Secondary domain with SPF, DKIM and DMARC once there's budget.
+- Free Gmail is fine to start. A secondary domain with SPF, DKIM and DMARC (`domain-setup.md`) is safer and scales to more mailboxes.
 - Send only to emails published by the company or from a licensed tool. Guessed addresses bounce.
 - Change volume slowly. Sudden jumps get flagged.

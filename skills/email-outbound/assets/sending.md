@@ -3,6 +3,8 @@
 Rules: `.claude/skills/email-outbound/references/sending-rules.md`.
 
 status: off
+mailbox_type: {{gmail or domain}}
+domain: {{sending domain, empty for gmail}}
 from_account: {{dedicated sending address}}
 gmail_connector: {{connector name and tool prefix}}
 sender_name: {{first name}}, {{business name}}
