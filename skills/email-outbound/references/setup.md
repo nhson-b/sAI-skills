@@ -3,6 +3,7 @@
 Goal: fill `outbound/profile.md` and `outbound/sending.md`, create the pipeline, then put the work on a schedule.
 
 ## Rules
+- Before asking, read what the project already has (`CLAUDE.md`, a `context/` folder, a README). Prefill from it and only ask to confirm or fill gaps. Never ask twice for something written down.
 - Ask in small batches (3 to 5 questions), plain words, one topic at a time. Offer examples so answers are quick.
 - Write each file as soon as its answers are in.
 - "Not sure" and "none yet" are fine answers. Write them down as such. Never invent proof or numbers.
