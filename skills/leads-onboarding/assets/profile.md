@@ -35,7 +35,6 @@ Filled in during setup. Every step reads this file.
 - days_ahead: 7 business days
 - min_notice: 24 hours
 - meeting_link: Google Meet
-- booking link (backup): {{link, or "none"}}
 
 ## Schedule
 {{filled in by setup: task name and times, or "run by hand"}}

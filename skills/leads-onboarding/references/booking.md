@@ -2,7 +2,7 @@
 
 Goal: the lead picks a time, and the call is in both calendars with a meeting link. This is the last step.
 
-Needs the Google Calendar connector for the calendar in `leads/profile.md`. Without it: offer the booking link if the profile has one, else write `[two times]` in a draft and tell the user to connect the calendar.
+Needs the Google Calendar connector for the calendar in `leads/profile.md`. Without it: write `[two times]` in a draft and tell the user to connect the calendar. Never send a booking link: the lead talks to a person, not a scheduling page.
 
 ## 1. Find free times
 - Look in the profile's calendar for free slots of `call_length` (plus `buffer`), inside `call_hours`, from `min_notice` ahead up to `days_ahead`.
@@ -11,7 +11,7 @@ Needs the Google Calendar connector for the calendar in `leads/profile.md`. With
 - Don't hold slots on the calendar. Re-check before booking instead.
 
 ## 2. Offer them
-In the reply: the two times, written in the lead's time zone, for example "Tue 14 Jan, 10:00 or Thu 16 Jan, 14:30 (UK time)". Add the booking link as a third option if the profile has one.
+In the reply: the two times, written in the lead's time zone, for example "Tue 14 Jan, 10:00 or Thu 16 Jan, 14:30 (UK time)". Then ask for their view: "Does either work, or is there a time that suits you better?" Their answer decides the next step (section 3).
 Set `status` = `times_offered`, `times_offered` = both slots in ISO format (`2027-01-14T10:00+00:00; 2027-01-16T14:30+00:00`).
 
 ## 3. Book when they pick

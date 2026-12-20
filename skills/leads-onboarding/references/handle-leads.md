@@ -22,7 +22,7 @@ Aim for under an hour, in business hours.
 
 | Score | Reply |
 |---|---|
-| hot | Thank them for something specific. Confirm you can help. Offer two times (`booking.md`). One question to prep the call. |
+| hot | Thank them for something specific. Confirm you can help. Offer two times and ask if either works or what suits them better (`booking.md`). One question to prep the call. |
 | warm | Specific thanks. Ask the 2 or 3 questions that decide fit (need, timeline, budget range). Offer two times as an option. |
 | cold | Honest and kind: what you do and don't do. Leave the door open. Always a draft. |
 

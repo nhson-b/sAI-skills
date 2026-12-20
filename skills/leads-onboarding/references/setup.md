@@ -30,7 +30,6 @@ Ask:
 - Call length (default 30 minutes) and buffer between meetings (default 15).
 - Call hours (default the business hours) and how far ahead to offer (default the next 2 to 7 business days, at least 24 hours' notice).
 - Video link: Google Meet (default) or a fixed link.
-- A booking link as a backup option (Calendly, Cal.com), or none.
 
 ## 6. Scheduled tasks (always ask)
 Ask: "Do you want this to check leads and book calls on its own?" Explain the task:
