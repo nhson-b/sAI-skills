@@ -24,13 +24,13 @@ Run the email-leads-generation skill's interested-leads and booking stages in th
 5. Report only if something happened: calls booked first (with prep notes; research the company through Obscura, scripts/web_search.py and obscura fetch, built-in web tools only as fallback), then anything waiting on the owner, then replies and nudges sent.
 ```
 
-## Leads and first emails (weekdays, 3 hours after follow-ups)
+## Leads and first emails (daily, 3 hours after follow-ups)
 ```
 Run the email-leads-generation skill's find-leads and first-emails stages in the repo <owner/repo>, branch <branch>.
 
-1. Find leads: follow references/find-leads.md. Size the run by its top-up rule (2 days of sending, at most 20); if already there, skip the search. Countries in send_countries first. Search the web and open pages only through Obscura: LinkedIn's public job search first (scripts/linkedin_jobs.py, logged out, never an account, stop at a sign-in wall), then scripts/web_search.py; built-in web search and fetch only if Obscura fails, and say so. Save with scripts/add_leads.py.
+1. Find leads: follow references/find-leads.md. Find leads_per_day new leads (default 100, the rule of 100), saving in batches of about 20 as you go; if today's adds already reach it, skip the search. Countries in send_countries first. Search the web and open pages only through Obscura: LinkedIn's public job search first (scripts/linkedin_jobs.py, logged out, never an account, stop at a sign-in wall), then scripts/web_search.py; built-in web search and fetch only if Obscura fails, and say so. Save with scripts/add_leads.py.
 2. First emails: follow references/first-emails.md for hot and warm leads with status new.
 3. Send only as leads/sending.md allows: status on, only from <sending address> through its Gmail connector, countries in send_countries, today's cap minus today's sends. Set other countries to hold. If the connector is missing, send nothing and say so. On a Gmail error or bounces above 2%, set status off and stop.
 4. Commit changes to leads/ (nothing secret) and push to <branch>.
-5. Report: leads added (or why the search was skipped), emails sent and to whom, leads on hold, anything that needs the owner.
+5. Report: leads added vs leads_per_day (or why the search was skipped), the unsent backlog, emails sent and to whom, leads on hold, anything that needs the owner.
 ```

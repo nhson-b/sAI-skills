@@ -25,6 +25,9 @@ One line per signal, format "- `slug`: what it looks like. Queries: ...". `scrip
 
 - `{{signal_slug}}`: {{what it looks like}}. Queries: {{2 or 3 search queries}}
 
+## Lead volume
+- leads_per_day: 100 (the rule of 100: new leads found every day, whatever the send cap; the backlog waits as status `new`)
+
 ## Voice
 - {{e.g. casual but professional, short sentences, no em dashes, no hype}}
 

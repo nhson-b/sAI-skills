@@ -64,7 +64,7 @@ Ask: "Do you want this to run on its own every day?" Explain the three tasks:
 |---|---|---|
 | Follow-ups | daily, early morning in the prospects' time zone | check replies (a yes turns `interested`), send due follow-ups |
 | Interested leads | daily, 1 hour after follow-ups (or every 1 to 2 hours in business hours) | reply to interested leads, nudges, book calls |
-| Leads and first emails | weekdays, 3 hours after follow-ups | find leads, write and send first emails |
+| Leads and first emails | daily, 3 hours after follow-ups | find `leads_per_day` new leads (default 100), write and send first emails |
 
 - Follow-ups run first so they get the daily cap before new emails, and today's yes replies get answered the same day.
 - Keep the tasks apart so they never run at the same time: they all write the table and push it.

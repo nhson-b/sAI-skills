@@ -53,7 +53,7 @@ After editing, re-render the image: `npx -p @mermaid-js/mermaid-cli mmdc -i map.
 
 </details>
 
-Runs on its own as three scheduled tasks: follow-ups daily, interested leads an hour later, new leads and first emails on weekdays.
+Runs on its own as three scheduled tasks: follow-ups daily, interested leads an hour later, new leads (100 a day by default) and first emails daily.
 
 ### inbound-leads-management: from inbound lead to booked call or sale
 

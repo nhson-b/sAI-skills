@@ -2,13 +2,13 @@
 
 Goal: add companies that fit the ideal client and show a hot signal now to `leads/leads.csv`.
 
-## Run size: top up, don't stockpile
-Hot signals go stale in weeks, so find only what sending can use.
-- Count ready leads: status `new` or `drafted`, score `hot` or `warm`, a `contact_email`, country in `send_countries`.
-- Target: 2 days of sending, so 2 x today's cap (`sending-rules.md`, Ramp). Find enough to reach it, at most 20 per run.
-- Already at the target: skip the search and say so.
-- Run by hand with no number given: 10.
+## Run size: the rule of 100
+Volume wins: find `leads_per_day` new leads every day (`leads/profile.md`, Lead volume; 100 if it's missing), whatever today's send cap is. Sending stays capped by the Ramp (`sending-rules.md`). Leads past today's cap wait as status `new` and go out on later days, freshest signal first.
+- Count today's adds first (`date_found` = today) and find the rest. Already at the target: skip the search and say so.
+- Save in batches of about 20 with `scripts/add_leads.py` as you go, so a run that's cut short keeps what it found.
+- Run by hand with no number given: `leads_per_day`.
 - Countries in `send_countries` first. Other ideal-client markets only to fill the run (they go on `hold`).
+- Search budget spent and still short: save what you have, report the gap and which sources ran dry.
 
 ## 1. Search
 Read only public pages and official APIs. Never log in to LinkedIn or use an account there. Its public, logged-out job search (`scripts/linkedin_jobs.py`, through Obscura, capped) is the first source for hiring signals; a sign-in wall means skip it for the run. If a site blocks bots, note it and move on.
