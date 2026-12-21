@@ -53,7 +53,7 @@ nav .wrap{display:flex;align-items:center;justify-content:space-between;height:6
 .btn[aria-disabled=true]{color:var(--soft);cursor:default;border-style:dashed}
 .btn[aria-disabled=true]:active{transform:none}
 @media (hover:hover) and (pointer:fine){.btn.sec:hover{background:var(--bg2)}.btn.pri:hover{background:color-mix(in srgb,var(--ink) 86%,var(--acc))}}
-.btn:focus-visible,.tab:focus-visible,.links a:focus-visible,.copy:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.btn:focus-visible,.tab:focus-visible,.links a:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
 header.hero{padding:88px 0 72px;border-bottom:1px solid var(--line)}
 .hero-grid{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:48px;align-items:center}
 .eyebrow{font:500 14px/1 'Geist Mono',ui-monospace,monospace;color:var(--soft);margin:0 0 20px}
@@ -183,8 +183,6 @@ a.card:active{transform:scale(0.98)}
 footer{padding:56px 0 72px}
 .foot{display:flex;flex-wrap:wrap;justify-content:space-between;gap:24px;align-items:flex-end}
 .foot h2{margin:0 0 8px}
-.copy{appearance:none;border:1px solid var(--line);background:var(--card);color:var(--ink);font:500 14px 'Geist Mono',monospace;min-height:44px;padding:0 14px;border-radius:10px;cursor:pointer;transition:transform 160ms var(--ease-out)}
-.copy:active{transform:scale(0.97)}
 .small{font-size:13px;color:var(--soft);margin:24px 0 0}
 @media (max-width:860px){
   .hero-grid,.meter-grid,.panel,.demo{grid-template-columns:minmax(0,1fr)}
@@ -203,7 +201,7 @@ footer{padding:56px 0 72px}
   .theme svg{transition:opacity 150ms ease}
   .stage,.lb.open .stage{transform:none;transition:opacity 150ms ease}
   .frame:active,.x:active{transform:none}
-  .btn:active,.copy:active,a.card:active{transform:none}
+  .btn:active,a.card:active{transform:none}
 }
 </style>
 </head>
@@ -339,8 +337,7 @@ footer{padding:56px 0 72px}
       <p class="sub" style="margin:0">{{CONTACT_SUB}}</p>
     </div>
     <div class="ctas">
-      <a class="btn pri" href="mailto:{{EMAIL}}?subject={{EMAIL_SUBJECT}}">{{CTA}}</a>
-      <button class="copy" id="copy" type="button">{{EMAIL}}</button>
+      <a class="btn pri" href="mailto:{{EMAIL}}?subject={{EMAIL_SUBJECT}}">Book call via email</a>
       <a class="btn sec" id="ig2" aria-disabled="true" title="Instagram handle not set yet">Instagram, coming soon</a>
     </div>
   </div>
@@ -444,12 +441,7 @@ reel.addEventListener('keydown',e=>{if(e.key==='ArrowRight'){e.preventDefault();
 reel.addEventListener('scroll',upd,{passive:true});
 const ro2=new ResizeObserver(upd);ro2.observe(reel);upd();
 
-const copy=document.getElementById('copy');
-copy.addEventListener('click',async()=>{
-  const t=copy.textContent;
-  try{await navigator.clipboard.writeText(t);copy.textContent='Copied';}catch(e){copy.textContent='Copy failed';}
-  setTimeout(()=>{copy.textContent=t},1400);
-});
+
 }
 </script>
 </body>
