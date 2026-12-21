@@ -48,7 +48,10 @@ Starting copies: `assets/blueprint.md`, `assets/skill-brief.md`, `assets/skill-b
     - Gaps: what the call didn't answer that the proposal needs (put these in the diagnosis as questions too).
     - The map artifact link (or `map.png`), and paths to `blueprint.md` and `diagnosis-draft.md`.
     - The diagnosis Gmail draft link, what the owner must fill in (`[timeline]`, and `[price]` only if they price before the build), and: "Say 'send the <Company> diagnosis' when it's ready."
-11. **Send on approval.** When the owner approves ("send the <Company> diagnosis"), send the Gmail draft as they left it: `references/diagnosis.md` section "Review and send".
+11. **Owner's call.** `references/diagnosis.md` section "Review and send".
+    - Approved ("send the <Company> diagnosis"): send the Gmail draft as they left it, then go to the build.
+    - Not approved: the owner adds automations or bottlenecks. Update `notes.md`, the map, `blueprint.md`, briefs and backlog with them. Don't send the diagnosis. Go straight to the build.
+12. **Build.** Build the blueprint's new skills in its order: "Building a proposed skill" below.
 
 ## Building a proposed skill
 When the owner says "build <skill>": open its brief, start from the skills repo's `template/SKILL.md` (or the skill-creator skill), follow the brief's steps and acceptance tests, and keep client data out of it. Then set its backlog row to `built` with the date.

@@ -51,5 +51,6 @@ After writing `diagnosis-draft.md`:
 - The owner reviews in Gmail (edits there) or in chat. Changes asked in chat: make a new Gmail draft with them (an update drops the attachment), delete the old one, update `notes.md`.
 - Send only when the owner says so for this client ("send the <Company> diagnosis", "approved, send it").
 - Before sending, read the draft (`get_draft`): if `[timeline]`, `[price]` or any `[...]` is left, or `to` is empty, don't send. Tell the owner what's missing.
-- Send the draft by its id, as the owner left it. Don't rewrite it.
+- Send the draft by its id, as the owner left it. Don't rewrite it. Then start the build.
+- Not approved: the owner adds automations or bottlenecks instead. Add them to `notes.md`, the map, `blueprint.md`, skill briefs and the backlog (mark them `owner, not from the call`). Don't send the diagnosis: delete the Gmail draft, `notes.md` `diagnosis: not sent`. Go straight to the build.
 - After: `notes.md` `diagnosis: sent <YYYY-MM-DD>`, add the date to the lead's `notes` in the leads table, commit.
