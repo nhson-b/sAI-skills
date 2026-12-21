@@ -24,13 +24,21 @@ Run the email-leads-generation skill's interested-leads and booking stages in th
 5. Report only if something happened: calls booked first (with prep notes; research the company through Obscura, scripts/web_search.py and obscura fetch, built-in web tools only as fallback), then anything waiting on the owner, then replies and nudges sent.
 ```
 
-## Leads and first emails (daily, 3 hours after follow-ups)
+## Find leads (daily, a few hours before first emails; sends nothing)
 ```
-Run the email-leads-generation skill's find-leads and first-emails stages in the repo <owner/repo>, branch <branch>.
+Run the email-leads-generation skill's find-leads stage in the repo <owner/repo>, branch <branch>. Find and save leads only: write and send no emails.
 
-1. Find leads: follow references/find-leads.md. Find leads_per_day new leads (default 100, the rule of 100), saving in batches of about 20 as you go; if today's adds already reach it, skip the search. Countries in send_countries first. Search the web and open pages only through Obscura: LinkedIn's public job search first (scripts/linkedin_jobs.py, logged out, never an account, stop at a sign-in wall), then scripts/web_search.py; built-in web search and fetch only if Obscura fails, and say so. Save with scripts/add_leads.py.
-2. First emails: follow references/first-emails.md for hot and warm leads with status new.
-3. Send only as leads/sending.md allows: status on, only from <sending address> through its Gmail connector, countries in send_countries, today's cap minus today's sends. Set other countries to hold. If the connector is missing, send nothing and say so. On a Gmail error or bounces above 2%, set status off and stop.
-4. Commit changes to leads/ (nothing secret) and push to <branch>.
-5. Report: leads added vs leads_per_day (or why the search was skipped), the unsent backlog, emails sent and to whom, leads on hold, anything that needs the owner.
+1. Find leads: follow references/find-leads.md. Find leads_per_day new leads (default 100, the rule of 100), whatever the send cap; if today's adds already reach it, skip the search. Countries in send_countries first. Search the web and open pages only through Obscura: LinkedIn's public job search first (scripts/linkedin_jobs.py, logged out, never an account, stop at a sign-in wall), then scripts/web_search.py; built-in web search and fetch only if Obscura fails, and say so.
+2. Save in batches of about 20 with scripts/add_leads.py, and commit and push each batch to <branch> (git pull --rebase first), so a run that's cut short keeps what it found.
+3. Report: leads added vs leads_per_day (or why the search was skipped), the unsent backlog, sources that ran dry, anything that needs the owner.
+```
+
+## First emails (daily, 3 hours after follow-ups)
+```
+Run the email-leads-generation skill's first-emails stage in the repo <owner/repo>, branch <branch>. Don't search for leads: the find-leads task does that.
+
+1. First emails: follow references/first-emails.md for hot and warm leads with status new, freshest signal first.
+2. Send only as leads/sending.md allows: status on, only from <sending address> through its Gmail connector, countries in send_countries, today's cap from its Ramp minus today's sends (never more). Set other countries to hold. If the connector is missing, send nothing and say so. On a Gmail error or bounces above 2%, set status off and stop.
+3. Commit changes to leads/ (nothing secret) and push to <branch>.
+4. Report: emails sent vs today's cap and to whom, the unsent backlog, leads on hold, anything that needs the owner.
 ```

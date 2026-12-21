@@ -58,22 +58,24 @@ Explain: when a lead says yes, the reply goes out from the same mailbox and thre
 - Google Calendar: connect the connector for the calendar calls go in. Which calendar, default call length (30 minutes), video link (Google Meet).
 
 ## 8. Scheduled tasks (always ask)
-Ask: "Do you want this to run on its own every day?" Explain the three tasks:
+Ask: "Do you want this to run on its own every day?" Explain the four tasks:
 
 | Task | When | What |
 |---|---|---|
 | Follow-ups | daily, early morning in the prospects' time zone | check replies (a yes turns `interested`), send due follow-ups |
 | Interested leads | daily, 1 hour after follow-ups (or every 1 to 2 hours in business hours) | reply to interested leads, nudges, book calls |
-| Leads and first emails | daily, 3 hours after follow-ups | find `leads_per_day` new leads (default 100), write and send first emails |
+| Find leads | daily, a few hours before first emails | find `leads_per_day` new leads (default 100), sends nothing |
+| First emails | daily, 3 hours after follow-ups | write and send first emails, capped by the Ramp |
 
 - Follow-ups run first so they get the daily cap before new emails, and today's yes replies get answered the same day.
+- Finding and sending are separate tasks: finding works to its daily target, sending only to the warm-up Ramp.
 - Keep the tasks apart so they never run at the same time: they all write the table and push it.
 - Pick minutes off the hour (e.g. 7:31, 8:31, 10:31). Ask the user's and the prospects' time zones; show both.
 
 If yes:
 1. The project must be a private git repo on GitHub (it holds leads), with this skill committed at `.claude/skills/email-leads-generation/`. Each run clones it, works, then commits `leads/` and pushes. Check both first.
 2. Create the tasks with the scheduling tool this environment offers (a scheduled-task or trigger tool, or the `/schedule` command), using the prompts in `scheduling.md`, filled in. Only a tool whose tasks survive the session counts.
-3. Connectors per task: the sending mailbox for all three, plus Google Calendar and the inquiry inbox (if any) for the interested-leads task. No personal mailboxes.
+3. Connectors per task: none for find leads; the sending mailbox for the other three, plus Google Calendar and the inquiry inbox (if any) for the interested-leads task. No personal mailboxes.
 4. Connectors usually can't be attached by Claude: tell the user to open each task and add them, plus the repo and the cloud environment.
 5. No suitable scheduling tool here: give the user the filled prompts and times to paste into their scheduler (for example claude.ai, Scheduled), and save them to `leads/schedule-prompts.md`.
 6. Write the schedule into `leads/sending.md` under "Schedule".
