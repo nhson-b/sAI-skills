@@ -1,6 +1,6 @@
 # Diagnosis draft (client-facing)
 
-The owner's offer goes discovery call → diagnosis → build. This is the diagnosis. A draft: the owner edits and sends it.
+The owner's offer goes discovery call → diagnosis → build. This is the diagnosis. Claude drafts it, the owner reviews it, Claude sends it once the owner approves.
 
 ## Rules
 - The owner's voice from `CLAUDE.md`. Short, plain, no jargon, no tool internals ("skills", "scheduled tasks", "Claude"): say what happens for them.
@@ -37,3 +37,18 @@ Thanks for the time on <day>. Here's what we heard and what we'd fix first.
 
 <Owner>
 ```
+
+## Gmail draft
+After writing `diagnosis-draft.md`:
+- Mailbox: the one the project sends client email from (for example `from_account` and its connector in the lead-generation `sending.md`). Never another account. No Gmail connector: skip this, the owner sends it by hand.
+- To: the client contact on the call (the calendar event guest or the leads table). Not sure who: leave `to` empty and say so in the report.
+- In their thread when there is one (the lead's `thread` id), else a new email with the draft's subject.
+- Attach `map.png` (inline is fine). Plain, short HTML; no Markdown.
+- Write the draft id and link in `notes.md` under `diagnosis:`, with `status: waiting for owner`.
+
+## Review and send
+- The owner reviews in Gmail (edits there) or in chat. Changes asked in chat: make a new Gmail draft with them (an update drops the attachment), delete the old one, update `notes.md`.
+- Send only when the owner says so for this client ("send the <Company> diagnosis", "approved, send it").
+- Before sending, read the draft (`get_draft`): if `[price]`, `[timeline]` or any `[...]` is left, or `to` is empty, don't send. Tell the owner what's missing.
+- Send the draft by its id, as the owner left it. Don't rewrite it.
+- After: `notes.md` `diagnosis: sent <YYYY-MM-DD>`, add the date to the lead's `notes` in the leads table, commit.

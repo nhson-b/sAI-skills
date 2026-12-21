@@ -27,7 +27,7 @@ One call in, one folder out: transcript, workflow map, automation plan, briefs f
 | `.../map.mmd`, `map.html`, `map.png` | The client's workflow map, bottlenecks marked. `map.html` becomes an artifact; `map.png` is for files and email. |
 | `.../blueprint.md` | Automation plan: ready-now skills, new skills to build, value, order |
 | `.../skill-briefs/<skill-name>.md` | One build brief per new skill |
-| `.../diagnosis-draft.md` | Client-facing diagnosis. A draft: the owner sends it. |
+| `.../diagnosis-draft.md` | Client-facing diagnosis. Also a Gmail draft; sent by Claude once the owner approves. |
 | `data/calls/skill-backlog.md` | Every proposed new skill across all calls, with how many clients need it |
 
 Starting copies: `assets/blueprint.md`, `assets/skill-brief.md`, `assets/skill-backlog.md`. Never commit audio or video: link to it.
@@ -40,13 +40,15 @@ Starting copies: `assets/blueprint.md`, `assets/skill-brief.md`, `assets/skill-b
 5. **Automations.** For every bottleneck: match an existing skill, or spec a new one. Score value and effort, set the order: `references/automation-ideas.md`. Save `blueprint.md`.
 6. **Skill briefs.** One brief per new skill from `assets/skill-brief.md`, in `skill-briefs/`. Generic know-how only in the brief's build section, so the skill can go in a public repo; client specifics stay in its "first client" section.
 7. **Backlog.** Add or update each new skill in `data/calls/skill-backlog.md` (create it from `assets/skill-backlog.md`). A skill two or more clients need moves to `build next`. Demo or test calls (folder ends in `-demo`) add rows with status `demo` and count 0: only real clients count. A real client needing a `demo` skill makes it `proposed`, count 1.
-8. **Diagnosis draft.** Write `diagnosis-draft.md` for the client: `references/diagnosis.md`. Never send it: the owner reviews it.
+8. **Diagnosis draft.** Write `diagnosis-draft.md` for the client and put it in the mailbox as a Gmail draft, `map.png` attached: `references/diagnosis.md`. Don't send it yet: the owner reviews it first.
 9. **Link up.** If the company has a row in `data/leads/leads.csv`, add the call folder path to its `notes`. Commit the call folder (not the audio).
 10. **Report** to the owner, in this order:
     - The top 3 automations, with value and whether each is ready now or needs building.
     - New skills proposed, and any that now hit `build next` in the backlog.
     - Gaps: what the call didn't answer that the proposal needs (put these in the diagnosis as questions too).
     - The map artifact link (or `map.png`), and paths to `blueprint.md` and `diagnosis-draft.md`.
+    - The diagnosis Gmail draft link, what the owner must fill in (`[price]`, `[timeline]`), and: "Say 'send the <Company> diagnosis' when it's ready."
+11. **Send on approval.** When the owner approves ("send the <Company> diagnosis"), send the Gmail draft as they left it: `references/diagnosis.md` section "Review and send".
 
 ## Building a proposed skill
 When the owner says "build <skill>": open its brief, start from the skills repo's `template/SKILL.md` (or the skill-creator skill), follow the brief's steps and acceptance tests, and keep client data out of it. Then set its backlog row to `built` with the date.
@@ -57,7 +59,7 @@ When the owner says "build <skill>": open its brief, start from the skills repo'
 - Speaker labels you inferred (no diarization) are marked as inferred at the top of the transcript.
 - Value in the client's terms: hours a week, money, speed to lead, errors, owner time. No invented ROI.
 - Suggest what serves the client, not only what's already built. A skill that doesn't exist yet is fine: that's what the brief is for.
-- The diagnosis is a draft. Nothing goes to the client without the owner.
+- The diagnosis goes out only after the owner approves it, for that client, in this conversation. Then Claude sends it. No approval, no send: not on autopilot, not from a scheduled task.
 
 ## Quality check
 - [ ] Transcript has speakers and timestamps, and covers the whole recording.
@@ -65,6 +67,7 @@ When the owner says "build <skill>": open its brief, start from the skills repo'
 - [ ] Every bottleneck has an automation, or a reason it shouldn't be automated.
 - [ ] Every new skill has a brief and a backlog row.
 - [ ] Diagnosis draft uses the client's words and lists open questions.
+- [ ] Diagnosis is a Gmail draft, not sent, until the owner approves.
 - [ ] No audio, video or secrets committed.
 
 ## References
