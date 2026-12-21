@@ -24,7 +24,7 @@ Closed: `replied` (any other reply), `lost`, `not_a_fit`, `do_not_contact`, `spa
 4. **Interested leads**: reply in the same thread, ask when they're free, nudge on day 1, 3 and 7. Leads who email first join here: `references/interested-leads.md`.
 5. **Booking**: they give a time, check the calendar for a clash, create the event and invite them: `references/booking.md`.
 
-Every web search goes through Obscura with `scripts/web_search.py` (Brave, then Bing), and pages open with Obscura too: `references/find-leads.md`. The built-in web search and fetch are fallbacks only.
+Every web search goes through Obscura with `scripts/web_search.py` (Brave, then Bing), and pages open with Obscura too: `references/find-leads.md`. Hiring signals start with LinkedIn's public job search, `scripts/linkedin_jobs.py`. The built-in web search and fetch are fallbacks only.
 
 Every send follows `references/sending-rules.md` (switch, warm-up ramp, compliance). Sending from a free Gmail or the user's own domain: `references/domain-setup.md`, checked with `scripts/check_domain.py`.
 
@@ -39,6 +39,8 @@ Every send follows `references/sending-rules.md` (switch, warm-up ramp, complian
 | `leads/drafts/` | Reply drafts when no inbox connector is available. |
 
 Starting copies are in `assets/`. Scripts:
+- `web_search.py`: web search through Obscura (`--print-obscura` gives the binary for opening pages).
+- `linkedin_jobs.py`: LinkedIn public job search through Obscura, the first hiring-signal source.
 - `add_leads.py`: save found leads.
 - `due_followups.py`: cold follow-ups due.
 - `add_inbound.py`: add someone who emailed first.
@@ -60,7 +62,7 @@ Starting copies are in `assets/`. Scripts:
 
 ## Ground rules
 - Never invent facts, names, emails, prices, availability, results or clients. Leave a field empty rather than guess.
-- Read only public pages and official APIs. Never log in to LinkedIn or scrape it. Don't get around sites that block bots.
+- Read only public pages and official APIs. Never log in to LinkedIn or use an account there. Its public, logged-out job search (`scripts/linkedin_jobs.py`, through Obscura, capped) is the first source for hiring signals; a sign-in wall means skip it for the run. Don't get around sites that block bots.
 - Cold email sends only when `leads/sending.md` has `status: on` and its fields are filled. Otherwise draft and say what's missing.
 - Replies to interested leads follow `reply_mode` in the profile (`send` by default). Pricing, complaints, legal and anything unusual are always drafts.
 - Never offer times from the calendar: ask the lead for theirs. Check for a clash before booking.

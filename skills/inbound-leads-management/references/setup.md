@@ -28,7 +28,7 @@ Ask: "Where do new leads reach you today? Email, a website form, WhatsApp, DMs, 
 ## 4. What they sell
 Ask:
 - "Which services can someone buy straight away, at a fixed price, without a call?" For each: name, what's included in one line, exact price with currency, payment link (Stripe Payment Link, PayPal, Lemon Squeezy, any checkout URL), and who it suits.
-  Check each link opens (fetch it; a 200 or a checkout page is fine). A broken link is never written.
+  Check each link opens: open it with Obscura (`obscura fetch <url> --dump text`; https://github.com/h4ckf0r0day/obscura, default build), the built-in fetch only as fallback. A 200 or a checkout page is fine. A broken link is never written.
   None: fine. Packages stays empty and every buyer goes to a call. Say so.
 - "What's custom or quoted only after a call?"
 - "When should someone go to a call rather than buy?" (budget, scope, number of services). Write "Which path".

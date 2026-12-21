@@ -11,7 +11,7 @@ Hot signals go stale in weeks, so find only what sending can use.
 - Countries in `send_countries` first. Other ideal-client markets only to fill the run (they go on `hold`).
 
 ## 1. Search
-Read only public pages and official APIs. Never log in to LinkedIn or scrape it. If a site blocks bots, note it and move on.
+Read only public pages and official APIs. Never log in to LinkedIn or use an account there. Its public, logged-out job search (`scripts/linkedin_jobs.py`, through Obscura, capped) is the first source for hiring signals; a sign-in wall means skip it for the run. If a site blocks bots, note it and move on.
 
 ### Web search and opening pages: Obscura
 Every web search in this skill goes through Obscura (https://github.com/h4ckf0r0day/obscura, a headless browser, default build), not a search tool:
@@ -25,8 +25,13 @@ $OB fetch <url> --wait-until networkidle0 --timeout 40 --dump text    # open a r
 - Default build only. Never `--stealth` or a proxy to get past a bot check: note it and move on.
 
 ### Job boards (for hiring signals, no account needed)
-1. Workable: `https://jobs.workable.com/search?query=<role or business type>&location=<country>`.
-2. Greenhouse, Lever, Ashby: find a company's board with web search (`site:job-boards.greenhouse.io <business type> <role>`, `site:jobs.lever.co ...`, `site:jobs.ashbyhq.com ...`), then read its public API for every open role with dates:
+1. LinkedIn first, every run (public job search, logged out):
+   ```
+   python .claude/skills/email-leads-generation/scripts/linkedin_jobs.py --query "<role>" --query "<role>" --location "<country>" --days 30 > /tmp/linkedin.json
+   ```
+   Roles from the hiring signal in `leads/profile.md`, locations from `send_countries` first. About 60 jobs a page, at most `--max-pages` loads a run (default 15), `--pause` seconds apart (default 6). Output: one object per company with its roles, dates and job URLs (the job URL is the `signal_url`). No company website on the cards: find it from the company name. A sign-in wall or block stops it for the run; go on with the sources below. Exit 4: nothing found.
+2. Workable: `https://jobs.workable.com/search?query=<role or business type>&location=<country>`.
+3. Greenhouse, Lever, Ashby: find a company's board with web search (`site:job-boards.greenhouse.io <business type> <role>`, `site:jobs.lever.co ...`, `site:jobs.ashbyhq.com ...`), then read its public API for every open role with dates:
    - Greenhouse: `https://boards-api.greenhouse.io/v1/boards/<company>/jobs`
    - Lever: `https://api.lever.co/v0/postings/<company>?mode=json`
    - Ashby: `https://api.ashbyhq.com/posting-api/job-board/<company>`
