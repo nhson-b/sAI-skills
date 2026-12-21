@@ -13,6 +13,17 @@ Hot signals go stale in weeks, so find only what sending can use.
 ## 1. Search
 Read only public pages and official APIs. Never log in to LinkedIn or scrape it. If a site blocks bots, note it and move on.
 
+### Web search and opening pages: Obscura
+Every web search in this skill goes through Obscura (https://github.com/h4ckf0r0day/obscura, a headless browser, default build), not a search tool:
+```
+python .claude/skills/email-leads-generation/scripts/web_search.py 'hiring "data analyst" Leeds' --max 10
+OB=$(python .claude/skills/email-leads-generation/scripts/web_search.py --print-obscura)   # path to the binary; downloads it on first use
+$OB fetch <url> --wait-until networkidle0 --timeout 40 --dump text    # open a result
+```
+- `web_search.py` renders Brave Search, then Bing, and prints one JSON line per query (title, url, snippet). Exit 4: every query failed, so fall back to the built-in web search and say so.
+- Obscura runs the page's JavaScript, so it sees job lists, team pages and contact details that a plain fetch misses.
+- Default build only. Never `--stealth` or a proxy to get past a bot check: note it and move on.
+
 ### Job boards (for hiring signals, no account needed)
 1. Workable: `https://jobs.workable.com/search?query=<role or business type>&location=<country>`.
 2. Greenhouse, Lever, Ashby: find a company's board with web search (`site:job-boards.greenhouse.io <business type> <role>`, `site:jobs.lever.co ...`, `site:jobs.ashbyhq.com ...`), then read its public API for every open role with dates:

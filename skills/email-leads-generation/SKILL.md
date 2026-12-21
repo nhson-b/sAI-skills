@@ -24,6 +24,8 @@ Closed: `replied` (any other reply), `lost`, `not_a_fit`, `do_not_contact`, `spa
 4. **Interested leads**: reply in the same thread, ask when they're free, nudge on day 1, 3 and 7. Leads who email first join here: `references/interested-leads.md`.
 5. **Booking**: they give a time, check the calendar for a clash, create the event and invite them: `references/booking.md`.
 
+Every web search goes through Obscura with `scripts/web_search.py` (Brave, then Bing), and pages open with Obscura too: `references/find-leads.md`. The built-in web search and fetch are fallbacks only.
+
 Every send follows `references/sending-rules.md` (switch, warm-up ramp, compliance). Sending from a free Gmail or the user's own domain: `references/domain-setup.md`, checked with `scripts/check_domain.py`.
 
 ## Where things live (in the user's project)

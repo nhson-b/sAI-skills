@@ -3,6 +3,8 @@
 The skills sAI builds to remove bottlenecks in digital service businesses with AI.
 One folder per skill. Every skill works with Claude (Claude Code, Claude apps, the Agent SDK).
 
+Built by sAI. Portfolio: https://sai-portfolio-swart.vercel.app
+
 ## What's inside
 
 | Skill | What it does |
