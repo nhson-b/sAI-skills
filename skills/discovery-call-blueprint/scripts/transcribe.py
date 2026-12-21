@@ -51,21 +51,18 @@ def local(path, model, language):
     m = WhisperModel(model, device="auto", compute_type="int8")
     segments, info = m.transcribe(audio, language=language, vad_filter=True, beam_size=5)
     print(f"Language: {info.language} ({info.language_probability:.0%}), length {ts(info.duration)}", file=sys.stderr)
-    turns, cur, last_end = [], None, 0.0
+    turns, last_end = [], 0.0
     for seg in segments:
         text = seg.text.strip()
         if not text:
             continue
-        # New paragraph after a pause of 1.5 s or more: often a speaker change.
-        if cur is None or seg.start - last_end >= 1.5:
-            cur = {"start": seg.start, "speaker": None, "text": text}
-            turns.append(cur)
-        else:
-            cur["text"] += " " + text
+        # One line per segment keeps a timestamp at every likely speaker change.
+        # A pause of 1 s or more starts a new block.
+        turns.append({"start": seg.start, "speaker": None, "text": text, "gap": bool(turns) and seg.start - last_end >= 1.0})
         last_end = seg.end
         print(f"\r  transcribed {ts(seg.end)} / {ts(info.duration)}", end="", file=sys.stderr)
     print(file=sys.stderr)
-    return turns, info.duration, "none (local Whisper): infer speakers"
+    return turns, info.duration, "none (local Whisper): one line per segment, infer speakers"
 
 
 def _api(url, key, data=None, raw=None):
@@ -126,8 +123,12 @@ def main():
     lines = [f"# Raw transcript: {os.path.basename(a.file)}", "",
              f"- Length: {ts(duration)}", f"- Engine: {a.engine}", f"- Speaker labels: {labels}", "", "---", ""]
     for t in turns:
-        who = f" {t['speaker']}:" if t["speaker"] else ""
-        lines += [f"**[{ts(t['start'])}]{who}** {t['text']}", ""]
+        if t["speaker"]:
+            lines += [f"**[{ts(t['start'])}] {t['speaker']}:** {t['text']}", ""]
+        else:
+            if t.get("gap"):
+                lines.append("")
+            lines.append(f"[{ts(t['start'])}] {t['text']}")
     text = "\n".join(lines)
     if a.out:
         os.makedirs(os.path.dirname(os.path.abspath(a.out)), exist_ok=True)

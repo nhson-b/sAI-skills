@@ -3,7 +3,7 @@
 Look in this order. Stop at the first hit. Ask the owner only if none work.
 
 ## 1. What the owner gave you
-- A file path or an upload: use it.
+- A file path or an upload: use it. Video is fine (Zoom or Meet `.mp4`, screen recordings). Big video files: a Drive link works better than a chat upload.
 - A Google Drive link: read it with the Drive connector. A Doc is a transcript: read its text. An audio or video file: download it (`download_file_content`) to a temp folder outside the repo.
 - Pasted text: that's the transcript.
 

@@ -4,11 +4,14 @@ Goal: for every bottleneck, the best automation for the client. Existing skill i
 
 ## 1. Match each bottleneck
 For each `B#` on the map:
-1. Read the descriptions of the skills in the catalog (installed skills, plus the skills repo catalog if named in `CLAUDE.md`).
-2. **Ready now**: a skill covers it as is, or with setup only. Name the skill and the setup it needs (mailbox, forms, calendar).
-3. **Extend**: a skill covers most of it. Name what's missing.
-4. **New skill**: nothing covers it. Name it (lowercase, hyphens, generic, not the client's name) and write a brief (`assets/skill-brief.md`).
-5. **Don't automate**: needs judgment, relationships or taste the client wants to keep, or the volume is too small. Say why. Suggest AI assist (a draft for a human) instead when it helps.
+1. **Their own tools first.** Does a tool they already pay for do it (Xero payment reminders, HubSpot sequences, Calendly)? Then it's setup, not a skill: put it under "Not automating" with the setup step. Cheapest win.
+2. Read the descriptions of the skills in the catalog (installed skills, plus the skills repo catalog if named in `CLAUDE.md`).
+3. **Ready now**: a skill covers it as is, or with setup only. Name the skill and the setup it needs (mailbox, forms, calendar).
+4. **Extend**: a skill covers most of it. Name what's missing.
+5. **New skill**: nothing covers it. Name it (lowercase, hyphens, generic, not the client's name) and write a brief (`assets/skill-brief.md`).
+6. **Don't automate**: needs judgment, relationships or taste the client wants to keep, or the volume is too small. Say why. Suggest AI assist (a draft for a human) instead when it helps.
+
+When a new skill needs data another one already pulls (health alerts on top of reporting data), order it after that one and say so.
 
 Also look past the bottlenecks they named: yellow `manual` boxes are often the biggest win.
 

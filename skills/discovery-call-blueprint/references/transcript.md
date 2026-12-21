@@ -1,7 +1,7 @@
 # Transcript
 
 ## 1. Transcribe (audio or video only)
-Run from the project root:
+Works the same for video (`.mp4 .mov .webm`): the audio is pulled out with ffmpeg. Run from the project root:
 
 ```bash
 python3 .claude/skills/discovery-call-blueprint/scripts/transcribe.py <file> -o data/calls/<folder>/raw-transcript.md
@@ -10,7 +10,7 @@ python3 .claude/skills/discovery-call-blueprint/scripts/transcribe.py <file> -o 
 - Default engine: `local` (faster-whisper on this machine, free, no upload). Model `small` by default; `--model medium` is more accurate and slower. Needs `pip install faster-whisper` and ffmpeg.
 - `--engine assemblyai`: real speaker labels (diarization). Uploads the audio to AssemblyAI. Needs an AssemblyAI API key, saved as a credential for `api.assemblyai.com` or in `ASSEMBLYAI_API_KEY`. Use it when the owner has set it up; otherwise local.
 - `--language vi` (or `en`, ...) forces a language; default detects it.
-- A 1-hour call on CPU with `small` takes roughly 10 to 30 minutes. Run it in the background and keep going.
+- Speed: a 3.5-minute call took about 40 seconds on CPU with `small`, so a 1-hour call takes roughly 10 to 20 minutes. Run it in the background and keep going.
 
 Delete `raw-transcript.md` once `transcript.md` is written.
 
@@ -24,7 +24,7 @@ From the raw transcript (or a Meet, Zoom or pasted transcript):
 ## 3. Speakers
 - Use real names: the owner's from `CLAUDE.md`, the client's from the invite or the call ("Hi, I'm Anna").
 - Meet, Zoom and AssemblyAI give speaker labels: map them to names.
-- Local Whisper has no speaker labels. Infer them: the owner asks the questions and explains the offer; the client describes their business. Split a paragraph when the speaker changes. Then put this line at the top: `Speaker labels inferred from content. Check any line marked [speaker?].`
+- Local Whisper has no speaker labels. Its raw output is one timestamped line per segment, with a blank line after each pause. Infer speakers: the owner asks the questions and explains the offer; the client describes their business. A turn can start mid-line ("...one of them signed elsewhere. Ouch! Who handles..."): split there and give the new turn the timestamp of its line, or the next line's if it starts near the end. Then put this line at the top: `Speaker labels inferred from content. Check any line marked [speaker?].`
 
 ## 4. Format
 ```markdown
