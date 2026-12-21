@@ -1,6 +1,6 @@
 ---
 name: portfolio-builder
-description: Builds a one-page portfolio site for a service business, in a crisp design-engineering style (Emil Kowalski's principles): hero that shows what the business sells and why to trust it, how-we-work tabs, proof of its own system on AI (high level, no internal process), a sideways video testimonial reel that opens wide on click, a free repo section, contact, and a light and dark switch. Fills it from the business's own files and its business-audit map, then keeps it updated as testimonials come in. Use when the user says "build my portfolio", "portfolio site", "make a website for my business", "add a testimonial to the site", or "update the portfolio".
+description: Builds a one-page portfolio site for a service business, in a crisp design-engineering style (Emil Kowalski's principles): hero with what the business sells and its own system on AI next to it (high level, no internal process), how-we-work tabs, why trust us, a sideways video testimonial reel that opens wide on click, a free repo section, contact, and a light and dark switch. Fills it from the business's own files and its business-audit map, then keeps it updated as testimonials come in. Use when the user says "build my portfolio", "portfolio site", "make a website for my business", "add a testimonial to the site", or "update the portfolio".
 ---
 
 # Portfolio builder

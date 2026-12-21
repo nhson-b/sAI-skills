@@ -68,18 +68,10 @@ h1 em{font-style:normal}
 .pipe-h{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;font-size:13px;color:var(--soft)}
 .live{display:inline-flex;align-items:center;gap:8px;font-family:'Geist Mono',monospace}
 .dot{width:8px;height:8px;border-radius:50%;background:var(--soft)}
-.rows{list-style:none;margin:0;padding:0;display:grid;gap:8px}
-.rows li{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:12px;align-items:center;padding:11px 12px;border-radius:10px;background:var(--bg2);font-size:14px;opacity:0;transform:translateY(8px);animation:in 400ms var(--ease-out) forwards}
-.rows li:nth-child(1){animation-delay:120ms}.rows li:nth-child(2){animation-delay:170ms}.rows li:nth-child(3){animation-delay:210ms}.rows li:nth-child(4){animation-delay:240ms}.rows li:nth-child(5){animation-delay:265ms}
-@keyframes in{to{opacity:1;transform:none}}
 .tag{font:500 11px/1 'Geist Mono',monospace;padding:5px 7px;border-radius:6px}
 .tag.ai{color:var(--ai);background:color-mix(in srgb,var(--ai) 14%,transparent)}
 .tag.you{color:var(--you);background:color-mix(in srgb,var(--you) 14%,transparent)}
 .when{font:12px 'Geist Mono',monospace;color:var(--soft)}
-.trust{list-style:none;margin:16px 0 0;padding:16px 0 0;border-top:1px solid var(--line);display:grid;gap:10px;font-size:14px}
-.trust li{display:flex;gap:10px;align-items:flex-start}
-.trust svg{flex:none;margin-top:3px;color:var(--ai)}
-.trust a{color:var(--ink);text-underline-offset:3px}
 section{padding:88px 0;border-bottom:1px solid var(--line)}
 section.alt{background:var(--bg2)}
 h2{font-size:clamp(28px,3.6vw,40px);line-height:1.1;letter-spacing:-0.03em;margin:0 0 12px;font-weight:700}
@@ -99,8 +91,7 @@ h2{font-size:clamp(28px,3.6vw,40px);line-height:1.1;letter-spacing:-0.03em;margi
 .panel .who{font:500 13px 'Geist Mono',monospace;color:var(--soft);margin:0 0 12px}
 .swap{transition:opacity 200ms ease,filter 200ms ease}
 .swap.out{opacity:.4;filter:blur(2px)}
-/* automation meter */
-.meter-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:48px;align-items:center}
+/* own-system meter */
 .big{font-size:clamp(64px,10vw,120px);line-height:1;font-weight:700;letter-spacing:-0.05em;margin:0}
 .big small{font-size:.4em;color:var(--soft);font-weight:500;letter-spacing:-0.02em}
 .bar{display:flex;height:14px;border-radius:999px;overflow:hidden;background:var(--line);margin:20px 0 12px}
@@ -112,8 +103,13 @@ h2{font-size:clamp(28px,3.6vw,40px);line-height:1.1;letter-spacing:-0.03em;margi
 .steps{list-style:none;margin:24px 0 0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
 .steps li{display:flex;gap:10px;align-items:center;padding:10px 12px;border-radius:10px;background:var(--card);border:1px solid var(--line);font-size:14px}
 .steps .tag{flex:none}
-.why{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
-.why li{padding:14px 16px;border-radius:12px;background:var(--card);border:1px solid var(--line);font-size:14px;color:var(--soft)}
+.pipe .big{font-size:clamp(52px,6vw,76px)}
+.pipe .big small{font-size:.3em}
+.pipe .bar{margin:16px 0 10px}
+.pipe .steps{margin-top:16px}
+.pipe .steps li{background:var(--bg2);border-color:transparent;font-size:13.5px;padding:9px 10px;gap:8px}
+.why{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.why li{padding:18px 20px;border-radius:12px;background:var(--card);border:1px solid var(--line);font-size:14px;color:var(--soft)}
 .why b{display:block;color:var(--ink);font-size:15px;font-weight:600;margin-bottom:2px}
 /* free repo */
 .repo{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:24px}
@@ -185,16 +181,15 @@ footer{padding:56px 0 72px}
 .foot h2{margin:0 0 8px}
 .small{font-size:13px;color:var(--soft);margin:24px 0 0}
 @media (max-width:860px){
-  .hero-grid,.meter-grid,.panel,.demo{grid-template-columns:minmax(0,1fr)}
+  .hero-grid,.panel,.demo{grid-template-columns:minmax(0,1fr)}
   .cards,.sk{grid-template-columns:minmax(0,1fr)}
+  .why{grid-template-columns:repeat(2,minmax(0,1fr))}
   header.hero{padding:56px 0 48px}
   section{padding:64px 0}
   .links{display:none}
 }
 @media (max-width:480px){.steps,.why{grid-template-columns:minmax(0,1fr)}.panel,.repo{padding:20px}}
 @media (prefers-reduced-motion:reduce){
-  .rows li{animation:fade 200ms ease forwards;transform:none}
-  @keyframes fade{from{opacity:0}to{opacity:1}}
   .reveal{transform:none;transition:opacity 200ms ease}
   .bar i{transition:none;transform:none}
   .tablist.over{transition:none}
@@ -208,7 +203,7 @@ footer{padding:56px 0 72px}
 <body>
 <nav><div class="wrap">
   <a class="logo" href="#top">{{BRAND}}</a>
-  <div class="links"><a href="#process">Process</a><a href="#proof">Our own system</a><a href="#work">Testimonials</a><a href="#repo">Free repo</a></div>
+  <div class="links"><a href="#process">Process</a><a href="#proof">Why us</a><a href="#work">Testimonials</a><a href="#repo">Free repo</a></div>
   <div class="navr">
     <button class="theme" id="theme" type="button" aria-label="Switch to dark mode">
       <svg class="sun" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="12" cy="12" r="4.5" fill="none" stroke="currentColor" stroke-width="1.8"/><g stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/></g></svg>
@@ -225,19 +220,18 @@ footer{padding:56px 0 72px}
     <p class="lead">{{LEAD}}</p>
     <div class="ctas"><a class="btn pri" href="#contact">{{CTA}}</a><a class="btn sec" href="#process">See how it works</a></div>
   </div>
-  <div class="pipe" aria-label="What {{OFFER_NAME}} does for a client, and why to trust {{BRAND}}">
-    <div class="pipe-h"><span class="live"><i class="dot"></i>{{OFFER_NAME}}</span><span>{{OFFER_CARD_RIGHT}}</span></div>
-    <!-- 3 to 5 rows: what the client gets, as outcomes. Never the business's own internal steps. -->
-    <ul class="rows">
-      <li><span class="tag ai">AI</span><span>{{OFFER_ROW_1}}</span><span class="when">{{OFFER_AREA_1}}</span></li>
-      <li><span class="tag ai">AI</span><span>{{OFFER_ROW_2}}</span><span class="when">{{OFFER_AREA_2}}</span></li>
-      <li><span class="tag ai">AI</span><span>{{OFFER_ROW_3}}</span><span class="when">{{OFFER_AREA_3}}</span></li>
-      <li><span class="tag ai">AI</span><span>{{OFFER_ROW_4}}</span><span class="when">{{OFFER_AREA_4}}</span></li>
-    </ul>
-    <ul class="trust">
-      <li><svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>{{TRUST_1}}</span></li>
-      <li><svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>{{TRUST_2}}</span></li>
-      <li><svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>{{TRUST_3}} <a href="#proof">{{AI_SHARE}}% of our steps run on AI</a></span></li>
+  <div class="pipe" id="meter" aria-label="Our own system: how much of {{BRAND}} runs on AI">
+    <div class="pipe-h"><span class="live"><i class="dot"></i>Our own system</span><span>live today</span></div>
+    <p class="big">{{AI_SHARE}}%<small> of our steps on AI</small></p>
+    <div class="bar" role="img" aria-label="{{AI_STEPS}} of {{ALL_STEPS}} steps in {{BRAND}}'s own business run on AI"><i class="b1"></i><i class="b2"></i></div>
+    <p class="legend"><span><b>{{PROOF_HEADLINE}}</b> {{AI_STEPS}} of {{ALL_STEPS}} steps.</span></p>
+    <ul class="steps" aria-label="What runs {{BRAND}} today">
+      <li><span class="tag ai">AI</span>{{AREA_AI_1}}</li>
+      <li><span class="tag ai">AI</span>{{AREA_AI_2}}</li>
+      <li><span class="tag ai">AI</span>{{AREA_AI_3}}</li>
+      <li><span class="tag ai">AI</span>{{AREA_AI_4}}</li>
+      <li><span class="tag you">Human</span>{{AREA_HUMAN_1}}</li>
+      <li><span class="tag you">Human</span>{{AREA_HUMAN_2}}</li>
     </ul>
   </div>
 </div></header>
@@ -252,30 +246,15 @@ footer{padding:56px 0 72px}
   <div class="panel swap" id="panel" role="tabpanel"></div>
 </div></section>
 
-<section class="alt" id="proof"><div class="wrap meter-grid">
-  <div class="reveal">
-    <p class="eyebrow">Our own system</p>
-    <h2>{{PROOF_HEADLINE}}</h2>
-    <p class="sub" style="margin-bottom:24px">{{PROOF_SUB}}</p>
+<section class="alt" id="proof"><div class="wrap">
+  <h2 class="reveal">Why trust us</h2>
+  <p class="sub reveal d1">{{PROOF_SUB}}</p>
+  <div class="reveal d2">
     <ul class="why">
       <li><b>{{WHY_1_TITLE}}</b>{{WHY_1_TEXT}}</li>
       <li><b>{{WHY_2_TITLE}}</b>{{WHY_2_TEXT}}</li>
       <li><b>{{WHY_3_TITLE}}</b>{{WHY_3_TEXT}}</li>
       <li><b>{{WHY_4_TITLE}}</b>{{WHY_4_TEXT}}</li>
-    </ul>
-  </div>
-  <div class="reveal d1" id="meter">
-    <p class="big">{{AI_SHARE}}%<small> of steps on AI</small></p>
-    <div class="bar" role="img" aria-label="{{AI_STEPS}} of {{ALL_STEPS}} steps in {{BRAND}}'s own business run on AI"><i class="b1"></i><i class="b2"></i></div>
-    <p class="legend"><span><b>{{AI_STEPS}} of {{ALL_STEPS}}</b> steps in our own business run on AI</span></p>
-    <!-- 4 to 6 broad areas, not steps: what runs the business, AI or Human. No step numbers, no internal detail. -->
-    <ul class="steps" aria-label="What runs {{BRAND}} today">
-      <li><span class="tag ai">AI</span>{{AREA_AI_1}}</li>
-      <li><span class="tag ai">AI</span>{{AREA_AI_2}}</li>
-      <li><span class="tag ai">AI</span>{{AREA_AI_3}}</li>
-      <li><span class="tag ai">AI</span>{{AREA_AI_4}}</li>
-      <li><span class="tag you">Human</span>{{AREA_HUMAN_1}}</li>
-      <li><span class="tag you">Human</span>{{AREA_HUMAN_2}}</li>
     </ul>
   </div>
 </div></section>
