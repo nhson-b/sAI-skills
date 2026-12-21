@@ -60,7 +60,7 @@ When the owner says "build <skill>": open its brief, start from the skills repo'
 The owner delivers the built skills on a second call. When the owner approves the finished build ("build done, book the handover"):
 - Email the client from the same mailbox as the diagnosis, in the same thread: the skills are ready, would a 30-minute or 1-hour call suit them to walk through them, and when are they free. Never offer times. The owner's voice.
 - In the leads table: `status` = `time_asked`, `step` = `1`, `last_contacted` = today, and start `notes` with `handover:`. No row: add one (inbound-style) first.
-- The lead-generation skill's booking flow takes it from there (nudges, calendar check, Meet invite). Its event title for a `handover:` row: `<business> x <company>: handover call`; prep note: what was built and what to show.
+- The lead-generation skill's booking flow takes it from there (nudges, calendar check, Meet invite). Its event title for a `handover:` row: `<business> x <company>: handover call`; prep note: what was built, what to show, and the value it creates in the client's numbers (the owner may price on this call).
 - No lead-generation skill or Gmail connector: draft the email and tell the owner.
 
 ## Ground rules
