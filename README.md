@@ -10,6 +10,7 @@ One folder per skill. Every skill works with Claude (Claude Code, Claude apps, t
 | [email-leads-generation](skills/email-leads-generation/) | B2B lead generation end to end: finds leads with a buying signal, sends cold emails and follow-ups on a warm-up ramp, replies to every yes, asks when they're free, books the call in Google Calendar. |
 | [inbound-leads-management](skills/inbound-leads-management/) | For businesses with more inbound leads than they can handle: catches leads from Gmail, website forms (Typeform, Tally, Google Forms) and WhatsApp (Twilio), replies within the hour on autopilot, qualifies, follows up, and ends each lead with a booked call or a payment-link sale. Escalates anything off-script to the owner. |
 | [automation-build](skills/automation-build/) | After a discovery call: transcribes the recording, maps the client's workflow with the bottlenecks marked, suggests automations (skills that exist and new ones to build), writes a build brief for each new skill, keeps a cross-client skill backlog, and drafts the client diagnosis. |
+| [business-audit](skills/business-audit/) | Maps how a whole business runs, from getting customers to getting paid: every step marked as AI, human, bottleneck or not set up, the share of steps on AI, and a card per bottleneck with its fix. Any kind of business. |
 
 The full list lives in [`skills/README.md`](skills/README.md).
 

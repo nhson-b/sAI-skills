@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{TITLE}}</title>
+<meta name="claude:search" content="{{SEARCH}}">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#101418);--ink:light-dark(#101418,#eef1f4);--mute:light-dark(#4a5560,#a9b3bd);--line:light-dark(#e3e7eb,#26303a);--card:light-dark(#f6f8fa,#171e25);--hi:#ffd84a}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Manrope,system-ui,sans-serif;overflow-x:clip}
+header,main{max-width:1240px;margin:0 auto;padding:clamp(20px,4vw,48px) max(16px,4vw) 0}
+h1{font-size:clamp(30px,4.4vw,48px);line-height:1.05;font-weight:700;margin:0 0 12px;letter-spacing:-.01em}
+.sum{max-width:70ch;color:var(--mute);margin:0 0 20px}
+.key{display:inline-block;background:var(--hi);color:#101418;font-weight:700;padding:2px 10px;border-radius:4px}
+.legend{display:flex;flex-wrap:wrap;gap:8px 18px;font-size:14px;color:var(--mute);margin:0 0 14px;padding:0;list-style:none}
+.legend li{display:flex;align-items:center;gap:8px}
+.legend i{width:16px;height:16px;border-radius:4px;display:inline-block;border:1px solid rgba(0,0,0,.2)}
+.bar{display:flex;gap:8px;margin:0 0 10px}
+button{font:600 14px Manrope,system-ui,sans-serif;min-height:44px;padding:0 16px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+button:focus-visible{outline:3px solid var(--hi);outline-offset:2px}
+.map{border:1px solid var(--line);border-radius:12px;background:#fff;overflow:auto;padding:16px;min-height:220px}
+.map svg{display:block;margin:0 auto}
+.map.fit svg{max-width:100%;height:auto}
+.wait{color:#4a5560;font-size:14px}
+h2{font-size:22px;margin:36px 0 12px}
+.items{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,280px),1fr));gap:12px;padding:0;margin:0 0 48px;list-style:none}
+.items li{background:var(--card);border-radius:10px;padding:14px 16px}
+.items b{display:block;font-size:16px;margin-bottom:4px}
+.items span{display:block;color:var(--mute);font-size:15px}
+.items em{font-style:normal;font-size:13px;color:var(--mute)}
+.tag{display:inline-block;font-size:13px;font-weight:700;padding:1px 8px;border-radius:4px;margin-right:6px;color:#fff;background:#e76f51}
+.tag.ok{background:#4a5560}
+.items .tag{color:#fff;display:inline-block}
+.note{font-size:13px;color:var(--mute);margin:0 0 6px}
+</style>
+</head>
+<body>
+<header>
+<p class="note">{{NOTE}}</p>
+<h1>{{TITLE}}</h1>
+<p class="sum">{{SUMMARY}}</p>
+<ul class="legend">
+<li><i style="background:#e76f51"></i>Bottleneck</li>
+<li><i style="background:#f4d35e"></i>Manual, repetitive</li>
+<li><i style="background:#8ecae6"></i>Needs the owner</li>
+<li><i style="background:#f4a259"></i>Goal</li>
+</ul>
+</header>
+<main>
+<div class="bar"><button id="lr" aria-pressed="false">Across</button><button id="tb" aria-pressed="false">Down</button><button id="fit" aria-pressed="false">Fit to screen</button></div>
+<div class="map fit" id="map"><p class="wait">Drawing the map…</p></div>
+<h2 id="ih">{{ITEMS_TITLE}}</h2>
+<ul class="items" id="items"></ul>
+</main>
+<script type="text/plain" id="src">{{MERMAID}}</script>
+<script type="application/json" id="data">{{ITEMS_JSON}}</script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11.4.1/dist/mermaid.min.js"></script>
+<script>
+{
+  const map = document.getElementById('map');
+  const items = JSON.parse(document.getElementById('data').textContent || '[]');
+  const ul = document.getElementById('items');
+  if (!items.length) { document.getElementById('ih').remove(); ul.remove(); }
+  for (const it of items) {
+    const li = document.createElement('li');
+    const b = document.createElement('b');
+    if (it.tag) { const t = document.createElement('span'); t.className = 'tag' + (it.ok ? ' ok' : ''); t.textContent = it.tag; b.append(t); }
+    b.append(document.createTextNode(it.title || ''));
+    li.append(b);
+    if (it.detail) { const s = document.createElement('span'); s.textContent = it.detail; li.append(s); }
+    if (it.at) { const e = document.createElement('em'); e.textContent = it.at; li.append(e); }
+    ul.append(li);
+  }
+  const $ = id => document.getElementById(id);
+  const src = $('src').textContent;
+  let dir = innerWidth < 1000 ? 'TB' : 'LR';
+  const press = () => { $('lr').setAttribute('aria-pressed', dir === 'LR'); $('tb').setAttribute('aria-pressed', dir === 'TB'); $('fit').setAttribute('aria-pressed', map.classList.contains('fit')); };
+  $('lr').addEventListener('click', () => { dir = 'LR'; draw(); });
+  $('tb').addEventListener('click', () => { dir = 'TB'; draw(); });
+  $('fit').addEventListener('click', () => { map.classList.toggle('fit'); press(); });
+  const draw = async () => {
+    try {
+      mermaid.initialize({ startOnLoad: false, theme: 'default', securityLevel: 'strict', flowchart: { useMaxWidth: false, htmlLabels: true }, fontFamily: 'Manrope, system-ui, sans-serif' });
+      await document.fonts.ready;
+      const code = src.replace(/<\/?small>/g, '').replace(/^(\s*flowchart\s+)(LR|RL|TB|TD|BT)/m, '$1' + dir);
+      const { svg } = await mermaid.render('m' + Date.now(), code);
+      map.innerHTML = svg;
+      press();
+    } catch (e) {
+      map.textContent = 'The map could not be drawn. ' + (e && e.message ? e.message : '');
+    }
+  };
+  if (window.mermaid) draw(); else map.textContent = 'The map renderer did not load. Check your connection and reload.';
+}
+</script>
+</body>
+</html>
