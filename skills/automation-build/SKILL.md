@@ -50,7 +50,7 @@ Starting copies: `assets/blueprint.md`, `assets/skill-brief.md`, `assets/skill-b
     - The diagnosis Gmail draft link, what the owner must fill in (`[timeline]`, and `[price]` only if they price before the build), and: "Say 'send the <Company> diagnosis' when it's ready."
 11. **Owner's call.** `references/diagnosis.md` section "Review and send".
     - Approved ("send the <Company> diagnosis"): send the Gmail draft as they left it, then go to the build.
-    - Not approved: the owner adds automations or bottlenecks. Update `notes.md`, the map, `blueprint.md`, briefs and backlog with them. Don't send the diagnosis. Go straight to the build.
+    - Not approved: the owner adds automations or bottlenecks. Update `notes.md`, the map, `blueprint.md`, briefs, backlog and the diagnosis with them. Then send the revised diagnosis and go to the build.
 12. **Build.** Build the blueprint's new skills in its order: "Building a proposed skill" below.
 
 ## Building a proposed skill
