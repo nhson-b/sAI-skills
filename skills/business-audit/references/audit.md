@@ -46,7 +46,7 @@ Ask only what the files don't answer. Take the owner's words over a file when th
 `ai` boxes ÷ all step boxes, rounded. Decisions and the goal are not steps. Say the split (AI, human, not set up) and add that human steps are often the long ones, so time on AI is lower than the share of steps.
 
 ## Context file
-`context/business/workflow.md`, short, owner's language, no em dashes:
+`context/audit/<YYYY-MM-DD>/workflow.md`, short, owner's language, no em dashes:
 ```markdown
 # How <Business> runs (<YYYY-MM-DD>)
 Map: <artifact link> (source: `workflow-map.mmd`)

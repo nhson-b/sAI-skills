@@ -15,7 +15,7 @@ A one-page portfolio that sells the business with proof, not claims, and grows a
 ## Inputs
 Read first, ask only for what's missing:
 - `CLAUDE.md` and `context/` (business, offer, ideal client, voice).
-- The business-audit map (`context/business/workflow-map.mmd`): the process tabs, the hero rows and the AI share come from it. No map: run the `business-audit` skill first, or ask the owner to skip the proof section.
+- The latest business audit (newest folder in `context/audit/`, its `workflow.md` and `workflow-map.mmd`): the process tabs, the hero rows and the AI share come from it. No map: run the `business-audit` skill first, or ask the owner to skip the proof section.
 - Public contact details the owner wants shown (email, social handles). Ask before putting an email address on a page.
 - Skills or services worth showing (`.claude/skills/`, a public skills repo, the offer).
 - Testimonials: only those the client said yes to posting.

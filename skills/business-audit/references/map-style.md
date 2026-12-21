@@ -46,21 +46,21 @@ flowchart LR
 ```
 
 ## Map page
-`context/business/workflow-map-items.json`, one card per bottleneck, biggest first:
+`<audit>/workflow-map-items.json` (`<audit>` = `context/audit/<YYYY-MM-DD>`), one card per bottleneck, biggest first:
 ```json
 [{"tag": "B1", "title": "One mailbox caps the quarter", "detail": "Cost, in numbers. Fix: ...", "at": "estimate: sending limits + benchmarks"}]
 ```
 ```bash
-python3 <skill>/scripts/map_page.py --mmd context/business/workflow-map.mmd \
+python3 <skill>/scripts/map_page.py --mmd <audit>/workflow-map.mmd \
   --title "<Business>: <the main finding>" --summary "<what runs on AI, what the owner does, what leaks, fix order>" \
-  --note "<Business> workflow, <YYYY-MM-DD>" --items context/business/workflow-map-items.json --items-title "Bottlenecks and fixes" \
-  -o context/business/workflow-map.html
+  --note "<Business> workflow, <YYYY-MM-DD>" --items <audit>/workflow-map-items.json --items-title "Bottlenecks and fixes" \
+  -o <audit>/workflow-map.html
 ```
 Keep it up to date between rounds of corrections.
 
 ## PNG
 ```bash
 echo '{"args":["--no-sandbox"]}' > <tmp>/pptr.json
-npx -y -p @mermaid-js/mermaid-cli mmdc -i context/business/workflow-map.mmd -o context/business/workflow-map.png -s 2 -b white -p <tmp>/pptr.json
+npx -y -p @mermaid-js/mermaid-cli mmdc -i <audit>/workflow-map.mmd -o <audit>/workflow-map.png -s 2 -b white -p <tmp>/pptr.json
 ```
 If Chrome isn't found, add `"executablePath":"<path to chromium>"` to the JSON. Open the PNG and check it reads before reporting.
