@@ -33,6 +33,9 @@ Thanks for the time on <day>. Here's what we heard and what we'd fix first.
 **What we still need to know**
 - <Open questions from notes.md>
 
+**How we work**
+<From the owner's offer and pricing in `context/offer/`, 2 to 3 lines: what we build first, when and how it's handed over, how and when the price is set, payment terms if the offer sets them. Leave out what the offer doesn't say. Example for value-based pricing after the build: "We build first and hand it over on a call. On that call we set the price on the value it creates for you.">
+
 **Next step**
 <What was agreed on the call, or propose one: a 30-minute call to go through this.>
 
