@@ -9,7 +9,6 @@ One folder per skill. Every skill works with Claude (Claude Code, Claude apps, t
 |---|---|
 | [email-leads-generation](skills/email-leads-generation/) | B2B lead generation end to end: finds leads with a buying signal, sends cold emails and follow-ups on a warm-up ramp, replies to every yes, asks when they're free, books the call in Google Calendar. |
 | [inbound-leads-management](skills/inbound-leads-management/) | For businesses with more inbound leads than they can handle: catches leads from Gmail, website forms (Typeform, Tally, Google Forms) and WhatsApp (Twilio), replies within the hour on autopilot, qualifies, follows up, and ends each lead with a booked call or a payment-link sale. Escalates anything off-script to the owner. |
-| [automation-build](skills/automation-build/) | After a discovery call: transcribes the recording, maps the client's workflow with the bottlenecks marked, suggests automations (skills that exist and new ones to build), writes a build brief for each new skill, keeps a cross-client skill backlog, and drafts the client diagnosis. |
 | [business-audit](skills/business-audit/) | Maps how a whole business runs, from getting customers to getting paid: every step marked as AI, human, bottleneck or not set up, the share of steps on AI, and a card per bottleneck with its fix. Any kind of business. |
 | [portfolio-builder](skills/portfolio-builder/) | One-page portfolio site in a crisp design-engineering style: hero, how-we-work tabs, share of the business on AI, a sideways video testimonial reel that opens wide on click, services, contact, light and dark switch. Filled from the business's files and its business-audit map; adds testimonials as clients approve them. |
 
@@ -105,54 +104,6 @@ After editing, re-render the image: `npx -p @mermaid-js/mermaid-cli mmdc -i map.
 </details>
 
 Runs on its own as one scheduled task, hourly in business hours, one run at a time. Safety: kill switch (`status: off`), draft mode for the first weeks, a cap on sends per run, prices and links only from the Packages table.
-
-### automation-build: from call recording to build plan
-
-![automation-build workflow map](docs/maps/automation-build.png)
-
-Interactive version (across or down, fit to screen): [`docs/maps/automation-build.html`](docs/maps/automation-build.html). Client maps from this skill come out the same way, as an artifact.
-
-<details>
-<summary>Edit this map (Mermaid source)</summary>
-
-```mermaid
-flowchart LR
-  subgraph S1["1 to 2. Intake and transcript"]
-    A1["Recording or transcript<br/>upload, calls folder, Drive,<br/>Meet, Zoom, Fathom, pasted"] --> A2{"Audio or video?"}
-    A2 -- "yes" --> A3["Transcribe: local Whisper (free),<br/>or AssemblyAI (speaker labels)"]
-    A2 -- "no, a transcript" --> A4
-    A3 --> A4["Clean transcript: speakers named,<br/>timestamps, nothing summarized"]
-  end
-  subgraph S2["3 to 4. Understand the business"]
-    B1["Notes: business, team, tools,<br/>volumes, pains, quotes<br/>Every fact has a timestamp"] --> B2["Workflow map: lead to delivery to renewal<br/>Red: bottleneck. Yellow: manual. Blue: needs the owner"]
-  end
-  subgraph S3["5 to 7. Automate the automation building"]
-    C1{"Each bottleneck:<br/>a skill already covers it?"}
-    C1 -- "yes" --> C2["Ready now: skill + setup it needs"]
-    C1 -- "mostly" --> C3["Extend: what to add"]
-    C1 -- "no" --> C4["New skill: build brief<br/>steps, access, acceptance tests"]
-    C1 -- "keep human" --> C5["Not automated: why,<br/>AI assist instead"]
-    C2 & C3 & C4 --> C6["Blueprint: value, effort, confidence,<br/>quick wins first"]
-    C4 --> C7["Skill backlog across all clients<br/>2+ clients need it: build next"]
-  end
-  subgraph S4["8 to 10. Hand-off"]
-    D1["Diagnosis draft for the client,<br/>their words, open questions"] --> D2["Owner reviews and sends"] --> G1(["Goal: proposal to build"])
-    C7 --> D3["Owner: build skill X"] --> G2(["Goal: new reusable skill"])
-  end
-  A4 --> B1
-  B2 --> C1
-  C6 --> D1
-  classDef goal fill:#f4a259,stroke:#c4761f,color:#000
-  classDef owner fill:#8ecae6,stroke:#3a86a8,color:#000
-  class G1,G2 goal
-  class D2,D3 owner
-```
-
-After editing, re-render the image: `npx -p @mermaid-js/mermaid-cli mmdc -i map.mmd -o docs/maps/automation-build.png -s 2 -b white`
-
-</details>
-
-Runs on request after each call ("process this call"). Every fact traces to a timestamp in the transcript. The diagnosis is a draft: the owner sends it. Transcripts stay in the private project, never here.
 
 ## Use a skill
 

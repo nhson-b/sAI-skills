@@ -11,7 +11,6 @@ One map of the whole business, step by step, that shows who does each step (AI o
 - The owner wants to see how their own business runs, end to end.
 - The owner asks how much of the business runs on AI, or where the bottlenecks are.
 - An existing map needs an update after a process changed.
-- For a client's business seen through a discovery call recording, use `automation-build` instead: it maps from the call and also plans the build.
 
 ## Inputs
 Read first, ask only for what's missing:
