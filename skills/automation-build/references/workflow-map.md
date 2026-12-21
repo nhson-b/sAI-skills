@@ -72,7 +72,26 @@ flowchart LR
   class G goal
 ```
 
-## 4. Render
+## 4. Map page (artifact)
+The main way the owner sees the map. Write `items.json` in a temp folder: one card per bottleneck, biggest cost first.
+
+```json
+[{"tag": "B4", "title": "Monthly reports by hand", "detail": "3 h per client, 40 clients: 120 hours a month. Fix: client-reporting (new skill).", "at": "said at 01:53"}]
+```
+
+```bash
+python3 .claude/skills/automation-build/scripts/map_page.py --mmd data/calls/<folder>/map.mmd \
+  --title "<Company>: <the biggest finding>" --summary "<2 lines: what leaks, fix order>" \
+  --note "Discovery call <YYYY-MM-DD>" --items <tmp>/items.json --items-title "Bottlenecks and fixes" \
+  -o data/calls/<folder>/map.html
+```
+
+- Title is the finding ("reports eat 120 hours a month"), not just the company name.
+- If artifact tools are available (`publish_files`), create the artifact from `map.html` (served as `index.html`), title `<Company> workflow map`. It starts private to the owner. Save the link in `notes.md` under `source:`. Republish to the same artifact when the map changes.
+- The page loads Mermaid from a CDN, offers across or down layout and fit to screen, and lists the cards under the map. Phones open it laid out down.
+
+## 5. PNG
+For files, email and README use:
 ```bash
 echo '{"args":["--no-sandbox"]}' > /tmp/pptr.json
 npx -y -p @mermaid-js/mermaid-cli mmdc -i data/calls/<folder>/map.mmd -o data/calls/<folder>/map.png -s 2 -b white -p /tmp/pptr.json

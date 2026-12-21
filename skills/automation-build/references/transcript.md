@@ -4,7 +4,7 @@
 Works the same for video (`.mp4 .mov .webm`): the audio is pulled out with ffmpeg. Run from the project root:
 
 ```bash
-python3 .claude/skills/discovery-call-blueprint/scripts/transcribe.py <file> -o data/calls/<folder>/raw-transcript.md
+python3 .claude/skills/automation-build/scripts/transcribe.py <file> -o data/calls/<folder>/raw-transcript.md
 ```
 
 - Default engine: `local` (faster-whisper on this machine, free, no upload). Model `small` by default; `--model medium` is more accurate and slower. Needs `pip install faster-whisper` and ffmpeg.

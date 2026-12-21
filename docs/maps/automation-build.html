@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Automation build: from discovery call to build plan</title>
+<meta name="claude:search" content="A flowchart of how a skill turns a discovery call video into a transcript, a workflow map, an automation plan, skill briefs and a client diagnosis draft. Steps are listed under the map.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#101418);--ink:light-dark(#101418,#eef1f4);--mute:light-dark(#4a5560,#a9b3bd);--line:light-dark(#e3e7eb,#26303a);--card:light-dark(#f6f8fa,#171e25);--hi:#ffd84a}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Manrope,system-ui,sans-serif;overflow-x:clip}
+header,main{max-width:1240px;margin:0 auto;padding:clamp(20px,4vw,48px) max(16px,4vw) 0}
+h1{font-size:clamp(30px,4.4vw,48px);line-height:1.05;font-weight:700;margin:0 0 12px;letter-spacing:-.01em}
+.sum{max-width:70ch;color:var(--mute);margin:0 0 20px}
+.key{display:inline-block;background:var(--hi);color:#101418;font-weight:700;padding:2px 10px;border-radius:4px}
+.legend{display:flex;flex-wrap:wrap;gap:8px 18px;font-size:14px;color:var(--mute);margin:0 0 14px;padding:0;list-style:none}
+.legend li{display:flex;align-items:center;gap:8px}
+.legend i{width:16px;height:16px;border-radius:4px;display:inline-block;border:1px solid rgba(0,0,0,.2)}
+.bar{display:flex;gap:8px;margin:0 0 10px}
+button{font:600 14px Manrope,system-ui,sans-serif;min-height:44px;padding:0 16px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+button:focus-visible{outline:3px solid var(--hi);outline-offset:2px}
+.map{border:1px solid var(--line);border-radius:12px;background:#fff;overflow:auto;padding:16px;min-height:220px}
+.map svg{display:block;margin:0 auto}
+.map.fit svg{max-width:100%;height:auto}
+.wait{color:#4a5560;font-size:14px}
+h2{font-size:22px;margin:36px 0 12px}
+.items{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,280px),1fr));gap:12px;padding:0;margin:0 0 48px;list-style:none}
+.items li{background:var(--card);border-radius:10px;padding:14px 16px}
+.items b{display:block;font-size:16px;margin-bottom:4px}
+.items span{display:block;color:var(--mute);font-size:15px}
+.items em{font-style:normal;font-size:13px;color:var(--mute)}
+.tag{display:inline-block;font-size:13px;font-weight:700;padding:1px 8px;border-radius:4px;margin-right:6px;color:#fff;background:#e76f51}
+.tag.ok{background:#4a5560}
+.items .tag{color:#fff;display:inline-block}
+.note{font-size:13px;color:var(--mute);margin:0 0 6px}
+</style>
+</head>
+<body>
+<header>
+<p class="note">How the automation-build skill works</p>
+<h1>Automation build: from discovery call to build plan</h1>
+<p class="sum">Send the call video. Out comes a transcript, the client&#x27;s workflow map, an automation plan with existing and new skills, a build brief for each new skill, and a diagnosis draft for the client.</p>
+<ul class="legend">
+<li><i style="background:#e76f51"></i>Bottleneck</li>
+<li><i style="background:#f4d35e"></i>Manual, repetitive</li>
+<li><i style="background:#8ecae6"></i>Needs the owner</li>
+<li><i style="background:#f4a259"></i>Goal</li>
+</ul>
+</header>
+<main>
+<div class="bar"><button id="lr" aria-pressed="false">Across</button><button id="tb" aria-pressed="false">Down</button><button id="fit" aria-pressed="false">Fit to screen</button></div>
+<div class="map fit" id="map"><p class="wait">Drawing the map…</p></div>
+<h2 id="ih">The steps</h2>
+<ul class="items" id="items"></ul>
+</main>
+<script type="text/plain" id="src">flowchart LR
+  subgraph S1["1 to 2. Intake and transcript"]
+    A1["Recording or transcript<br/>upload, calls folder, Drive,<br/>Meet, Zoom, Fathom, pasted"] --> A2{"Audio or video?"}
+    A2 -- "yes" --> A3["Transcribe: local Whisper (free),<br/>or AssemblyAI (speaker labels)"]
+    A2 -- "no, a transcript" --> A4
+    A3 --> A4["Clean transcript: speakers named,<br/>timestamps, nothing summarized"]
+  end
+  subgraph S2["3 to 4. Understand the business"]
+    B1["Notes: business, team, tools,<br/>volumes, pains, quotes<br/>Every fact has a timestamp"] --> B2["Workflow map: lead to delivery to renewal<br/>Red: bottleneck. Yellow: manual. Blue: needs the owner"]
+  end
+  subgraph S3["5 to 7. Automate the automation building"]
+    C1{"Each bottleneck:<br/>a skill already covers it?"}
+    C1 -- "yes" --> C2["Ready now: skill + setup it needs"]
+    C1 -- "mostly" --> C3["Extend: what to add"]
+    C1 -- "no" --> C4["New skill: build brief<br/>steps, access, acceptance tests"]
+    C1 -- "keep human" --> C5["Not automated: why,<br/>AI assist instead"]
+    C2 & C3 & C4 --> C6["Blueprint: value, effort, confidence,<br/>quick wins first"]
+    C4 --> C7["Skill backlog across all clients<br/>2+ clients need it: build next"]
+  end
+  subgraph S4["8 to 10. Hand-off"]
+    D1["Diagnosis draft for the client,<br/>their words, open questions"] --> D2["Owner reviews and sends"] --> G1(["Goal: proposal to build"])
+    C7 --> D3["Owner: build skill X"] --> G2(["Goal: new reusable skill"])
+  end
+  A4 --> B1
+  B2 --> C1
+  C6 --> D1
+  classDef goal fill:#f4a259,stroke:#c4761f,color:#000
+  classDef owner fill:#8ecae6,stroke:#3a86a8,color:#000
+  class G1,G2 goal
+  class D2,D3 owner
+</script>
+<script type="application/json" id="data">[{"tag": "1-2", "ok": true, "title": "Intake and transcript", "detail": "Video, audio or a ready transcript. Local Whisper is free; AssemblyAI adds speaker labels. Speakers named, every line timestamped."}, {"tag": "3-4", "ok": true, "title": "Understand the business", "detail": "Notes with every fact tied to a timestamp. The client's workflow map, bottlenecks in red."}, {"tag": "5", "ok": true, "title": "Match each bottleneck", "detail": "Their own tools first, then skills we have, then a new skill, or keep it human."}, {"tag": "6-7", "ok": true, "title": "Briefs and backlog", "detail": "A build brief per new skill. The backlog counts clients per skill: 2 or more means build next."}, {"tag": "8", "ok": true, "title": "Diagnosis draft", "detail": "One page for the client in their words. You review and send."}, {"tag": "9-10", "ok": true, "title": "Link up and report", "detail": "Lead row updated, folder committed, top 3 automations and gaps reported to you."}]</script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11.4.1/dist/mermaid.min.js"></script>
+<script>
+{
+  const map = document.getElementById('map');
+  const items = JSON.parse(document.getElementById('data').textContent || '[]');
+  const ul = document.getElementById('items');
+  if (!items.length) { document.getElementById('ih').remove(); ul.remove(); }
+  for (const it of items) {
+    const li = document.createElement('li');
+    const b = document.createElement('b');
+    if (it.tag) { const t = document.createElement('span'); t.className = 'tag' + (it.ok ? ' ok' : ''); t.textContent = it.tag; b.append(t); }
+    b.append(document.createTextNode(it.title || ''));
+    li.append(b);
+    if (it.detail) { const s = document.createElement('span'); s.textContent = it.detail; li.append(s); }
+    if (it.at) { const e = document.createElement('em'); e.textContent = it.at; li.append(e); }
+    ul.append(li);
+  }
+  const $ = id => document.getElementById(id);
+  const src = $('src').textContent;
+  let dir = innerWidth < 1000 ? 'TB' : 'LR';
+  const press = () => { $('lr').setAttribute('aria-pressed', dir === 'LR'); $('tb').setAttribute('aria-pressed', dir === 'TB'); $('fit').setAttribute('aria-pressed', map.classList.contains('fit')); };
+  $('lr').addEventListener('click', () => { dir = 'LR'; draw(); });
+  $('tb').addEventListener('click', () => { dir = 'TB'; draw(); });
+  $('fit').addEventListener('click', () => { map.classList.toggle('fit'); press(); });
+  const draw = async () => {
+    try {
+      mermaid.initialize({ startOnLoad: false, theme: 'default', securityLevel: 'strict', flowchart: { useMaxWidth: false, htmlLabels: true }, fontFamily: 'Manrope, system-ui, sans-serif' });
+      await document.fonts.ready;
+      const code = src.replace(/<\/?small>/g, '').replace(/^(\s*flowchart\s+)(LR|RL|TB|TD|BT)/m, '$1' + dir);
+      const { svg } = await mermaid.render('m' + Date.now(), code);
+      map.innerHTML = svg;
+      press();
+    } catch (e) {
+      map.textContent = 'The map could not be drawn. ' + (e && e.message ? e.message : '');
+    }
+  };
+  if (window.mermaid) draw(); else map.textContent = 'The map renderer did not load. Check your connection and reload.';
+}
+</script>
+</body>
+</html>

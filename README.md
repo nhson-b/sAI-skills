@@ -9,7 +9,7 @@ One folder per skill. Every skill works with Claude (Claude Code, Claude apps, t
 |---|---|
 | [email-leads-generation](skills/email-leads-generation/) | B2B lead generation end to end: finds leads with a buying signal, sends cold emails and follow-ups on a warm-up ramp, replies to every yes, asks when they're free, books the call in Google Calendar. |
 | [inbound-leads-management](skills/inbound-leads-management/) | For businesses with more inbound leads than they can handle: catches leads from Gmail, website forms (Typeform, Tally, Google Forms) and WhatsApp (Twilio), replies within the hour on autopilot, qualifies, follows up, and ends each lead with a booked call or a payment-link sale. Escalates anything off-script to the owner. |
-| [discovery-call-blueprint](skills/discovery-call-blueprint/) | After a discovery call: transcribes the recording, maps the client's workflow with the bottlenecks marked, suggests automations (skills that exist and new ones to build), writes a build brief for each new skill, keeps a cross-client skill backlog, and drafts the client diagnosis. |
+| [automation-build](skills/automation-build/) | After a discovery call: transcribes the recording, maps the client's workflow with the bottlenecks marked, suggests automations (skills that exist and new ones to build), writes a build brief for each new skill, keeps a cross-client skill backlog, and drafts the client diagnosis. |
 
 The full list lives in [`skills/README.md`](skills/README.md).
 
@@ -104,9 +104,11 @@ After editing, re-render the image: `npx -p @mermaid-js/mermaid-cli mmdc -i map.
 
 Runs on its own as one scheduled task, hourly in business hours, one run at a time. Safety: kill switch (`status: off`), draft mode for the first weeks, a cap on sends per run, prices and links only from the Packages table.
 
-### discovery-call-blueprint: from call recording to build plan
+### automation-build: from call recording to build plan
 
-![discovery-call-blueprint workflow map](docs/maps/discovery-call-blueprint.png)
+![automation-build workflow map](docs/maps/automation-build.png)
+
+Interactive version (across or down, fit to screen): [`docs/maps/automation-build.html`](docs/maps/automation-build.html). Client maps from this skill come out the same way, as an artifact.
 
 <details>
 <summary>Edit this map (Mermaid source)</summary>
@@ -144,7 +146,7 @@ flowchart LR
   class D2,D3 owner
 ```
 
-After editing, re-render the image: `npx -p @mermaid-js/mermaid-cli mmdc -i map.mmd -o docs/maps/discovery-call-blueprint.png -s 2 -b white`
+After editing, re-render the image: `npx -p @mermaid-js/mermaid-cli mmdc -i map.mmd -o docs/maps/automation-build.png -s 2 -b white`
 
 </details>
 
