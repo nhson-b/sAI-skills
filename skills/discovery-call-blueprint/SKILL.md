@@ -1,0 +1,76 @@
+---
+name: discovery-call-blueprint
+description: Turns a discovery call recording into a build plan. Transcribes the recording (or cleans an existing Meet, Zoom or Fathom transcript) with speaker labels, pulls out how the client's business works, draws the workflow as a map with the bottlenecks marked, then suggests automations - both skills that already exist and new skills worth building - with what each one is worth to the client. Writes a brief for every new skill so building it can start right away, keeps a cross-client backlog of skills to build, and drafts the client-facing diagnosis. Use when the user says "process this call", "transcribe the discovery call", "map their workflow", "what can we automate for them", "turn the call into a proposal", drops a recording in the calls folder, or shares a recording or transcript link.
+---
+
+# Discovery call blueprint
+
+One call in, one folder out: transcript, workflow map, automation plan, briefs for new skills, and a diagnosis draft for the client.
+
+## When to use
+- After a discovery call with a prospect or client.
+- The user shares a recording (audio or video file, Google Drive link) or a transcript (Meet or Gemini notes doc, Zoom, Fathom, Otter, pasted text).
+- "Which skills should we build next?" → read the backlog (step 7).
+
+## Inputs
+- The recording or transcript. Find it yourself first: `references/intake.md`.
+- Who was on the call: the owner's name from the project's `CLAUDE.md`, the client's from the transcript, the calendar event or the leads table. Ask only if none of these say.
+- The skill catalog: every `SKILL.md` in the project's `.claude/skills/`, plus the skills repo's catalog if the project's `CLAUDE.md` names one.
+- The owner's offer and ideal client from `context/`.
+
+## Where things live (in the user's project)
+
+| File | What it holds |
+|---|---|
+| `data/calls/<YYYY-MM-DD>-<company>/transcript.md` | Clean transcript, speakers labelled, timestamps |
+| `.../notes.md` | Facts from the call: business, team, tools, volumes, pains, quotes, next step |
+| `.../map.mmd` and `map.png` | The client's workflow map, bottlenecks marked |
+| `.../blueprint.md` | Automation plan: ready-now skills, new skills to build, value, order |
+| `.../skill-briefs/<skill-name>.md` | One build brief per new skill |
+| `.../diagnosis-draft.md` | Client-facing diagnosis. A draft: the owner sends it. |
+| `data/calls/skill-backlog.md` | Every proposed new skill across all calls, with how many clients need it |
+
+Starting copies: `assets/blueprint.md`, `assets/skill-brief.md`, `assets/skill-backlog.md`. Never commit audio or video: link to it.
+
+## Steps
+1. **Intake.** Get the recording or transcript and create the call folder: `references/intake.md`.
+2. **Transcript.** Transcribe with `scripts/transcribe.py` if it's audio or video; clean it and label speakers either way: `references/transcript.md`. Save `transcript.md`.
+3. **Notes.** Extract the facts into `notes.md` with the schema in `references/workflow-map.md` (section 1). Every pain and number carries a timestamp from the transcript. Not said on the call: write `unknown`, never guess.
+4. **Map.** Draw the client's workflow from lead to delivery to repeat business: `references/workflow-map.md` (sections 2 and 3). Render `map.png`.
+5. **Automations.** For every bottleneck: match an existing skill, or spec a new one. Score value and effort, set the order: `references/automation-ideas.md`. Save `blueprint.md`.
+6. **Skill briefs.** One brief per new skill from `assets/skill-brief.md`, in `skill-briefs/`. Generic know-how only in the brief's build section, so the skill can go in a public repo; client specifics stay in its "first client" section.
+7. **Backlog.** Add or update each new skill in `data/calls/skill-backlog.md` (create it from `assets/skill-backlog.md`). A skill two or more clients need moves to `build next`.
+8. **Diagnosis draft.** Write `diagnosis-draft.md` for the client: `references/diagnosis.md`. Never send it: the owner reviews it.
+9. **Link up.** If the company has a row in `data/leads/leads.csv`, add the call folder path to its `notes`. Commit the call folder (not the audio).
+10. **Report** to the owner, in this order:
+    - The top 3 automations, with value and whether each is ready now or needs building.
+    - New skills proposed, and any that now hit `build next` in the backlog.
+    - Gaps: what the call didn't answer that the proposal needs (put these in the diagnosis as questions too).
+    - Paths to `map.png`, `blueprint.md` and `diagnosis-draft.md`.
+
+## Building a proposed skill
+When the owner says "build <skill>": open its brief, start from the skills repo's `template/SKILL.md` (or the skill-creator skill), follow the brief's steps and acceptance tests, and keep client data out of it. Then set its backlog row to `built` with the date.
+
+## Ground rules
+- Transcripts are client data. They stay in the private project repo, never in a public skills repo, never in a skill brief's build section.
+- Only what was said. Every pain, number and quote in notes, map and blueprint traces to a timestamp. Your own estimates are labelled `estimate` with the reasoning.
+- Speaker labels you inferred (no diarization) are marked as inferred at the top of the transcript.
+- Value in the client's terms: hours a week, money, speed to lead, errors, owner time. No invented ROI.
+- Suggest what serves the client, not only what's already built. A skill that doesn't exist yet is fine: that's what the brief is for.
+- The diagnosis is a draft. Nothing goes to the client without the owner.
+
+## Quality check
+- [ ] Transcript has speakers and timestamps, and covers the whole recording.
+- [ ] Every box on the map comes from the call; every bottleneck has a timestamp.
+- [ ] Every bottleneck has an automation, or a reason it shouldn't be automated.
+- [ ] Every new skill has a brief and a backlog row.
+- [ ] Diagnosis draft uses the client's words and lists open questions.
+- [ ] No audio, video or secrets committed.
+
+## References
+- `references/intake.md`: finding the recording or transcript, sources, the call folder.
+- `references/transcript.md`: transcribing, cleaning, speaker labels, format.
+- `references/workflow-map.md`: notes schema, map rules, Mermaid style, rendering.
+- `references/automation-ideas.md`: matching, scoring, common automations for service businesses.
+- `references/diagnosis.md`: the client-facing draft.
+- `scripts/transcribe.py`: audio or video to a timestamped transcript (local Whisper, or AssemblyAI with speaker labels).
