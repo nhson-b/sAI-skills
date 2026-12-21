@@ -39,7 +39,7 @@ Starting copies: `assets/blueprint.md`, `assets/skill-brief.md`, `assets/skill-b
 4. **Map.** Draw the client's workflow from lead to delivery to repeat business: `references/workflow-map.md` (sections 2 and 3). Build `map.html` with `scripts/map_page.py` and create it as an artifact when artifact tools are available (section 4). Render `map.png` too.
 5. **Automations.** For every bottleneck: match an existing skill, or spec a new one. Score value and effort, set the order: `references/automation-ideas.md`. Save `blueprint.md`.
 6. **Skill briefs.** One brief per new skill from `assets/skill-brief.md`, in `skill-briefs/`. Generic know-how only in the brief's build section, so the skill can go in a public repo; client specifics stay in its "first client" section.
-7. **Backlog.** Add or update each new skill in `data/calls/skill-backlog.md` (create it from `assets/skill-backlog.md`). A skill two or more clients need moves to `build next`.
+7. **Backlog.** Add or update each new skill in `data/calls/skill-backlog.md` (create it from `assets/skill-backlog.md`). A skill two or more clients need moves to `build next`. Demo or test calls (folder ends in `-demo`) add rows with status `demo` and count 0: only real clients count. A real client needing a `demo` skill makes it `proposed`, count 1.
 8. **Diagnosis draft.** Write `diagnosis-draft.md` for the client: `references/diagnosis.md`. Never send it: the owner reviews it.
 9. **Link up.** If the company has a row in `data/leads/leads.csv`, add the call folder path to its `notes`. Commit the call folder (not the audio).
 10. **Report** to the owner, in this order:
