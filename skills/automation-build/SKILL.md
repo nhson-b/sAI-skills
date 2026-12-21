@@ -47,7 +47,7 @@ Starting copies: `assets/blueprint.md`, `assets/skill-brief.md`, `assets/skill-b
     - New skills proposed, and any that now hit `build next` in the backlog.
     - Gaps: what the call didn't answer that the proposal needs (put these in the diagnosis as questions too).
     - The map artifact link (or `map.png`), and paths to `blueprint.md` and `diagnosis-draft.md`.
-    - The diagnosis Gmail draft link, what the owner must fill in (`[price]`, `[timeline]`), and: "Say 'send the <Company> diagnosis' when it's ready."
+    - The diagnosis Gmail draft link, what the owner must fill in (`[timeline]`, and `[price]` only if they price before the build), and: "Say 'send the <Company> diagnosis' when it's ready."
 11. **Send on approval.** When the owner approves ("send the <Company> diagnosis"), send the Gmail draft as they left it: `references/diagnosis.md` section "Review and send".
 
 ## Building a proposed skill

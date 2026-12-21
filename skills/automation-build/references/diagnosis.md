@@ -5,7 +5,8 @@ The owner's offer goes discovery call → diagnosis → build. This is the diagn
 ## Rules
 - The owner's voice from `CLAUDE.md`. Short, plain, no jargon, no tool internals ("skills", "scheduled tasks", "Claude"): say what happens for them.
 - Their words: quote them on each pain, with no timestamps.
-- Only promises the owner can keep. No invented results, prices, timelines or case studies. Leave `[price]` and `[timeline]` for the owner.
+- Only promises the owner can keep. No invented results, prices, timelines or case studies. Leave `[timeline]` for the owner.
+- Price: follow the owner's pricing in `context/offer/`. Priced after the build (value-based): no price in the diagnosis. Otherwise leave `[price]` for the owner.
 - One page. They read it on their phone.
 
 ## Shape
@@ -49,6 +50,6 @@ After writing `diagnosis-draft.md`:
 ## Review and send
 - The owner reviews in Gmail (edits there) or in chat. Changes asked in chat: make a new Gmail draft with them (an update drops the attachment), delete the old one, update `notes.md`.
 - Send only when the owner says so for this client ("send the <Company> diagnosis", "approved, send it").
-- Before sending, read the draft (`get_draft`): if `[price]`, `[timeline]` or any `[...]` is left, or `to` is empty, don't send. Tell the owner what's missing.
+- Before sending, read the draft (`get_draft`): if `[timeline]`, `[price]` or any `[...]` is left, or `to` is empty, don't send. Tell the owner what's missing.
 - Send the draft by its id, as the owner left it. Don't rewrite it.
 - After: `notes.md` `diagnosis: sent <YYYY-MM-DD>`, add the date to the lead's `notes` in the leads table, commit.
