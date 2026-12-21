@@ -7,3 +7,4 @@ Public repo of every skill sAI builds. One folder per skill in `skills/`.
 - When adding or renaming a skill, update the tables in `README.md` and `skills/README.md`.
 - Writing style: short sentences, bullets over paragraphs, no em dashes.
 - Skills copied from other repos keep their LICENSE and get a `SOURCE.md` (link, license, date copied).
+- Web: any skill that searches the web or opens web pages uses Obscura (https://github.com/h4ckf0r0day/obscura, default build, never stealth). Search with `skills/email-leads-generation/scripts/web_search.py` (Brave, then Bing; copy it into the skill's `scripts/` if the skill must stand alone). Built-in web search and fetch are fallbacks only. A bot check means move on: never `--stealth` or a proxy.

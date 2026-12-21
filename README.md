@@ -139,6 +139,7 @@ template/
 ## Rules
 
 - This repo is public. No client names, client data, leads, pricing, accounts or credentials. Those stay in private repos.
+- Web: skills search and open web pages with [Obscura](https://github.com/h4ckf0r0day/obscura) (default build, never stealth). Built-in web tools are fallbacks only.
 - Skills are generic know-how: steps, checklists, prompts, scripts. Business-specific settings go in the project that uses the skill.
 - Skills copied from other repos keep their license and a `SOURCE.md` with the link and date.
 
