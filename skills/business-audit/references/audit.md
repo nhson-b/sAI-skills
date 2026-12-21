@@ -44,3 +44,27 @@ Ask only what the files don't answer. Take the owner's words over a file when th
 
 ## Share on AI
 `ai` boxes ÷ all step boxes, rounded. Decisions and the goal are not steps. Say the split (AI, human, not set up) and add that human steps are often the long ones, so time on AI is lower than the share of steps.
+
+## Context file
+`context/business/workflow.md`, short, owner's language, no em dashes:
+```markdown
+# How <Business> runs (<YYYY-MM-DD>)
+Map: <artifact link> (source: `workflow-map.mmd`)
+
+## Share on AI
+<AI> of <all> steps on AI (<n>%), <human> human, <gap> not set up yet.
+
+## Steps
+### <Stage>
+- AI: <step> (<tool or skill, timing>)
+- Human: <step> (<who>)
+- Not set up: <step>
+- Bottleneck B<n>: <step>
+
+## Bottlenecks, fix order
+1. B<n>: <what>. Cost: <number or estimate>. Fix: <fix>.
+
+## Decisions from the audit
+- <What the owner decided, e.g. "price is agreed on the handover call", "goal lowered to 2 clients">, with the date.
+```
+Decisions that change the offer, pricing or goals also go in their own context files (`offer/`, `priorities/`), with the date.

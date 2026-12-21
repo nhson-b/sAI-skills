@@ -46,17 +46,17 @@ flowchart LR
 ```
 
 ## Map page
-`items.json` in a temp folder, one card per bottleneck, biggest first:
+`context/business/workflow-map-items.json`, one card per bottleneck, biggest first:
 ```json
 [{"tag": "B1", "title": "One mailbox caps the quarter", "detail": "Cost, in numbers. Fix: ...", "at": "estimate: sending limits + benchmarks"}]
 ```
 ```bash
 python3 <skill>/scripts/map_page.py --mmd context/business/workflow-map.mmd \
   --title "<Business>: <the main finding>" --summary "<what runs on AI, what the owner does, what leaks, fix order>" \
-  --note "<Business> workflow, <YYYY-MM-DD>" --items <tmp>/items.json --items-title "Bottlenecks and fixes" \
+  --note "<Business> workflow, <YYYY-MM-DD>" --items context/business/workflow-map-items.json --items-title "Bottlenecks and fixes" \
   -o context/business/workflow-map.html
 ```
-Keep `items.json` up to date between rounds of corrections (save it beside the `.mmd` if the session may end).
+Keep it up to date between rounds of corrections.
 
 ## PNG
 ```bash
