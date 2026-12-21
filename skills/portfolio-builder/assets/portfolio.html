@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{{BRAND}} portfolio</title>
+<meta name="description" content="{{META_DESCRIPTION}}">
 <meta name="claude:search" content="{{SEARCH_DESCRIPTION}}">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&display=swap">
@@ -75,6 +76,10 @@ h1 em{font-style:normal}
 .tag.ai{color:var(--ai);background:color-mix(in srgb,var(--ai) 14%,transparent)}
 .tag.you{color:var(--you);background:color-mix(in srgb,var(--you) 14%,transparent)}
 .when{font:12px 'Geist Mono',monospace;color:var(--soft)}
+.trust{list-style:none;margin:16px 0 0;padding:16px 0 0;border-top:1px solid var(--line);display:grid;gap:10px;font-size:14px}
+.trust li{display:flex;gap:10px;align-items:flex-start}
+.trust svg{flex:none;margin-top:3px;color:var(--ai)}
+.trust a{color:var(--ink);text-underline-offset:3px}
 section{padding:88px 0;border-bottom:1px solid var(--line)}
 section.alt{background:var(--bg2)}
 h2{font-size:clamp(28px,3.6vw,40px);line-height:1.1;letter-spacing:-0.03em;margin:0 0 12px;font-weight:700}
@@ -100,13 +105,28 @@ h2{font-size:clamp(28px,3.6vw,40px);line-height:1.1;letter-spacing:-0.03em;margi
 .big small{font-size:.4em;color:var(--soft);font-weight:500;letter-spacing:-0.02em}
 .bar{display:flex;height:14px;border-radius:999px;overflow:hidden;background:var(--line);margin:20px 0 12px}
 .bar i{display:block;height:100%;transform-origin:left;transform:scaleX(0);transition:transform 900ms var(--ease-out)}
-.bar .b1{background:var(--ai);width:{{AI_PCT}}%}.bar .b2{background:var(--you);width:{{HUMAN_PCT}}%;transition-delay:120ms}.bar .b3{background:var(--soft);opacity:.35;width:{{GAP_PCT}}%;transition-delay:200ms}
+.bar .b1{background:var(--ai);width:{{AI_PCT}}%}.bar .b2{background:var(--you);width:{{HUMAN_PCT}}%;transition-delay:120ms}
 .shown .bar i{transform:scaleX(1)}
 .legend{display:flex;flex-wrap:wrap;gap:16px;font-size:14px;color:var(--soft);margin:0}
 .legend b{color:var(--ink);font-weight:600}
-.steps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.steps{list-style:none;margin:24px 0 0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
 .steps li{display:flex;gap:10px;align-items:center;padding:10px 12px;border-radius:10px;background:var(--card);border:1px solid var(--line);font-size:14px}
 .steps .tag{flex:none}
+.why{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.why li{padding:14px 16px;border-radius:12px;background:var(--card);border:1px solid var(--line);font-size:14px;color:var(--soft)}
+.why b{display:block;color:var(--ink);font-size:15px;font-weight:600;margin-bottom:2px}
+/* free repo */
+.repo{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:24px}
+.repo-h{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:16px;padding-bottom:20px;margin-bottom:8px;border-bottom:1px solid var(--line)}
+.repo-n{display:flex;align-items:center;gap:12px}
+.repo-n b{display:block;font:600 17px 'Geist Mono',monospace;letter-spacing:-0.01em}
+.repo-n span{font-size:14px;color:var(--soft)}
+.sk{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 24px}
+.sk a{display:block;padding:14px 8px;margin:0 -8px;border-radius:10px;text-decoration:none;transition:background-color 150ms ease}
+@media (hover:hover) and (pointer:fine){.sk a:hover{background:var(--bg2)}}
+.sk a:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.sk code{display:block;font:500 14px 'Geist Mono',monospace;color:var(--acc);margin-bottom:2px}
+.sk span{font-size:15px;color:var(--soft)}
 /* cards */
 .cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
 .card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:24px;display:flex;flex-direction:column;gap:10px;text-decoration:none;transition:transform 200ms var(--ease-out),border-color 150ms ease}
@@ -168,12 +188,12 @@ footer{padding:56px 0 72px}
 .small{font-size:13px;color:var(--soft);margin:24px 0 0}
 @media (max-width:860px){
   .hero-grid,.meter-grid,.panel,.demo{grid-template-columns:minmax(0,1fr)}
-  .cards{grid-template-columns:minmax(0,1fr)}
+  .cards,.sk{grid-template-columns:minmax(0,1fr)}
   header.hero{padding:56px 0 48px}
   section{padding:64px 0}
   .links{display:none}
 }
-@media (max-width:480px){.steps{grid-template-columns:minmax(0,1fr)}.panel{padding:20px}}
+@media (max-width:480px){.steps,.why{grid-template-columns:minmax(0,1fr)}.panel,.repo{padding:20px}}
 @media (prefers-reduced-motion:reduce){
   .rows li{animation:fade 200ms ease forwards;transform:none}
   @keyframes fade{from{opacity:0}to{opacity:1}}
@@ -190,13 +210,13 @@ footer{padding:56px 0 72px}
 <body>
 <nav><div class="wrap">
   <a class="logo" href="#top">{{BRAND}}</a>
-  <div class="links"><a href="#process">Process</a><a href="#proof">Our own system</a><a href="#work">Testimonials</a><a href="#skills">{{SERVICES_NAV}}</a></div>
+  <div class="links"><a href="#process">Process</a><a href="#proof">Our own system</a><a href="#work">Testimonials</a><a href="#repo">Free repo</a></div>
   <div class="navr">
     <button class="theme" id="theme" type="button" aria-label="Switch to dark mode">
       <svg class="sun" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="12" cy="12" r="4.5" fill="none" stroke="currentColor" stroke-width="1.8"/><g stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/></g></svg>
       <svg class="moon" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>
     </button>
-    <a class="btn pri" href="#contact">{{CTA_SHORT}}</a>
+    <a class="btn pri" href="#contact">{{CTA}}</a>
   </div>
 </div></nav>
 
@@ -207,15 +227,19 @@ footer{padding:56px 0 72px}
     <p class="lead">{{LEAD}}</p>
     <div class="ctas"><a class="btn pri" href="#contact">{{CTA}}</a><a class="btn sec" href="#process">See how it works</a></div>
   </div>
-  <div class="pipe" aria-label="What {{BRAND}}'s AI does in a typical day">
-    <div class="pipe-h"><span class="live"><i class="dot"></i>{{BRAND}}, running on AI</span><span>a typical day</span></div>
+  <div class="pipe" aria-label="What {{OFFER_NAME}} does for a client, and why to trust {{BRAND}}">
+    <div class="pipe-h"><span class="live"><i class="dot"></i>{{OFFER_NAME}}</span><span>{{OFFER_CARD_RIGHT}}</span></div>
+    <!-- 3 to 5 rows: what the client gets, as outcomes. Never the business's own internal steps. -->
     <ul class="rows">
-      <!-- 4 to 5 rows from the business-audit map: what AI does today, then one Human row. Tag class: ai or you. -->
-      <li><span class="tag ai">AI</span><span>{{HERO_ROW_1}}</span><span class="when">{{WHEN_1}}</span></li>
-      <li><span class="tag ai">AI</span><span>{{HERO_ROW_2}}</span><span class="when">{{WHEN_2}}</span></li>
-      <li><span class="tag ai">AI</span><span>{{HERO_ROW_3}}</span><span class="when">{{WHEN_3}}</span></li>
-      <li><span class="tag ai">AI</span><span>{{HERO_ROW_4}}</span><span class="when">{{WHEN_4}}</span></li>
-      <li><span class="tag you">Human</span><span>{{HERO_ROW_HUMAN}}</span><span class="when">{{WHEN_HUMAN}}</span></li>
+      <li><span class="tag ai">AI</span><span>{{OFFER_ROW_1}}</span><span class="when">{{OFFER_AREA_1}}</span></li>
+      <li><span class="tag ai">AI</span><span>{{OFFER_ROW_2}}</span><span class="when">{{OFFER_AREA_2}}</span></li>
+      <li><span class="tag ai">AI</span><span>{{OFFER_ROW_3}}</span><span class="when">{{OFFER_AREA_3}}</span></li>
+      <li><span class="tag ai">AI</span><span>{{OFFER_ROW_4}}</span><span class="when">{{OFFER_AREA_4}}</span></li>
+    </ul>
+    <ul class="trust">
+      <li><svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>{{TRUST_1}}</span></li>
+      <li><svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>{{TRUST_2}}</span></li>
+      <li><svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>{{TRUST_3}} <a href="#proof">{{AI_SHARE}}% of our steps run on AI</a></span></li>
     </ul>
   </div>
 </div></header>
@@ -232,15 +256,29 @@ footer{padding:56px 0 72px}
 
 <section class="alt" id="proof"><div class="wrap meter-grid">
   <div class="reveal">
-    <p class="eyebrow">Proof, before case studies</p>
+    <p class="eyebrow">Our own system</p>
     <h2>{{PROOF_HEADLINE}}</h2>
-    <p class="sub" style="margin-bottom:0">{{PROOF_SUB}}</p>
+    <p class="sub" style="margin-bottom:24px">{{PROOF_SUB}}</p>
+    <ul class="why">
+      <li><b>{{WHY_1_TITLE}}</b>{{WHY_1_TEXT}}</li>
+      <li><b>{{WHY_2_TITLE}}</b>{{WHY_2_TEXT}}</li>
+      <li><b>{{WHY_3_TITLE}}</b>{{WHY_3_TEXT}}</li>
+      <li><b>{{WHY_4_TITLE}}</b>{{WHY_4_TEXT}}</li>
+    </ul>
   </div>
   <div class="reveal d1" id="meter">
     <p class="big">{{AI_SHARE}}%<small> of steps on AI</small></p>
-    <div class="bar" role="img" aria-label="{{AI_STEPS}} of {{ALL_STEPS}} steps run on AI, {{HUMAN_STEPS}} need a human, {{GAP_STEPS}} not set up yet"><i class="b1"></i><i class="b2"></i><i class="b3"></i></div>
-    <p class="legend"><span><b>{{AI_STEPS}}</b> on AI</span><span><b>{{HUMAN_STEPS}}</b> human</span><span><b>{{GAP_STEPS}}</b> not set up yet</span></p>
-    <ul class="steps" style="margin-top:24px" id="steps"></ul>
+    <div class="bar" role="img" aria-label="{{AI_STEPS}} of {{ALL_STEPS}} steps in {{BRAND}}'s own business run on AI"><i class="b1"></i><i class="b2"></i></div>
+    <p class="legend"><span><b>{{AI_STEPS}} of {{ALL_STEPS}}</b> steps in our own business run on AI</span></p>
+    <!-- 4 to 6 broad areas, not steps: what runs the business, AI or Human. No step numbers, no internal detail. -->
+    <ul class="steps" aria-label="What runs {{BRAND}} today">
+      <li><span class="tag ai">AI</span>{{AREA_AI_1}}</li>
+      <li><span class="tag ai">AI</span>{{AREA_AI_2}}</li>
+      <li><span class="tag ai">AI</span>{{AREA_AI_3}}</li>
+      <li><span class="tag ai">AI</span>{{AREA_AI_4}}</li>
+      <li><span class="tag you">Human</span>{{AREA_HUMAN_1}}</li>
+      <li><span class="tag you">Human</span>{{AREA_HUMAN_2}}</li>
+    </ul>
   </div>
 </div></section>
 
@@ -276,14 +314,21 @@ footer{padding:56px 0 72px}
   </div>
 </div></section>
 
-<section class="alt" id="skills"><div class="wrap">
-  <h2 class="reveal">{{SERVICES_TITLE}}</h2>
-  <p class="sub reveal d1">{{SERVICES_SUB}}</p>
-  <div class="cards">
-    <!-- 3 cards (or 6). Link each to a page, repo or anchor; no link: use <div class="card"> -->
-    <a class="card reveal" href="{{SERVICE_1_LINK}}"><h3>{{SERVICE_1}}</h3><p>{{SERVICE_1_TEXT}}</p><span class="more">{{SERVICE_1_TAG}}</span></a>
-    <a class="card reveal d1" href="{{SERVICE_2_LINK}}"><h3>{{SERVICE_2}}</h3><p>{{SERVICE_2_TEXT}}</p><span class="more">{{SERVICE_2_TAG}}</span></a>
-    <a class="card reveal d2" href="{{SERVICE_3_LINK}}"><h3>{{SERVICE_3}}</h3><p>{{SERVICE_3_TEXT}}</p><span class="more">{{SERVICE_3_TAG}}</span></a>
+<section class="alt" id="repo"><div class="wrap">
+  <h2 class="reveal">Free repo</h2>
+  <p class="sub reveal d1">{{REPO_SUB}}</p>
+  <div class="repo reveal d2">
+    <div class="repo-h">
+      <div class="repo-n"><svg viewBox="0 0 24 24" width="28" height="28" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-3.16 19.49c.5.09.68-.22.68-.48v-1.7c-2.78.6-3.37-1.34-3.37-1.34-.45-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.61.07-.61 1 .07 1.53 1.03 1.53 1.03.9 1.52 2.34 1.08 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.56-1.11-4.56-4.94 0-1.09.39-1.98 1.03-2.68-.1-.25-.45-1.27.1-2.65 0 0 .84-.27 2.75 1.02A9.56 9.56 0 0 1 12 6.84c.85 0 1.7.11 2.5.34 1.91-1.29 2.75-1.02 2.75-1.02.55 1.38.2 2.4.1 2.65.64.7 1.03 1.59 1.03 2.68 0 3.84-2.34 4.68-4.57 4.93.36.31.68.92.68 1.85v2.74c0 .27.18.58.69.48A10 10 0 0 0 12 2z"/></svg><div><b>{{REPO_NAME}}</b><span>{{REPO_LICENSE}}</span></div></div>
+      <a class="btn sec" href="{{REPO_URL}}">Open on GitHub</a>
+    </div>
+    <!-- one <li> per skill in the repo -->
+    <ul class="sk">
+      <li><a href="{{REPO_URL}}/tree/main/skills/{{SKILL_1}}"><code>{{SKILL_1}}</code><span>{{SKILL_1_TEXT}}</span></a></li>
+      <li><a href="{{REPO_URL}}/tree/main/skills/{{SKILL_2}}"><code>{{SKILL_2}}</code><span>{{SKILL_2_TEXT}}</span></a></li>
+      <li><a href="{{REPO_URL}}/tree/main/skills/{{SKILL_3}}"><code>{{SKILL_3}}</code><span>{{SKILL_3_TEXT}}</span></a></li>
+      <li><a href="{{REPO_URL}}/tree/main/skills/{{SKILL_4}}"><code>{{SKILL_4}}</code><span>{{SKILL_4_TEXT}}</span></a></li>
+    </ul>
   </div>
 </div></section>
 
@@ -294,7 +339,7 @@ footer{padding:56px 0 72px}
       <p class="sub" style="margin:0">{{CONTACT_SUB}}</p>
     </div>
     <div class="ctas">
-      <a class="btn pri" href="mailto:{{EMAIL}}?subject={{EMAIL_SUBJECT}}">Email {{OWNER}}</a>
+      <a class="btn pri" href="mailto:{{EMAIL}}?subject={{EMAIL_SUBJECT}}">{{CTA}}</a>
       <button class="copy" id="copy" type="button">{{EMAIL}}</button>
       <a class="btn sec" id="ig2" aria-disabled="true" title="Instagram handle not set yet">Instagram, coming soon</a>
     </div>
@@ -307,7 +352,6 @@ footer{padding:56px 0 72px}
 </div>
 <script>
 {
-// Process tabs: 3 to 5 steps from the business-audit map. items: [['ai'|'you', text]]
 const steps=[
   {t:'{{STEP_1_TAB}}',h:'{{STEP_1_HEADLINE}}',p:'{{STEP_1_TEXT}}',who:'{{STEP_1_WHO}}',items:[['you','{{STEP_1_ITEM_1}}'],['ai','{{STEP_1_ITEM_2}}'],['ai','{{STEP_1_ITEM_3}}']]},
   {t:'{{STEP_2_TAB}}',h:'{{STEP_2_HEADLINE}}',p:'{{STEP_2_TEXT}}',who:'{{STEP_2_WHO}}',items:[['ai','{{STEP_2_ITEM_1}}'],['you','{{STEP_2_ITEM_2}}'],['ai','{{STEP_2_ITEM_3}}']]},
@@ -348,9 +392,6 @@ tablist.addEventListener('keydown',e=>{
 const ro=new ResizeObserver(()=>clip(cur));ro.observe(tabs);
 document.fonts&&document.fonts.ready.then(()=>clip(cur));
 
-// Every step box of the business-audit map: ['ai', text] for green, ['you', text] for blue. Grey (not set up) boxes are counted, not listed.
-const map=[{{MAP_STEPS}}];
-document.getElementById('steps').innerHTML=map.map(([k,v])=>`<li><span class="tag ${k}">${k==='ai'?'AI':'Human'}</span>${esc(v)}</li>`).join('');
 
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('shown');io.unobserve(e.target)}}),{rootMargin:'0px 0px -80px 0px'});
 document.querySelectorAll('.reveal,#meter').forEach(el=>io.observe(el));
@@ -360,11 +401,11 @@ const root=document.documentElement,tb=document.getElementById('theme');
 const sysDark=()=>matchMedia('(prefers-color-scheme: dark)').matches;
 function isDark(){const t=root.dataset.theme;return t?t==='dark':sysDark();}
 function paint(){const d=isDark();root.classList.toggle('isdark',d);tb.setAttribute('aria-label',d?'Switch to light mode':'Switch to dark mode');}
-try{const saved=localStorage.getItem('portfolio-theme');if(saved)root.dataset.theme=saved;}catch(e){}
+try{const saved=localStorage.getItem('sai-theme');if(saved)root.dataset.theme=saved;}catch(e){}
 paint();
 new MutationObserver(paint).observe(root,{attributes:true,attributeFilter:['data-theme']});
 matchMedia('(prefers-color-scheme: dark)').addEventListener('change',paint);
-tb.addEventListener('click',()=>{const next=isDark()?'light':'dark';root.dataset.theme=next;try{localStorage.setItem('portfolio-theme',next);}catch(e){}});
+tb.addEventListener('click',()=>{const next=isDark()?'light':'dark';root.dataset.theme=next;try{localStorage.setItem('sai-theme',next);}catch(e){}});
 
 
 /* Testimonials: add one object per client. video = a file shipped with the page (mp4 or webm, square 1:1). */
