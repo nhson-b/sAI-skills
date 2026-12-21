@@ -72,13 +72,20 @@ The price is agreed with the client on the handover call, so the invoice goes ou
 - Due date passed and not paid: one short reminder in the same thread, `status` = `reminded`. Still unpaid after that: flag it to the owner, no more emails.
 - Paid (the owner says so, or a payment email arrives): `status` = `paid`, `paid_date`.
 
+## Testimonial from the handover call
+The owner records the handover call and asks the client for a short testimonial on it.
+- Only with the client's OK to post it, said on the recording or in writing. No OK: nothing goes on the site.
+- Cut the testimonial part to a square (1:1) clip, mp4, under a minute (`ffmpeg`, crop to the shorter side). Keep the full recording out of git.
+- Add it to the project's portfolio page if it has one (for example `site/portfolio/`): ship the clip beside the page, add `{name, role, video}` to its `testimonials` list (name and company as the client approved), republish.
+- Draft a short proof line with it (bottleneck, what was built, the result in the client's numbers) for the owner to check before it goes up.
 
+## Ground rules
 - Transcripts are client data. They stay in the private project repo, never in a public skills repo, never in a skill brief's build section.
 - Only what was said. Every pain, number and quote in notes, map and blueprint traces to a timestamp. Your own estimates are labelled `estimate` with the reasoning.
 - Speaker labels you inferred (no diarization) are marked as inferred at the top of the transcript.
 - Value in the client's terms: hours a week, money, speed to lead, errors, owner time. No invented ROI.
 - Suggest what serves the client, not only what's already built. A skill that doesn't exist yet is fine: that's what the brief is for.
-- The diagnosis goes out only after the owner approves it, for that client, in this conversation. Then Claude sends it. No approval, no send: not on autopilot, not from a scheduled task.
+- The diagnosis goes out only after the owner has reviewed it for that client, in this conversation: approved as is, or with the owner's additions. Then Claude sends it. No review, no send: not on autopilot, not from a scheduled task.
 
 ## Quality check
 - [ ] Transcript has speakers and timestamps, and covers the whole recording.
