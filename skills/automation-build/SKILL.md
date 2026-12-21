@@ -63,7 +63,16 @@ The owner delivers the built skills on a second call. When the owner approves th
 - The lead-generation skill's booking flow takes it from there (nudges, calendar check, Meet invite). Its event title for a `handover:` row: `<business> x <company>: handover call`; prep note: what was built, what to show, and the value it creates in the client's numbers (the owner may price on this call).
 - No lead-generation skill or Gmail connector: draft the email and tell the owner.
 
-## Ground rules
+## Invoice after the handover call
+The price is agreed with the client on the handover call, so the invoice goes out with no further approval.
+- Trigger: the owner gives the approved price ("<Company> approved <amount>"), or the handover call's recording or transcript states it. No clear amount: ask, send nothing.
+- Needs from `context/offer/`: payment terms and payment details (how the client pays), plus the business name. Missing: stop and ask the owner; never invent bank details.
+- Write it in the client's thread, from the same mailbox as the diagnosis: invoice number (`INV-<YYYY>-<NNN>`, next in `data/invoices.csv`), date, the skills delivered, the amount and currency, due date from the terms, payment details. Plain and short.
+- Send it right away. Add a row to `data/invoices.csv` (`number,date,company,amount,currency,due,thread,status,paid_date`) with `status` = `sent`; note it in the call's `notes.md`. Commit.
+- Due date passed and not paid: one short reminder in the same thread, `status` = `reminded`. Still unpaid after that: flag it to the owner, no more emails.
+- Paid (the owner says so, or a payment email arrives): `status` = `paid`, `paid_date`.
+
+
 - Transcripts are client data. They stay in the private project repo, never in a public skills repo, never in a skill brief's build section.
 - Only what was said. Every pain, number and quote in notes, map and blueprint traces to a timestamp. Your own estimates are labelled `estimate` with the reasoning.
 - Speaker labels you inferred (no diarization) are marked as inferred at the top of the transcript.
