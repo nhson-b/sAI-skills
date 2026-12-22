@@ -13,6 +13,7 @@ The table is `leads/leads.csv`. Change rows in place; never copy a lead.
   - `spam` (bots, link-building pitches, scams): don't add, no reply. Count them in the report.
 - **Replies**: for every `interested` or `time_asked` row, check its mailbox for new messages in its `thread` since `last_contacted`.
 - Skip newsletters, vendors pitching the business, job applicants, and existing clients (list those in the report).
+- Only take people who want to buy, or who send a problem or a job ad to solve. Email from co-workers, employees, suppliers or anyone else in the company is not a lead: don't add it, answer it or draft for it. `data/email/profile.md` exists: the `email-management` skill handles that mail, and everyone in its People table marked `team`, `client` or `supplier` is skipped here.
 
 ## 2. Reply
 Reply in the run that finds the message, at any hour. Same mailbox, same thread.

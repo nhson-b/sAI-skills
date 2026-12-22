@@ -10,6 +10,7 @@ The business inbox leads write to, and where most form tools send their notifica
    - Row has a pending `draft`: a message from the business after the draft date means the owner sent it (or wrote their own). Update the row (`respond.md` section 4).
    - Row is `escalated`: a message from the business after the holding reply means the owner answered. Leave `escalated` (`guardrails.md` section 4).
    - Any other open row: a message from the business that the skill didn't send (not in `inbound/sent-log.csv`) means the owner replied by hand. Set `last_outbound` to its time, and the status that matches what they said.
+5. Email from co-workers, employees, suppliers or anyone else in the company is not a lead: don't add it, answer it or draft for it. `data/email/profile.md` exists: the `email-management` skill handles that mail, and everyone in its People table marked `team`, `client` or `supplier` is skipped here.
 
 ## Reply
 - Reply in the same thread with the connector's reply tool, so it lands in their conversation.
