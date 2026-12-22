@@ -46,8 +46,9 @@ h2{font-size:22px;margin:36px 0 12px}
 <h1>{{TITLE}}</h1>
 <p class="sum">{{SUMMARY}}</p>
 <ul class="legend">
+<li><i style="background:#90be6d"></i>Runs on AI</li>
 <li><i style="background:#e76f51"></i>Bottleneck</li>
-<li><i style="background:#f4d35e"></i>Manual, repetitive</li>
+<li><i style="background:#eeeeee"></i>Not set up yet</li>
 <li><i style="background:#8ecae6"></i>Needs the owner</li>
 <li><i style="background:#f4a259"></i>Goal</li>
 </ul>
@@ -78,7 +79,7 @@ h2{font-size:22px;margin:36px 0 12px}
     ul.append(li);
   }
   const $ = id => document.getElementById(id);
-  const src = $('src').textContent;
+  const src = $('src').textContent.replace(/<\\\//g, '</');
   let dir = innerWidth < 1000 ? 'TB' : 'LR';
   const press = () => { $('lr').setAttribute('aria-pressed', dir === 'LR'); $('tb').setAttribute('aria-pressed', dir === 'TB'); $('fit').setAttribute('aria-pressed', map.classList.contains('fit')); };
   $('lr').addEventListener('click', () => { dir = 'LR'; draw(); });
