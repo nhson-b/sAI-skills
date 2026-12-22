@@ -11,7 +11,6 @@ Built by sAI. Portfolio: https://sai-portfolio-swart.vercel.app
 |---|---|
 | [email-skill-pack](skills/email-skill-pack/) | All of a business's email on autopilot, in three parts you can use alone or together. **Inbox**: team, clients, suppliers, invoices and newsletters, answered in the owner's own style, cloned from every email they've sent. **Outreach**: finds leads with a buying signal, sends cold emails and follow-ups on a warm-up ramp, replies to every yes, books the call in Google Calendar. **Inbound leads**: from Gmail, website forms (Typeform, Tally, Google Forms) and WhatsApp (Twilio), answered within the hour, to a booked call or a payment-link sale. The inbox part is new: not yet tested on a live inbox. |
 | [business-audit](skills/business-audit/) | Maps how a whole business runs, from getting customers to getting paid: every step marked as AI, human, bottleneck or not set up, the share of steps on AI, and a card per bottleneck with its fix. Any kind of business. |
-| [portfolio-builder](skills/portfolio-builder/) | One-page portfolio site in a crisp design-engineering style: a hero that shows what the business sells and why to trust it, how-we-work tabs, its own system on AI (high level, no internal process), a sideways video testimonial reel that opens wide on click, a free repo section, contact, light and dark switch. Filled from the business's files and its business-audit map; adds testimonials as clients approve them. |
 
 The full list lives in [`skills/README.md`](skills/README.md).
 
