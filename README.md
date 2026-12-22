@@ -9,7 +9,7 @@ Built by sAI. Portfolio: https://sai-portfolio-swart.vercel.app
 
 | Skill | What it does |
 |---|---|
-| [email-management](skills/email-management/) | All of a business's email on autopilot, in three parts you can use alone or together. **Inbox**: team, clients, suppliers, invoices and newsletters, answered in the owner's own style, cloned from every email they've sent. **Outreach**: finds leads with a buying signal, sends cold emails and follow-ups on a warm-up ramp, replies to every yes, books the call in Google Calendar. **Inbound leads**: from Gmail, website forms (Typeform, Tally, Google Forms) and WhatsApp (Twilio), answered within the hour, to a booked call or a payment-link sale. The inbox part is new: not yet tested on a live inbox. |
+| [email-skill-pack](skills/email-skill-pack/) | All of a business's email on autopilot, in three parts you can use alone or together. **Inbox**: team, clients, suppliers, invoices and newsletters, answered in the owner's own style, cloned from every email they've sent. **Outreach**: finds leads with a buying signal, sends cold emails and follow-ups on a warm-up ramp, replies to every yes, books the call in Google Calendar. **Inbound leads**: from Gmail, website forms (Typeform, Tally, Google Forms) and WhatsApp (Twilio), answered within the hour, to a booked call or a payment-link sale. The inbox part is new: not yet tested on a live inbox. |
 | [business-audit](skills/business-audit/) | Maps how a whole business runs, from getting customers to getting paid: every step marked as AI, human, bottleneck or not set up, the share of steps on AI, and a card per bottleneck with its fix. Any kind of business. |
 | [portfolio-builder](skills/portfolio-builder/) | One-page portfolio site in a crisp design-engineering style: a hero that shows what the business sells and why to trust it, how-we-work tabs, its own system on AI (high level, no internal process), a sideways video testimonial reel that opens wide on click, a free repo section, contact, light and dark switch. Filled from the business's files and its business-audit map; adds testimonials as clients approve them. |
 
@@ -19,9 +19,9 @@ The full list lives in [`skills/README.md`](skills/README.md).
 
 Orange: the goal. Blue: the owner steps in. Everything else runs on its own.
 
-### email-management, outreach: from hot signal to booked call
+### email-skill-pack, outreach: from hot signal to booked call
 
-![Outreach workflow map](docs/maps/email-management-outreach.png)
+![Outreach workflow map](docs/maps/email-skill-pack-outreach.png)
 
 <details>
 <summary>Edit this map (Mermaid source)</summary>
@@ -48,15 +48,15 @@ flowchart LR
   class L goal
 ```
 
-After editing, re-render the image: `npx -p @mermaid-js/mermaid-cli mmdc -i map.mmd -o docs/maps/email-management-outreach.png -s 2 -b white`
+After editing, re-render the image: `npx -p @mermaid-js/mermaid-cli mmdc -i map.mmd -o docs/maps/email-skill-pack-outreach.png -s 2 -b white`
 
 </details>
 
 Runs on its own as four scheduled tasks, and setup always asks a new user to create them: find leads daily (100 a day by default), follow-ups daily, new replies and interested leads every hour, first emails daily on the warm-up ramp.
 
-### email-management, inbound leads: from inbound lead to booked call or sale
+### email-skill-pack, inbound leads: from inbound lead to booked call or sale
 
-![Inbound leads workflow map](docs/maps/email-management-inbound.png)
+![Inbound leads workflow map](docs/maps/email-skill-pack-inbound.png)
 
 <details>
 <summary>Edit this map (Mermaid source)</summary>
@@ -100,7 +100,7 @@ flowchart TB
   class O1,O1b,F5 owner
 ```
 
-After editing, re-render the image: `npx -p @mermaid-js/mermaid-cli mmdc -i map.mmd -o docs/maps/email-management-inbound.png -s 2 -b white`
+After editing, re-render the image: `npx -p @mermaid-js/mermaid-cli mmdc -i map.mmd -o docs/maps/email-skill-pack-inbound.png -s 2 -b white`
 
 </details>
 
@@ -144,4 +144,4 @@ template/
 
 ## License
 
-MIT. See [LICENSE](LICENSE). `email-management` bundles two MIT guides from [marketingskills](https://github.com/coreyhaines31/marketingskills) (cold-email, prospecting), each with its own LICENSE and SOURCE.md.
+MIT. See [LICENSE](LICENSE). `email-skill-pack` bundles two MIT guides from [marketingskills](https://github.com/coreyhaines31/marketingskills) (cold-email, prospecting), each with its own LICENSE and SOURCE.md.
