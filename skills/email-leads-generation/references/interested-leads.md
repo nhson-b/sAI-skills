@@ -4,6 +4,7 @@ Goal: every interested lead gets a fast, specific reply that asks when they're f
 The table is `leads/leads.csv`. Change rows in place; never copy a lead.
 
 ## 1. Collect
+- **Fresh replies to cold emails, first**: search the sending mailbox for new messages from every `contacted` lead since `last_contacted`, and classify them with the table in `follow-ups.md`. A yes or a question becomes `interested` and gets its reply in this same run. Don't leave it for the daily follow-ups run: that can cost a day.
 - **Outbound "yes"**: rows with `status: interested` and `origin: outbound`. The follow-up stage set them; they already fit the ideal client, so no scoring.
 - **Someone emails first**: search the inquiry inbox with `inbox_query` from `leads/profile.md`, since the last run. Also take anything the user pasted. Skip anyone already in the table (same email): if they're there, it's a reply, see below.
   Score each new one from what they wrote, their website and the fit rules in the profile:
@@ -14,7 +15,9 @@ The table is `leads/leads.csv`. Change rows in place; never copy a lead.
 - Skip newsletters, vendors pitching the business, job applicants, and existing clients (list those in the report).
 
 ## 2. Reply
-Aim for under an hour, in business hours. Same mailbox, same thread.
+Reply in the run that finds the message, at any hour. Same mailbox, same thread.
+- **They accepted the teardown (or any write-up a cold email offered): send it now**, in this reply, as `teardown.md` says. Never answer that yes with only a request for a call. The rules below are for every other reply.
+- They asked for a call: skip the teardown and go straight to their times.
 - Thank them for something specific they said.
 - Confirm you can help with it (only what the profile says you do).
 - Ask whether a 30-minute or 1-hour call suits them, and when they're free in the next week or two (`booking.md`).

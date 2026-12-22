@@ -1,6 +1,6 @@
 ---
 name: email-leads-generation
-description: B2B lead generation end to end, from a buying signal to a call booked in Google Calendar. Finds leads that show a hot signal now, writes and sends personalized cold emails, follows up on day 3, 7, 14 and 21, stops on reply, then takes every lead who says yes (or emails first) to a booked call - replies fast, asks when they're free for a 30-minute or 1-hour call, nudges, and books it with an invite. Also sets up and checks a sending mailbox or domain (SPF, DKIM, DMARC). Use when the user wants to find leads, build a lead list, write or send cold emails, send follow-ups, check replies, handle interested leads or inquiries, book calls with leads, check a sending domain, or put lead generation on autopilot. On first use it runs setup, which ends by asking about scheduled tasks.
+description: B2B lead generation end to end, from a buying signal to a call booked in Google Calendar. Finds leads that show a hot signal now, writes and sends personalized cold emails, follows up on a set cadence, stops on reply, then takes every lead who says yes (or emails first) to a booked call - replies fast, asks when they're free for a 30-minute or 1-hour call, nudges, and books it with an invite. Also sets up and checks a sending mailbox or domain (SPF, DKIM, DMARC). Use when the user wants to find leads, build a lead list, write or send cold emails, send follow-ups, check replies, handle interested leads or inquiries, book calls with leads, check a sending domain, or put lead generation on autopilot. On first use it runs setup, which ends by asking about scheduled tasks.
 ---
 
 # Leads generation
@@ -20,8 +20,8 @@ Closed: `replied` (any other reply), `lost`, `not_a_fit`, `do_not_contact`, `spa
 ## The stages
 1. **Find leads** with a hot signal right now: `references/find-leads.md`.
 2. **First emails**, one campaign per signal: `references/first-emails.md`.
-3. **Follow-ups** on day 3, 7, 14 and 21+, replies checked first. A "yes" turns the row `interested`: `references/follow-ups.md`.
-4. **Interested leads**: reply in the same thread, ask when they're free, nudge on day 1, 3 and 7. Leads who email first join here: `references/interested-leads.md`.
+3. **Follow-ups** from day 3, as many as `max_step` in `sending.md` allows, replies checked first. A "yes" turns the row `interested`: `references/follow-ups.md`.
+4. **Interested leads**: catch the yes within the hour, send the teardown they accepted (`references/teardown.md`), ask when they're free, nudge on day 1, 3 and 7. Leads who email first join here: `references/interested-leads.md`.
 5. **Booking**: they give a time, check the calendar for a clash, create the event and invite them: `references/booking.md`.
 
 Every web search goes through Obscura with `scripts/web_search.py` (Brave, then Bing), and pages open with Obscura too: `references/find-leads.md`. Hiring signals start with LinkedIn's public job search, `scripts/linkedin_jobs.py`. The built-in web search and fetch are fallbacks only.
@@ -42,6 +42,7 @@ Starting copies are in `assets/`. Scripts:
 - `web_search.py`: web search through Obscura (`--print-obscura` gives the binary for opening pages).
 - `linkedin_jobs.py`: LinkedIn public job search through Obscura, the first hiring-signal source.
 - `add_leads.py`: save found leads.
+- `plan_today.py`: today's cap, free slots, which new leads get them, and results by variant.
 - `due_followups.py`: cold follow-ups due.
 - `add_inbound.py`: add someone who emailed first.
 - `due_interested.py`: interested leads to answer, nudges due, calls coming up.

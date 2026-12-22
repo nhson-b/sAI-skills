@@ -63,7 +63,7 @@ Ask: "Do you want this to run on its own every day?" Explain the four tasks:
 | Task | When | What |
 |---|---|---|
 | Follow-ups | daily, early morning in the prospects' time zone | check replies (a yes turns `interested`), send due follow-ups |
-| Interested leads | daily, 1 hour after follow-ups (or every 1 to 2 hours in business hours) | reply to interested leads, nudges, book calls |
+| Interested leads | every hour | catch new replies, answer interested leads, nudges, book calls |
 | Find leads | daily, a few hours before first emails | find `leads_per_day` new leads (default 100), sends nothing |
 | First emails | daily, 3 hours after follow-ups | write and send first emails, capped by the Ramp |
 

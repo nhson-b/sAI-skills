@@ -12,6 +12,7 @@ Goal: the right follow-up at the right time to every contacted lead, and stop th
 | 4 | 14 | A useful insight or resource, worth reading even without replying |
 | 5 | 21+ | Breakup: short, numbered options (1. not now, 2. someone else, 3. let's talk) |
 
+- **How many steps**: `max_step` in `leads/sending.md` (default 5). With one mailbox, send slots are the limit and a follow-up takes the slot of a company that has never heard from us. Most replies come from the first email and the first follow-up (`cold-email/references/benchmarks.md`), so use `max_step: 2` until there are more mailboxes. The last step always carries the short numbered options.
 - Each step stands alone, adds one new thing, never repeats a point. Never "just checking in" or "bumping this".
 - Send as a reply in the same thread, same subject.
 - Best send time: Tuesday to Thursday, mid-morning or early afternoon in the lead's time zone.
@@ -29,6 +30,8 @@ Classify each and act:
 | Clear no | `not_a_fit`. No answer needed. |
 | Unsubscribe or "stop" | `do_not_contact`. Never email again. |
 | Out of office | Don't stop. Note the return date in `notes`, wait until then. |
+| Automatic reply ("we have received your enquiry", ticket number) | Not a reply. Don't stop, don't answer, don't add it as an inbound lead. It may arrive in a new thread: check the subject for "Automatic reply" or "Auto". If it names a person or a better address, note it. |
+| Bounce (mailer-daemon) | `lost`, `notes` += "bounced <date>". Counts for the stop rule in `sending-rules.md`. |
 
 - Objections, referrals and "not now" are drafts for the user, never sent on their own.
 - Interested leads: same row, no copy. From `interested` on, the follow-up sequence never emails that lead; `interested-leads.md` and `booking.md` handle the reply, the nudges and the call.
@@ -37,7 +40,7 @@ Classify each and act:
 ```
 python .claude/skills/email-leads-generation/scripts/due_followups.py
 ```
-Lists `contacted` leads whose next step is due today.
+Lists `contacted` leads whose next step is due today, up to `max_step`, and leads to close.
 
 ## 3. Draft
 Write each due step from the campaign's `sequence.md`, personalized per lead. Append to `leads/campaigns/<campaign>/followups-YYYY-MM-DD.md`.
@@ -45,7 +48,7 @@ Write each due step from the campaign's `sequence.md`, personalized per lead. Ap
 ## 4. Send
 If `leads/sending.md` allows, send due follow-ups first, inside today's cap.
 After each send: `step` = the step sent, `last_contacted` = today, `Sent: <date time UTC>` under the draft.
-After step 5 with no reply: `status` = `lost`. No more contact.
+No reply 14 days after the last step (the script lists them): `status` = `lost`. No more contact. Until then they stay `contacted`, so a late reply is still caught.
 
 ## 5. Report
 Replies first (who, what they want, draft ready), then follow-ups sent, then anything that needs the user.

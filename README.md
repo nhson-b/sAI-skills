@@ -31,14 +31,14 @@ Orange: the goal. Blue: the owner steps in. Everything else runs on its own.
 flowchart LR
   subgraph S1["Stages 1 to 3: find leads, cold emails, follow-ups"]
     A["Find leads with a hot signal now"] --> B["First email, plain text<br/>Ramp: 2, then 5, then 10 a day"]
-    B --> C["Follow-ups on day 3, 7, 14 and 21"]
+    B --> C["Follow-up on day 3<br/>(up to 5 emails: max_step)"]
     C --> D{"Lead replies?"}
     D -- "no, or unsubscribe" --> E["Stop: lost or do not contact"]
   end
   subgraph S2["Stages 4 and 5: interested lead to booked call"]
     F["Or: someone emails first<br/>(form, inbox)"] --> G
     G["Row in leads.csv: status interested"] --> H["Check fit: hot, warm, cold or spam"]
-    H --> I["Reply fast, in the same thread"]
+    H --> I["Reply within the hour, with<br/>the write-up they said yes to"]
     I --> J["Ask: 30 min or 1 hour,<br/>and when are you free?"]
     J --> K["They give a time: check for a clash,<br/>create event with Meet link, invite"]
     K --> L(["Goal: call booked, prep note"])
@@ -53,7 +53,7 @@ After editing, re-render the image: `npx -p @mermaid-js/mermaid-cli mmdc -i map.
 
 </details>
 
-Runs on its own as four scheduled tasks: find leads daily (100 a day by default), follow-ups daily, interested leads an hour later, first emails daily on the warm-up ramp.
+Runs on its own as four scheduled tasks: find leads daily (100 a day by default), follow-ups daily, new replies and interested leads every hour, first emails daily on the warm-up ramp.
 
 ### inbound-leads-management: from inbound lead to booked call or sale
 

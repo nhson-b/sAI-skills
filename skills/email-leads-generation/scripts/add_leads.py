@@ -34,6 +34,8 @@ FIELDS = [
     "signal",
     "signal_url",
     "signal_date",
+    "role",
+    "role_tasks",
     "contact_name",
     "contact_title",
     "contact_linkedin",
@@ -44,6 +46,7 @@ FIELDS = [
     "phone_source",
     "status",
     "campaign",
+    "variant",
     "step",
     "last_contacted",
     "origin",
@@ -171,6 +174,9 @@ def main() -> int:
     print(f"Added {len(added)} | duplicates skipped {len(skipped)} | invalid {len(invalid)}")
     for row in added:
         print(f"  + [{row['score']}] {row['company']} ({row['domain']}) [{row['signal_type']}]")
+    for row in added:
+        if row["signal_type"] == "hiring" and not row["role_tasks"]:
+            print(f"  ? {row['company']}: no role_tasks (2 to 4 repeatable tasks from the job ad), the email needs them")
     for name in skipped:
         print(f"  = {name} already in pipeline")
     for name, reason in invalid:

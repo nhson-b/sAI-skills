@@ -6,19 +6,19 @@ Fill in the `<...>` parts. Each prompt must stand alone: a scheduled run starts 
 ```
 Run the email-leads-generation skill's follow-up stage in the repo <owner/repo>, branch <branch>.
 
-1. Follow references/follow-ups.md. Using only the Gmail connector for <sending address>, check replies from every `contacted` lead since their `last_contacted`. Any reply stops the sequence. A yes or a question: status interested, save the thread id. Other replies: drafts for the owner, never sent.
-2. Find due follow-ups with scripts/due_followups.py and draft them.
-3. Send only as leads/sending.md allows: status on, countries in send_countries, today's cap from its Ramp, follow-ups first. Never use any other Gmail account. If the connector is missing, send nothing and say so. On a Gmail error or bounces above 2%, set status off and stop.
+1. Follow references/follow-ups.md. Using only the Gmail connector for <sending address>, check replies from every `contacted` lead since their `last_contacted`. Any reply from a person stops the sequence; automatic replies don't. A yes or a question: status interested, save the thread id. Other replies: drafts for the owner, never sent.
+2. Find due follow-ups with scripts/due_followups.py and draft them, never past max_step. Set the leads it lists to close to status lost.
+3. Send only as leads/sending.md allows: status on, countries in send_countries, today's cap from its Ramp, follow-ups first. Never use any other Gmail account. If the connector is missing, send nothing and say so. On a Gmail error, or when the bounce rule under Stop rules in references/sending-rules.md is hit, set status off and stop.
 4. Commit changes to leads/ and push to <branch>.
 5. Report: interested leads first, then other replies, follow-ups sent, anything that needs the owner.
 ```
 
-## Interested leads (daily, 1 hour after follow-ups)
+## Interested leads (hourly, so a yes never waits a day)
 ```
 Run the email-leads-generation skill's interested-leads and booking stages in the repo <owner/repo>, branch <branch>.
 
-1. Follow references/interested-leads.md on the rows of leads/leads.csv: every interested lead, new inquiries matching inbox_query in leads/profile.md (add them as interested rows), and new messages from every interested or time_asked lead in its own thread. Use only these connectors: <sending mailbox>, <inquiry inbox, if any>, Google Calendar.
-2. Reply per reply_mode in leads/profile.md, asking when they're free for a 30-minute or 1-hour call. Never offer times. Nudge quiet ones (scripts/due_interested.py). Pricing, complaints and anything unusual are drafts only.
+1. Follow references/interested-leads.md on the rows of leads/leads.csv: new replies from every `contacted` lead first (classify with references/follow-ups.md; a yes or a question is answered in this run), every interested lead, new inquiries matching inbox_query in leads/profile.md (add them as interested rows), and new messages from every interested or time_asked lead in its own thread. Use only these connectors: <sending mailbox>, <inquiry inbox, if any>, Google Calendar.
+2. Reply per reply_mode in leads/profile.md, sending the write-up from references/teardown.md to anyone who accepted it, and asking when they're free for a 30-minute or 1-hour call. Never offer times. Nudge quiet ones (scripts/due_interested.py). Pricing, complaints and anything unusual are drafts only.
 3. Book per references/booking.md: when a lead gives a time, check the calendar for a clash, create the event with a Google Meet link and invite them (a clash, or draft mode: report it instead).
 4. Commit changes to leads/ and push to <branch>.
 5. Report only if something happened: calls booked first (with prep notes; research the company through Obscura, scripts/web_search.py and obscura fetch, built-in web tools only as fallback), then anything waiting on the owner, then replies and nudges sent.
@@ -37,8 +37,8 @@ Run the email-leads-generation skill's find-leads stage in the repo <owner/repo>
 ```
 Run the email-leads-generation skill's first-emails stage in the repo <owner/repo>, branch <branch>. Don't search for leads: the find-leads task does that.
 
-1. First emails: follow references/first-emails.md for hot and warm leads with status new, freshest signal first.
-2. Send only as leads/sending.md allows: status on, only from <sending address> through its Gmail connector, countries in send_countries, today's cap from its Ramp minus today's sends (never more). Set other countries to hold. If the connector is missing, send nothing and say so. On a Gmail error or bounces above 2%, set status off and stop.
+1. First emails: follow references/first-emails.md for hot and warm leads with status new. scripts/plan_today.py gives the free slots and which leads fill them, in order.
+2. Send only as leads/sending.md allows: status on, only from <sending address> through its Gmail connector, countries in send_countries, today's cap from its Ramp minus today's sends (never more). Set other countries to hold. If the connector is missing, send nothing and say so. On a Gmail error, or when the bounce rule under Stop rules in references/sending-rules.md is hit, set status off and stop.
 3. Commit changes to leads/ (nothing secret) and push to <branch>.
 4. Report: emails sent vs today's cap and to whom, the unsent backlog, leads on hold, anything that needs the owner.
 ```

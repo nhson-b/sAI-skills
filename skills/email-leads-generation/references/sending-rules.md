@@ -17,8 +17,9 @@ Today's cap comes from days since `warmup_start`:
 | 3 | 21 and later | 10 |
 
 - Count today's sends: leads with `status` = `contacted` and `last_contacted` = today. Replies to interested leads (`interested-leads.md`) don't count: they aren't cold email.
-- Follow-ups go first. New emails fill what's left.
-- On the first day of a new step, check before sending: search the mailbox for bounces (`from:mailer-daemon newer_than:7d`) and Gmail warnings. Bounces under 2% of the last 7 days' sends and no warning: move up. Otherwise stay on the previous cap, report it, recheck tomorrow.
+- `scripts/plan_today.py` does this count and picks the new leads for the free slots. Trust its numbers over a count by hand.
+- Follow-ups go first, up to `max_step`. New emails fill what's left.
+- On the first day of a new step, check before sending: search the mailbox for bounces (`from:mailer-daemon newer_than:7d`) and Gmail warnings. No stop rule hit (below) and no warning: move up. Otherwise stay on the previous cap, report it, recheck tomorrow.
 - 10 a day is the ceiling per mailbox. More volume means more mailboxes on a secondary domain, each with its own ramp.
 
 ## Every send
@@ -42,7 +43,8 @@ Today's cap comes from days since `warmup_start`:
 - Not legal advice. When unsure about a country, leave it out of `send_countries`.
 
 ## Stop rules
-- Gmail error, or bounces above 2%: stop sending, set `status: off`, report.
+- Gmail error, a Gmail warning, or bounces above 2%: stop sending, set `status: off`, report.
+- Bounces are measured over the last 50 sends. At low volume one bounce already reads as more than 2%, so with fewer than 100 sends in total the limit is 2 bounces in the last 50. A single bounce: close that lead, report it, keep sending.
 - Opt-out requests are honored at once: `do_not_contact`, forever.
 
 ## Deliverability basics

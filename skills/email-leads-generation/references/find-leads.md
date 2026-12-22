@@ -49,11 +49,13 @@ Keep a lead only if all are true:
 - It fits the ideal client (type, size, market).
 - You opened the source page and it says what you claim. Its URL goes in `signal_url`.
 - The company website exists.
+- While the job ad is open, save the job title in `role` and 2 to 4 repeatable tasks from it in `role_tasks`, close to the ad's own words, separated by `; `. The first email and the teardown are built on these, and ads get taken down.
 - Size checked (LinkedIn size band, team page, job ads). Note the source in `notes`. Can't find it: `unknown`.
 
 Then find the decision maker (title from the profile) on the company site or by public search.
 - Never guess names or emails. Leave contact fields empty if not found.
-- Record only an email published on the company's own site (the person's address, or hello@/info@ as fallback). Put that page in `email_source`.
+- **Look for a named person's address first**: the job ad's contact, team page, press page, then the founder's name plus the domain in web search. A shared inbox (hello@, info@) is the fallback, and careers@ or jobs@ the last resort. Named addresses are emailed first.
+- Record only an email published on the company's own site or in its own job ad. Put that page in `email_source`.
 - A licensed data tool the user has (Hunter, Apollo and the like) is fine too. Name it in `email_source`.
 
 Then look for a public WhatsApp number (first) or phone number, for calls and WhatsApp messages. A minute or two per lead, no more.
@@ -89,6 +91,8 @@ Write a JSON array to a scratch file, one object per lead:
   "signal": "Hiring an automation specialist to speed up client reporting",
   "signal_url": "https://...",
   "signal_date": "2027-01-10",
+  "role": "Automation Specialist",
+  "role_tasks": "pull weekly numbers from 6 ad accounts into client reports; chase account managers for updates; keep the CRM clean",
   "contact_name": "",
   "contact_title": "",
   "contact_linkedin": "",
