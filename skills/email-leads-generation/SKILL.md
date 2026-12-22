@@ -42,7 +42,7 @@ Starting copies are in `assets/`. Scripts:
 - `web_search.py`: web search through Obscura (`--print-obscura` gives the binary for opening pages).
 - `linkedin_jobs.py`: LinkedIn public job search through Obscura, the first hiring-signal source.
 - `add_leads.py`: save found leads.
-- `plan_today.py`: today's cap, free slots, which new leads get them, and results by variant.
+- `plan_today.py`: follow-ups due, today's first-email cap, which new leads get the slots, and results by variant.
 - `due_followups.py`: cold follow-ups due.
 - `add_inbound.py`: add someone who emailed first.
 - `due_interested.py`: interested leads to answer, nudges due, calls coming up.

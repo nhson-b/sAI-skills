@@ -1,11 +1,12 @@
-"""Plan today's cold sends: the cap, follow-ups due, and which new leads get the free slots.
+"""Plan today's cold sends: follow-ups due, and which new leads get today's first emails.
 
 Usage (from the project root):
     python .claude/skills/email-leads-generation/scripts/plan_today.py
     python .claude/skills/email-leads-generation/scripts/plan_today.py --today 2027-01-15 --hour 10
 
 Reads sending.md (status, warmup_start, send_countries, max_step), profile.md
-(dial_level) and leads.csv. Changes nothing. Pick order for new leads: dial level,
+(dial_level) and leads.csv. Changes nothing. The ramp caps first emails only:
+follow-ups are limited per company (max_step), not per day. Pick order for new leads: dial level,
 then a named person's email over a shared inbox, then countries in office hours
 now, then the newest date_found. Ends with results so far, by email variant.
 """
@@ -21,7 +22,7 @@ from pathlib import Path
 from due_followups import read_max_step, split_due
 
 DEFAULT_DIR = Path("leads")
-RAMP = [(21, 10), (14, 5), (0, 2)]  # days since warmup_start -> emails per day
+RAMP = [(21, 10), (14, 5), (0, 2)]  # days since warmup_start -> first emails per day
 # Rough offsets are enough to tell day from night.
 UTC_OFFSET = {"uk": 0, "united kingdom": 0, "ireland": 0, "australia": 10, "new zealand": 12}
 SHARED = {
@@ -32,7 +33,7 @@ SHARED = {
 HIRING_INBOX = {"careers", "career", "jobs", "job", "hr", "recruitment", "recruiting", "talent", "people", "work"}
 SAID_YES = {"interested", "time_asked", "call_booked", "won"}
 # Rows whose last_contacted is still the date of a cold email.
-COLD_SENT = {"contacted", "replied", "not_a_fit", "do_not_contact", "lost", "nurture"}
+COLD_SENT = {"contacted", "interested", "replied", "not_a_fit", "do_not_contact", "lost", "nurture"}
 
 
 def setting(text: str, key: str) -> str:
@@ -93,17 +94,16 @@ def main() -> int:
         print("warmup_start is missing or not a date in sending.md: cap 0.", file=sys.stderr)
         cap = 0
     if setting(sending, "status") != "on":
-        print("Sending is off (status in sending.md): draft only.")
+        print("Sending is off (status in sending.md): draft only, follow-ups too.")
         cap = 0
 
     sent_today = sum(
-        r.get("last_contacted") == today.isoformat() and r.get("origin") == "outbound" and r["status"] in COLD_SENT
+        r.get("last_contacted") == today.isoformat() and r.get("step") == "1"
+        and r.get("origin") == "outbound" and r["status"] in COLD_SENT
         for r in rows
     )
     due = split_due(rows, today, read_max_step(folder))[0]
-    left = max(0, cap - sent_today)
-    followups = min(left, len(due))
-    slots = left - followups
+    slots = max(0, cap - sent_today)
 
     ready = [
         r for r in rows
@@ -113,7 +113,8 @@ def main() -> int:
     ready.sort(key=lambda r: pick_order(r, dial_level, args.hour))
     no_email = sum(r["status"] == "new" and not r.get("contact_email") for r in rows)
 
-    print(f"Cap {cap} | sent today {sent_today} | follow-ups due {len(due)}, room for {followups} | new-email slots {slots}")
+    print(f"Follow-ups due {len(due)}: send all, no daily cap")
+    print(f"First emails: cap {cap} | sent today {sent_today} | slots left {slots}")
     print(f"Ready new leads {len(ready)} | need an email address {no_email}")
     for r in ready[:slots]:
         kind = ("person", "shared inbox", "hiring inbox")[email_rank(r["contact_email"])]

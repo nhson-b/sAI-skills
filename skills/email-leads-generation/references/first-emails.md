@@ -1,6 +1,6 @@
 # First emails
 
-Goal: one personalized first email per ready lead, grouped into one campaign per signal, sent within today's cap.
+Goal: one personalized first email per ready lead, grouped into one campaign per signal, sent within today's first-email cap.
 
 ## 1. Pick leads
 - Status `new`, score `hot` or `warm`, a `contact_email` with an `email_source`.

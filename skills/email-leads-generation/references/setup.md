@@ -45,7 +45,7 @@ Ask first: "Do you have your own domain to send from, or should we start with a 
 - Nothing sends until the domain check passes.
 
 Both:
-- New mailboxes warm up: 2 a day for two weeks, then 5, then 10 (`sending-rules.md`).
+- New mailboxes warm up: 2 first emails a day for two weeks, then 5, then 10; follow-ups come on top (`sending-rules.md`).
 - Ask: sending address, connector name, sender first name, postal address (or none yet), countries to email, warm-up start date (today if new).
 - Pick `send_countries` with `sending-rules.md` "Countries": with no postal address, leave out the US and Canada.
 - Fill `leads/sending.md`. `status` is `on` by default: sending starts as soon as every field is filled and the connector is there. Tell the user that, and that `status: off` pauses it.
@@ -67,7 +67,7 @@ Ask: "Do you want this to run on its own every day?" Explain the four tasks:
 | Find leads | daily, a few hours before first emails | find `leads_per_day` new leads (default 100), sends nothing |
 | First emails | daily, 3 hours after follow-ups | write and send first emails, capped by the Ramp |
 
-- Follow-ups run first so they get the daily cap before new emails, and today's yes replies get answered the same day.
+- Follow-ups don't count against the daily cap; the ramp is for first emails.
 - Finding and sending are separate tasks: finding works to its daily target, sending only to the warm-up Ramp.
 - Keep the tasks apart so they never run at the same time: they all write the table and push it.
 - Pick minutes off the hour (e.g. 7:31, 8:31, 10:31). Ask the user's and the prospects' time zones; show both.

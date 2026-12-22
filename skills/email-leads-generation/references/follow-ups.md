@@ -12,7 +12,7 @@ Goal: the right follow-up at the right time to every contacted lead, and stop th
 | 4 | 14 | A useful insight or resource, worth reading even without replying |
 | 5 | 21+ | Breakup: short, numbered options (1. not now, 2. someone else, 3. let's talk) |
 
-- **How many steps**: `max_step` in `leads/sending.md` (default 5). With one mailbox, send slots are the limit and a follow-up takes the slot of a company that has never heard from us. Most replies come from the first email and the first follow-up (`cold-email/references/benchmarks.md`), so use `max_step: 2` until there are more mailboxes. The last step always carries the short numbered options.
+- **How many steps**: `max_step` in `leads/sending.md` (default 5). This limit per company is the only one on follow-ups: there is no daily cap on them. At 2, a company gets the first email and one follow-up, which bring most of the replies (`cold-email/references/benchmarks.md`). The last step always carries the short numbered options.
 - Each step stands alone, adds one new thing, never repeats a point. Never "just checking in" or "bumping this".
 - Send as a reply in the same thread, same subject.
 - Best send time: Tuesday to Thursday, mid-morning or early afternoon in the lead's time zone.
@@ -46,7 +46,7 @@ Lists `contacted` leads whose next step is due today, up to `max_step`, and lead
 Write each due step from the campaign's `sequence.md`, personalized per lead. Append to `leads/campaigns/<campaign>/followups-YYYY-MM-DD.md`.
 
 ## 4. Send
-If `leads/sending.md` allows, send due follow-ups first, inside today's cap.
+If `leads/sending.md` allows, send every due follow-up today. The daily ramp doesn't apply to them; the switch, the stop rules and the gap between sends do.
 After each send: `step` = the step sent, `last_contacted` = today, `Sent: <date time UTC>` under the draft.
 No reply 14 days after the last step (the script lists them): `status` = `lost`. No more contact. Until then they stay `contacted`, so a late reply is still caught.
 
