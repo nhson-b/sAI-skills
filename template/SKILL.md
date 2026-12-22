@@ -15,7 +15,7 @@ One line on the outcome this skill delivers.
 - Ask only for what's missing.
 
 ## Web (only if the skill searches or opens web pages)
-- Search with Obscura: `python scripts/web_search.py "<query>"` (copy it from `skills/email-leads-generation/scripts/`). Open pages with `obscura fetch <url> --dump text`.
+- Search with Obscura: `python scripts/web_search.py "<query>"` (copy it from `skills/email-management/outreach/scripts/`). Open pages with `obscura fetch <url> --dump text`.
 - Built-in web search and fetch are fallbacks only. A bot check means move on: never `--stealth` or a proxy.
 - Delete this section if the skill doesn't use the web.
 

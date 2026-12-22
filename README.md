@@ -9,9 +9,7 @@ Built by sAI. Portfolio: https://sai-portfolio-swart.vercel.app
 
 | Skill | What it does |
 |---|---|
-| [email-leads-generation](skills/email-leads-generation/) | B2B lead generation end to end: finds leads with a buying signal, sends cold emails and follow-ups on a warm-up ramp, replies to every yes, asks when they're free, books the call in Google Calendar. |
-| [inbound-leads-management](skills/inbound-leads-management/) | For businesses with more inbound leads than they can handle: catches leads from Gmail, website forms (Typeform, Tally, Google Forms) and WhatsApp (Twilio), replies within the hour on autopilot, qualifies, follows up, and ends each lead with a booked call or a payment-link sale. Escalates anything off-script to the owner. |
-| [email-management](skills/email-management/) | Runs a whole inbox on full autopilot: team, clients, suppliers, invoices, newsletters. Replies in the owner's own style, cloned from every email they've sent, and asks only at the moments they chose. Setup: connect Gmail, answer 3 questions. Leads stay with the two lead skills above. New: not yet tested on a live inbox. |
+| [email-management](skills/email-management/) | All of a business's email on autopilot, in three parts you can use alone or together. **Inbox**: team, clients, suppliers, invoices and newsletters, answered in the owner's own style, cloned from every email they've sent. **Outreach**: finds leads with a buying signal, sends cold emails and follow-ups on a warm-up ramp, replies to every yes, books the call in Google Calendar. **Inbound leads**: from Gmail, website forms (Typeform, Tally, Google Forms) and WhatsApp (Twilio), answered within the hour, to a booked call or a payment-link sale. The inbox part is new: not yet tested on a live inbox. |
 | [business-audit](skills/business-audit/) | Maps how a whole business runs, from getting customers to getting paid: every step marked as AI, human, bottleneck or not set up, the share of steps on AI, and a card per bottleneck with its fix. Any kind of business. |
 | [portfolio-builder](skills/portfolio-builder/) | One-page portfolio site in a crisp design-engineering style: a hero that shows what the business sells and why to trust it, how-we-work tabs, its own system on AI (high level, no internal process), a sideways video testimonial reel that opens wide on click, a free repo section, contact, light and dark switch. Filled from the business's files and its business-audit map; adds testimonials as clients approve them. |
 
@@ -21,9 +19,9 @@ The full list lives in [`skills/README.md`](skills/README.md).
 
 Orange: the goal. Blue: the owner steps in. Everything else runs on its own.
 
-### email-leads-generation: from hot signal to booked call
+### email-management, outreach: from hot signal to booked call
 
-![email-leads-generation workflow map](docs/maps/email-leads-generation.png)
+![Outreach workflow map](docs/maps/email-management-outreach.png)
 
 <details>
 <summary>Edit this map (Mermaid source)</summary>
@@ -50,15 +48,15 @@ flowchart LR
   class L goal
 ```
 
-After editing, re-render the image: `npx -p @mermaid-js/mermaid-cli mmdc -i map.mmd -o docs/maps/email-leads-generation.png -s 2 -b white`
+After editing, re-render the image: `npx -p @mermaid-js/mermaid-cli mmdc -i map.mmd -o docs/maps/email-management-outreach.png -s 2 -b white`
 
 </details>
 
 Runs on its own as four scheduled tasks, and setup always asks a new user to create them: find leads daily (100 a day by default), follow-ups daily, new replies and interested leads every hour, first emails daily on the warm-up ramp.
 
-### inbound-leads-management: from inbound lead to booked call or sale
+### email-management, inbound leads: from inbound lead to booked call or sale
 
-![inbound-leads-management workflow map](docs/maps/inbound-leads-management.png)
+![Inbound leads workflow map](docs/maps/email-management-inbound.png)
 
 <details>
 <summary>Edit this map (Mermaid source)</summary>
@@ -102,7 +100,7 @@ flowchart TB
   class O1,O1b,F5 owner
 ```
 
-After editing, re-render the image: `npx -p @mermaid-js/mermaid-cli mmdc -i map.mmd -o docs/maps/inbound-leads-management.png -s 2 -b white`
+After editing, re-render the image: `npx -p @mermaid-js/mermaid-cli mmdc -i map.mmd -o docs/maps/email-management-inbound.png -s 2 -b white`
 
 </details>
 
@@ -146,4 +144,4 @@ template/
 
 ## License
 
-MIT. See [LICENSE](LICENSE). `email-leads-generation` bundles two MIT guides from [marketingskills](https://github.com/coreyhaines31/marketingskills) (cold-email, prospecting), each with its own LICENSE and SOURCE.md.
+MIT. See [LICENSE](LICENSE). `email-management` bundles two MIT guides from [marketingskills](https://github.com/coreyhaines31/marketingskills) (cold-email, prospecting), each with its own LICENSE and SOURCE.md.

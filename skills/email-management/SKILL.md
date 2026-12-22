@@ -1,25 +1,39 @@
 ---
 name: email-management
-description: Runs a person's whole email inbox on full autopilot so they don't have to open it. Reads every new email (team, employees, clients, leads, suppliers, invoices, newsletters), then answers, forwards, books or files it, in the owner's own writing style, cloned from all the emails they have sent or picked from a list. Asks the owner only at the moments they chose. Sets up in minutes - connect Gmail, answer 3 questions. Works with email-leads-generation for cold outreach, follow-ups and leads. Use when the user says "manage my email", "run my inbox", "handle my emails", "I don't want to touch email", "answer my team's emails", "clean up my inbox", "what needs me in my email", "change my email style", or "set up email management".
+description: Runs a person's or a company's whole email on full autopilot, so they don't have to touch it. Three parts - inbox (team, clients, suppliers, invoices, newsletters, answered in the owner's own cloned style), outreach (finds leads with a hot signal, sends cold emails and follow-ups, books calls) and inbound leads (Gmail, website forms and WhatsApp, answered within the hour, to a booked call or a payment link). Asks the owner only at the moments they chose. Use when the user says "manage my email", "run my inbox", "answer my team's emails", "what needs me in my email", "change my email style", or wants to find leads, build a lead list, write or send cold emails, send follow-ups, check replies, handle inbound leads or inquiries, reply to leads from forms or WhatsApp, qualify leads, send payment links, book calls with leads, check a sending domain (SPF, DKIM, DMARC), or put email or lead generation on autopilot. On first use it runs setup.
 ---
 
 # Email management
 
 The owner stops doing email. It runs on autopilot from the first day, sounds like them, and comes to them only for what they said they want to decide.
 
-## What it handles
+## The three parts
+
+| Part | Does | Start at | On when this exists |
+|---|---|---|---|
+| Inbox | answers, forwards, books and files all everyday email | this file | `data/email/profile.md` |
+| Outreach | finds leads, cold emails, follow-ups, interested leads to a booked call | `outreach/GUIDE.md` | `leads/sending.md` |
+| Inbound leads | leads from Gmail, forms and WhatsApp to a booked call or a sale | `inbound/GUIDE.md` | `inbound/switch.md` |
+
+- Each part works alone, with its own setup, switch and schedule. Use only what the owner wants.
+- About finding leads, cold email, follow-ups, a sending domain: open `outreach/GUIDE.md` and follow it.
+- About people who contact the business to buy, forms, WhatsApp, payment links: inbound is on, or they ask for it: `inbound/GUIDE.md`. Only outreach is on: `outreach/GUIDE.md`, stage 4.
+- Everything else about email: the inbox, below.
+- "Stop everything": switch off every part that's on (`status: off` in each file above).
+
+## What the inbox handles
 
 | Kind | Who | What happens |
 |---|---|---|
 | `team` | co-workers, employees, contractors | answer from what's known, pass on, chase |
 | `client` | people who pay the business | answer, book |
-| `lead` | wants to buy, or replied to outreach | `email-leads-generation` or `inbound-leads-management` if one is set up here, else answer and book a call |
+| `lead` | wants to buy, or replied to outreach | the outreach or inbound part if it's on, else answer and book a call |
 | `supplier` | vendors, tools, partners the owner uses | answer |
 | `money` | invoices, payments, banks, tax | file, and tell the owner the amount and the due date. Never paid |
 | `system` | receipts, alerts, calendar notices | file. Security alerts go to the owner |
 | `noise` | newsletters, cold pitches, spam | file, never answer |
 
-## What to do
+## What to do (inbox)
 1. `data/email/profile.md` is missing or still has `{{`: run setup (`references/setup.md`). Three questions, then it's running.
 2. Otherwise match the request:
    - "manage my email", "run it", a scheduled run → one full run: `references/run.md`.

@@ -65,10 +65,18 @@ Status off, or the Gmail connector missing: do nothing and say so.
 Commit data/email/ and push to <branch>. Report only what needs the owner, unless the daily summary is due.
 ```
 - It needs a private GitHub repo with this skill in it, and a scheduling tool whose tasks survive the session. Neither: they say "run my email" when they want it.
-- `email-leads-generation` on the same mailbox runs its leads check at :01. Keep this one at :31.
+- Outreach on the same mailbox runs its leads check at :01, inbound at :07. Keep this one at :31.
 - Check that the task exists, is on, and has the connector.
 
 ## 6. First run, right away
 - Handle mail from the last 24 hours. Older unanswered mail: don't answer it, list what still looks open.
 - Show the full text of what was sent in this first run, so they can correct the style once. Fix the profile from what they say.
 - End with: when it runs next, and "say 'pause' to stop it".
+
+## 7. Leads, if they want it
+Ask once: "Do you also want me to handle leads?" More than one is fine.
+- **Find new clients**: leads, cold emails, follow-ups, booked calls. Run `outreach/references/setup.md`.
+- **Answer inbound leads** from email, website forms and WhatsApp, up to a booked call or a payment. Run `inbound/references/setup.md`.
+- **No**: people who want to buy are answered from the inbox like everyone else.
+
+Both on the same mailbox: inbound owns everyone who writes first. Set `inbox_query: none` in `leads/profile.md`, so nobody gets two answers.
