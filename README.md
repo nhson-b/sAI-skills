@@ -13,9 +13,11 @@ Open your project in Claude Code and paste the skill's link:
 Set this up: https://github.com/nhson-b/sAI-skills/tree/main/skills/email-skill-pack
 ```
 
-Claude installs it, asks what it needs to know, and creates the scheduled tasks itself. What to have ready, and every step: [email-skill-pack README](skills/email-skill-pack/README.md).
+Two short messages from you. Claude installs it, works out the settings, and creates the scheduled tasks itself. For another skill, swap the name at the end of the link. What to have ready is in each skill's README: [email-skill-pack](skills/email-skill-pack/README.md), [business-audit](skills/business-audit/README.md).
 
-**For Claude:** given a link to this repo and asked to set it up, use the skill they name. None named: `email-skill-pack`. Follow "Setup steps for Claude" in its `README.md`. A skill without a README: copy its folder to the project's `.claude/skills/` and follow its `SKILL.md`.
+Want the whole system, with your business context and these skills built in? Use [aios-template](https://github.com/nhson-b/aios-template).
+
+**For Claude:** given a link to this repo and asked to set it up, use the skill they name. None named: `email-skill-pack`. Follow "Setup steps for Claude" in its `README.md`.
 
 ## What's inside
 
@@ -134,18 +136,33 @@ Claude picks it up in the next session. Ask for the task in your own words, or t
 skills/
   <skill-name>/
     SKILL.md        # what the skill does and the steps Claude follows
-    README.md       # optional: setup from a pasted link, for skills that need one
+    README.md       # the whole setup, from a pasted link
     references/     # optional: longer guides, checklists, examples
     scripts/        # optional: helper scripts the skill runs
 template/
   SKILL.md          # starting point for a new skill
+  README.md         # starting point for its setup
 ```
 
 ## Add a skill
 
 1. Copy `template/` to `skills/<skill-name>/` (lowercase, hyphens).
 2. Fill in `SKILL.md`. Keep it under 500 lines; move detail into `references/`.
-3. Add a row to the table above and to `skills/README.md`.
+3. Fill in `README.md`: replace every `<...>`, delete what doesn't apply.
+4. Add a row to the table above and to `skills/README.md`, and the README link under "Set up a skill".
+5. Test it: paste the link in an empty private project.
+
+### The setup standard
+
+Every skill sets itself up from a pasted link. `template/README.md` is the base.
+
+- **One line to start**: "Set this up: <link>". The skill's `README.md` holds the whole setup.
+- **Two messages from the owner, no more.** First: what they want, and their website. Second: they approve one list of settings that Claude worked out, and answer only what couldn't be found.
+- **Look before asking.** Project files, website, connected tools. A suggested answer for every question, a sensible default for the rest.
+- **Scheduled tasks are created automatically.** Say up front that the answers are the OK for it. As few tasks as possible, never two for the same job.
+- **Nothing to edit by hand.** Settings live in the project, never in the skill.
+- **Check before "done"**: tasks are on, one real run worked, and what's left is one line each with where to click.
+- **Always easy to stop**: "pause", "no schedule", and "drafts only" when it sends something.
 
 ## Rules
 

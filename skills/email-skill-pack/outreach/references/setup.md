@@ -4,7 +4,7 @@ Goal: fill `data/leads/profile.md` and `data/leads/sending.md`, create the table
 
 ## Rules
 - Before asking, read what the project already has (`CLAUDE.md`, a `context/` folder, a README). Prefill from it and only ask to confirm or fill gaps. Never ask twice for something written down.
-- Ask in small batches (3 to 5 questions), plain words, one topic at a time. Offer examples so answers are quick.
+- Two messages at most: `README.md` in the skill's main folder, steps 2 to 4. The "Ask" lists below are what the files need. Fill them from the project and the website first, suggest the rest, and ask only what's left.
 - Write each file as soon as its answers are in.
 - "Not sure" and "none yet" are fine answers. Write them down as such. Never invent proof or numbers.
 

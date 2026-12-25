@@ -10,7 +10,7 @@ Open your project in Claude Code (web, desktop or terminal) and paste this:
 Set this up: https://github.com/nhson-b/sAI-skills/tree/main/skills/email-skill-pack
 ```
 
-Claude installs it, asks you a few short rounds of questions, and creates the scheduled tasks itself.
+Two short messages from you: what you want, then "ok" to the settings it worked out. Claude does the rest, scheduled tasks included.
 
 **Have these ready**
 - A **private** GitHub repo for the project. It will hold your leads and settings.
@@ -39,7 +39,7 @@ Daily times are in your prospects' time zone. Finding clients plus the everyday 
 
 ## Setup steps for Claude
 
-You were given this link, or asked to set this skill up. Do all of it, in this order. The owner answers questions and clicks what only they can click. You do the rest, scheduled tasks included.
+You were given this link, or asked to set this skill up. Do all of it, in this order. The owner answers two messages and clicks what only they can click. You do the rest, scheduled tasks included.
 
 ### 1. Install
 1. Check the project: a git repo on GitHub, and private. No repo: help them make a private one first. Public: stop and say why, because leads and email settings would be visible to everyone.
@@ -47,36 +47,46 @@ You were given this link, or asked to set this skill up. Do all of it, in this o
 3. Already set up (`data/leads/sending.md` or `data/email/profile.md` filled in, no `{{` left): don't start over. Do only what's missing, such as the tasks.
 4. Read `SKILL.md`. From here, paths start in the skill's folder.
 
-### 2. Look before you ask
-- Read `CLAUDE.md`, `context/` and the README of the project, and check which connectors are there: Gmail (which addresses), Google Calendar, Slack.
-- Once you have their website, read it too. Prefill everything you can and ask them only to confirm it. Never invent a result, a client, a price or an address.
+### 2. First message: the basics
+Tell them in two lines what will run on its own, and that **their answers are the OK to create the scheduled tasks and let them send email inside the limits above**. They can say "no schedule" or "drafts only" any time. Then ask only:
+1. What do you want? Find new clients, run my everyday inbox, answer inbound leads (forms, WhatsApp). More than one is fine; suggest the first two.
+2. Your website, and the first name to sign with. Skip what the project already says.
+3. Finding clients: which mailbox sends the cold emails? A separate Gmail or one on your own domain, never your personal one.
 
-### 3. Ask
-Start by telling them, in two lines: what you'll ask, and that **their answers are the OK to create the scheduled tasks and let them send email within the limits above**. They can say "no schedule" or "drafts only" now or any time.
+### 3. Work out the rest yourself
+- Read `CLAUDE.md`, `context/`, the website, and the connected tools: Gmail (which addresses), Google Calendar, Slack.
+- Everyday inbox: read their sent emails for style and people (`references/setup.md` step 2).
+- Fill in every setting from what you found. These defaults cover the rest:
 
-Ask in short rounds, with a suggested answer for each. Skip a round their choice in round 1 doesn't need, and anything you already know.
-
-| Round | Ask |
+| Setting | Default |
 |---|---|
-| 1. What you want | Find new clients, run my everyday inbox, answer inbound leads (forms, WhatsApp). More than one is fine. Suggest the first two. Business name, website, and first name to sign with. |
-| 2. Your clients (find clients) | Who you sell to, in which countries, and who decides to buy. What a new client's first step is. How pricing works. Real results, or "none yet". What shows a company needs you this week: suggest 2 or 3 signals from their offer (`outreach/references/setup.md` step 4). |
-| 3. Sending (find clients) | Which mailbox sends the cold emails (a separate one, never personal). Free Gmail or own domain. Postal address, or "none": then leave out the US and Canada. |
-| 4. Calls | Who takes them, on which days and hours, in which time zone. |
-| 5. Your inbox (everyday inbox) | The three questions in `references/setup.md` step 3: how you should sound, when to ask you first, and whether your people are right. Read the sent emails before asking (its step 2). |
-| 6. Reports | Slack message to you, or only in Claude. After every run, or only when something happened. |
+| Ideal client, buyer, first step, services | from the website |
+| Hot signals | 2 or 3 that fit the offer, with search queries (`outreach/references/setup.md` step 4) |
+| Countries | where their clients are. No postal address: leave out the US and Canada |
+| Results | only real ones from the website, else "none yet" |
+| Prices | what the website shows, else "on request" |
+| Price questions, objections, "not now" | drafts for the owner |
+| Calls | 30 minutes, Google Meet, Monday to Friday 9:00 to 17:00 in the calendar's time zone |
+| Email style | their own when 20 or more of their emails were found, else short and direct |
+| When to ask first | only the big things |
+| Report | a private Slack message if Slack is connected, else in Claude. After every run |
 
-Inbound leads has its own questions: `inbound/references/setup.md`, after the rounds above.
+Never invent a result, a client, a price or an address.
 
-### 4. Fill the files
-Follow these for the details. They're the full version of the rounds above, so don't ask anything twice:
+### 4. Second message: one page to approve
+Show the settings in one short list, marked "found" or "my suggestion": who gets cold emails and from which mailbox, the signals, the countries, call hours, how emails sound (one example), their main people, when you ask first, the tasks and their times.
+
+Below it, ask only what you couldn't find, each with a suggested answer. End with: "Say ok, or tell me what to change."
+
+Then fill the files. These hold the details, so don't ask their questions again when you already have the answer:
 - Find clients: `outreach/references/setup.md` steps 1 to 7. Own domain: `outreach/references/domain-setup.md`.
-- Everyday inbox: `references/setup.md` steps 1, 2, 4 and 5.
-- Inbound leads: `inbound/references/setup.md`.
+- Everyday inbox: `references/setup.md` steps 1, 4 and 5.
+- Inbound leads: `inbound/references/setup.md`. Prices, payment links and FAQ answers must come from the owner or their website, so this part can need one more message.
 
-A connector is missing: tell them exactly where to click (Claude > Settings > Connectors), keep going with the rest, and come back to it. Then commit and push to the main branch, because the tasks read their settings from there.
+A connector is missing: say exactly where to click (Claude > Settings > Connectors), go on with the rest, and come back to it. Then commit and push to the main branch, because the tasks read their settings from there.
 
 ### 5. Create the scheduled tasks
-Don't ask again: they were told at the start of step 3. Said "no schedule": skip this step and write that in the settings.
+Don't ask again: they were told in the first message. Said "no schedule": skip this step and write that in the settings.
 
 1. List the tasks that already exist. Update one that does the same job, never make a second: two tasks on one mailbox means people get two answers.
 2. Create the ones their choice needs, from the table above, with the scheduling tool you have (a scheduled-task or trigger tool, or `/schedule`). Only a tool whose tasks keep running after this session counts.

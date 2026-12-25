@@ -7,6 +7,8 @@ description: What the skill does and when to use it, in one or two sentences. Na
 
 One line on the outcome this skill delivers.
 
+Not set up yet, or they pasted this skill's link ("set this up"): follow `README.md`, "Setup steps for Claude".
+
 ## When to use
 - The situation or request that calls for it.
 
@@ -15,8 +17,8 @@ One line on the outcome this skill delivers.
 - Ask only for what's missing.
 
 ## Web (only if the skill searches or opens web pages)
-- Search with Obscura: `python scripts/web_search.py "<query>"` (copy it from `skills/email-skill-pack/outreach/scripts/`). Open pages with `obscura fetch <url> --dump text`.
-- Built-in web search and fetch are fallbacks only. A bot check means move on: never `--stealth` or a proxy.
+- Use whichever web tool fits. Blocked, a captcha or thin results: switch to Obscura, `python scripts/web_search.py "<query>"` (copy it from `skills/email-skill-pack/outreach/scripts/`) and `obscura fetch <url> --dump text`.
+- Obscura is blocked too: use another source. Never solve a captcha, never `--stealth` or a proxy.
 - Delete this section if the skill doesn't use the web.
 
 ## Steps
@@ -29,6 +31,7 @@ One line on the outcome this skill delivers.
 
 ## Quality check
 - [ ] The result does what "Output" says.
+- [ ] Set up from a clean project by pasting the link: two messages from the owner, no code to edit.
 - [ ] No client data or secrets written anywhere public.
 
 ## References

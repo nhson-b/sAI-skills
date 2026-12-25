@@ -5,7 +5,7 @@ Whoever is in the chat may be the business owner or someone setting it up for th
 
 ## Rules
 - Before asking, read what the project already has (`CLAUDE.md`, a `context/` folder, a README, the website). Prefill from it and ask only to confirm or fill gaps. Never ask twice for something written down.
-- Ask in small batches (3 to 5 questions), plain words, one topic at a time. Give examples so answers are quick.
+- As few messages as possible: `README.md` in the skill's main folder, steps 2 to 4. The "Ask" lists below are what the files need. Fill them from the project and the website first, suggest the rest, and ask only what's left, all together.
 - Write each file as soon as its answers are in.
 - "Not sure" and "none yet" are fine. Write them as such. Never invent prices, links, FAQ answers or results.
 - Autopilot is the default: `status: on`, `reply_mode: send`. Say so clearly, and that `status: off` pauses everything and `reply_mode: draft` makes every reply wait for approval.

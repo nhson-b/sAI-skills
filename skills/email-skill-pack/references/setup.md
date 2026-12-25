@@ -20,7 +20,7 @@ Tell the owner: "I'm reading all the emails you've sent, to learn how you write 
 - **Business**: `CLAUDE.md` and `context/`, if they exist.
 
 ## 3. Three questions, asked together
-Use the question tool if there is one. Show what you found in a few lines first.
+Setting up from the README: these go in its second message, prefilled, so "ok" answers all three. Use the question tool if there is one. Show what you found in a few lines first.
 
 **1. "How should your emails sound?"**
 - **Copy my style** (recommended when at least 20 of their own emails were found): cloned from all the emails they've sent.
