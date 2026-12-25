@@ -51,7 +51,7 @@ After editing, re-render the image: `npx -p @mermaid-js/mermaid-cli mmdc -i map.
 
 </details>
 
-Runs on its own as four scheduled tasks, and setup always asks a new user to create them: find leads daily (100 a day by default), follow-ups daily, new replies and interested leads every hour, first emails daily on the warm-up ramp.
+Runs on its own as four scheduled tasks, and setup always asks a new user to create them: find leads daily (100 a day by default), follow-ups daily, one email task every hour (check, sort, act: reply, nudge and book, then report, with the everyday inbox in the same run), first emails daily on the warm-up ramp.
 
 ### email-skill-pack, inbound leads: from inbound lead to booked call or sale
 

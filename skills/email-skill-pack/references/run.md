@@ -5,7 +5,7 @@
 - Find new mail: `in:inbox newer_than:2d`, minus threads in `data/email/log.csv` with no newer message.
 
 ## 2. Skip what isn't yours
-- **Leads**: a lead part is set up on this mailbox (outreach: `leads/leads.csv` or `data/leads/leads.csv`; inbound: `inbound/leads.csv`): every thread or address in that table is its job, and so is anyone new who wants to buy. Don't answer, file or log them.
+- **Leads**: a lead part is set up on this mailbox (outreach: `leads/leads.csv` or `data/leads/leads.csv`; inbound: `inbound/leads.csv`): every thread or address in that table is its job, and so is anyone new who wants to buy. Don't answer, file or log them here. In the scheduled task (`scheduling.md`) the lead steps of the same run handle them.
 - Threads the owner already answered, or has a draft open in.
 
 ## 3. Sort

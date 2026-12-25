@@ -67,17 +67,18 @@ Ask: "Shall I create the 4 scheduled tasks that run this for you?" Show this tab
 | `<Business> lead finding` | daily 4:31 | find `leads_per_day` new leads (default 100), sends nothing |
 | `<Business> follow-ups` | daily 7:31 | check replies, send every follow-up that's due |
 | `<Business> first emails` | daily 10:31 | write and send first emails, capped by the Ramp |
-| `<Business> leads check` | every hour at :01 | catch new replies and inquiries, answer them, nudge, book calls |
+| `<Business> email` | every hour at :01 | check, sort, act (reply, nudge, book calls), report. Runs the everyday inbox too when that part is on |
 
 - These are the recommended times. Prospects in several countries: use the zone most of them are in. The user can move any time.
 - Keep the three daily tasks about 3 hours apart, in this order. Finding can take over an hour, and all four write the same table.
-- All four or none by default: without the leads check nobody answers a yes, and without lead finding the emails run dry. If they want fewer, say what stops working and create the ones they pick.
+- All four or none by default: without the email task nobody answers a yes, and without lead finding the emails run dry. If they want fewer, say what stops working and create the ones they pick.
 - Finding and sending are separate tasks: finding works to its daily target, first emails to the warm-up Ramp. Follow-ups have no daily cap.
 
 If yes:
 1. The project must be a private git repo on GitHub (it holds leads), with this skill committed at `.claude/skills/email-skill-pack/`. Each run clones it, works, then commits `leads/` and pushes. Check both first.
-2. Create all four with the scheduling tool this environment offers (a scheduled-task or trigger tool, or the `/schedule` command), using the prompts in `scheduling.md`, filled in. Each run is a fresh session on the repo's main branch. Only a tool whose tasks survive the session counts.
-3. Connectors per task: none for lead finding; the sending mailbox for the other three, plus Google Calendar and the inquiry inbox (if any) for the leads check. No personal mailboxes.
+2. An email task from the inbox part already exists: keep that one, check its prompt and connectors, and create the other three. Never two on one mailbox.
+   Create the rest with the scheduling tool this environment offers (a scheduled-task or trigger tool, or the `/schedule` command), using the prompts in `scheduling.md`, filled in (the email task: `references/scheduling.md` in the skill's main folder). Each run is a fresh session on the repo's main branch. Only a tool whose tasks survive the session counts.
+3. Connectors per task: none for lead finding; the sending mailbox for the other three, plus Google Calendar and the inquiry inbox (if any) for the email task, and Slack if the owner wants the report there. No personal mailboxes.
 4. If connectors, the repo or the cloud environment can't be attached from here, tell the user to open each task and add them, one line per task.
 5. No suitable scheduling tool here: give the user the four filled prompts and times to paste into their scheduler (for example claude.ai, Scheduled).
 6. Save the exact prompts to `leads/scheduled-tasks.md` and the table to `leads/sending.md` under "Schedule". Update both whenever a task changes.

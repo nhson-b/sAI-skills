@@ -6,23 +6,15 @@ The four tasks from `setup.md` step 8. Fill in the `<...>` parts. Each prompt mu
 ```
 Run the follow-up stage of the email-skill-pack skill's outreach part in the repo <owner/repo>, branch <branch>. Read .claude/skills/email-skill-pack/outreach/GUIDE.md first: every references/ and scripts/ path below is in that outreach folder.
 
-1. Follow references/follow-ups.md. Using only the Gmail connector for <sending address>, check replies from every `contacted` lead since their `last_contacted`. Any reply from a person stops the sequence; automatic replies and out-of-office don't. A yes or a question: status interested, save the thread id (the leads check answers it, don't answer it here). Other replies: drafts for the owner, never sent.
+1. Follow references/follow-ups.md. Using only the Gmail connector for <sending address>, check replies from every `contacted` lead since their `last_contacted`. Any reply from a person stops the sequence; automatic replies and out-of-office don't. A yes or a question: status interested, save the thread id (the email task answers it, don't answer it here). Other replies: drafts for the owner, never sent.
 2. Find due follow-ups with scripts/due_followups.py and draft them, never past max_step. Set the leads it lists to close to status lost.
 3. Send only as leads/sending.md allows: status on, countries in send_countries. Send every due follow-up today, as a reply in the lead's thread: follow-ups have no daily cap, the Ramp is for first emails only. Never use any other Gmail account. If the connector is missing, send nothing and say so. On a Gmail error, or when the bounce rule under Stop rules in references/sending-rules.md is hit, set status off and stop.
 4. Commit changes to leads/ and push to <branch>.
 5. Report: interested leads first, then other replies, follow-ups sent, leads closed, anything that needs the owner.
 ```
 
-## <Business> leads check (every hour at :01, so a yes never waits a day)
-```
-Run the interested-leads and booking stages of the email-skill-pack skill's outreach part in the repo <owner/repo>, branch <branch>. Read .claude/skills/email-skill-pack/outreach/GUIDE.md first: every references/ and scripts/ path below is in that outreach folder.
-
-1. Follow references/interested-leads.md on the rows of leads/leads.csv: new replies from every `contacted` lead first (classify with references/follow-ups.md; a yes or a question is answered in this run; automatic replies don't count), every interested lead, new inquiries matching inbox_query in leads/profile.md (add them as interested rows), and new messages from every interested or time_asked lead in its own thread. Change rows in place, never copy a lead. Use only these connectors: <sending mailbox>, <inquiry inbox, if any>, Google Calendar. If one is missing, send and book nothing and say so.
-2. Reply per reply_mode in leads/profile.md, sending the write-up from references/teardown.md to anyone who accepted it, and asking when they're free for a 30-minute or 1-hour call. Never offer times. Nudge quiet ones (scripts/due_interested.py). Objections, referrals, not now, pricing, complaints and anything unusual are drafts only, flagged for the owner.
-3. Book per references/booking.md: when a lead gives a time, check the calendar for a clash, create the event with a Google Meet link and invite them (a clash, or draft mode: report it instead).
-4. Commit changes to leads/ and push to <branch>.
-5. Report only if something happened: calls booked first (with prep notes; research the company through Obscura, scripts/web_search.py and obscura fetch, built-in web tools only as fallback), then anything waiting on the owner, then replies and nudges sent, with the full text of any write-up sent.
-```
+## <Business> email (every hour at :01, so a yes never waits a day)
+Catches new replies and inquiries, answers, nudges, books calls, and runs the everyday inbox when that part is on. The prompt is in the skill's main folder: `.claude/skills/email-skill-pack/references/scheduling.md`.
 
 ## <Business> lead finding (daily 4:31, prospects' time; sends nothing)
 ```
