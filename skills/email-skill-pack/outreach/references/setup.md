@@ -1,6 +1,6 @@
 # Setup
 
-Goal: fill `leads/profile.md` and `leads/sending.md`, create the table, connect the mailbox and calendar, then put it on a schedule.
+Goal: fill `data/leads/profile.md` and `data/leads/sending.md`, create the table, connect the mailbox and calendar, then put it on a schedule.
 
 ## Rules
 - Before asking, read what the project already has (`CLAUDE.md`, a `context/` folder, a README). Prefill from it and only ask to confirm or fill gaps. Never ask twice for something written down.
@@ -9,7 +9,7 @@ Goal: fill `leads/profile.md` and `leads/sending.md`, create the table, connect 
 - "Not sure" and "none yet" are fine answers. Write them down as such. Never invent proof or numbers.
 
 ## 1. Create the folder
-Copy from this part's `assets/`: `profile.md`, `sending.md` and `leads.csv` into `leads/`. Create `leads/campaigns/` and `leads/drafts/`.
+Copy from this part's `assets/`: `profile.md`, `sending.md` and `leads.csv` into `data/leads/`. Create `data/leads/campaigns/` and `data/leads/drafts/`.
 
 ## 2. Business and offer
 Ask: business name, what you do and for whom (one line), the first step with a new client (call, audit, trial), services with a typical price range (or "on request"), any real results, who takes calls with leads.
@@ -48,11 +48,12 @@ Both:
 - New mailboxes warm up: 2 first emails a day for two weeks, then 5, then 10; follow-ups come on top (`sending-rules.md`).
 - Ask: sending address, connector name, sender first name, postal address (or none yet), countries to email, warm-up start date (today if new).
 - Pick `send_countries` with `sending-rules.md` "Countries": with no postal address, leave out the US and Canada.
-- Fill `leads/sending.md`. `status` is `on` by default: sending starts as soon as every field is filled and the connector is there. Tell the user that, and that `status: off` pauses it.
+- Fill `data/leads/sending.md`. `status` is `on` by default: sending starts as soon as every field is filled and the connector is there. Tell the user that, and that `status: off` pauses it.
 
 ## 7. Interested leads and calls
 Explain: when a lead says yes, the reply goes out from the same mailbox and thread, asking whether a 30-minute or 1-hour call suits them and when they're free. When they answer, the call goes into Google Calendar.
-- Reply mode: `send` (default: replies, nudges and bookings go out on their own; pricing, complaints and anything unusual stay drafts) or `draft` (every reply and booking waits for a person).
+- Reply mode: `send` (default: replies, nudges and bookings go out on their own; complaints and anything unusual stay drafts) or `draft` (every reply and booking waits for a person).
+- Objections, referrals, "not now" and price questions: `other_replies` `draft` (default) or `send`, and how pricing works in `price_answer`.
 - Business hours and time zone, public prices (or none).
 - Does anyone email you first (contact form, inbox)? Which inbox, is it connected, and which emails count as inquiries: write a Gmail search in `inbox_query` (for example `subject:"New enquiry from website"`). None: write "none".
 - Google Calendar: connect the connector for the calendar calls go in. Which calendar, default call length (30 minutes), video link (Google Meet).
@@ -69,19 +70,20 @@ Ask: "Shall I create the 4 scheduled tasks that run this for you?" Show this tab
 | `<Business> first emails` | daily 10:31 | write and send first emails, capped by the Ramp |
 | `<Business> email` | every hour at :01 | check, sort, act (reply, nudge, book calls), report. Runs the everyday inbox too when that part is on |
 
+- 4 is the total, everyday inbox included: the email task covers both. An older setup had 5 (a separate leads check and inbox task).
 - These are the recommended times. Prospects in several countries: use the zone most of them are in. The user can move any time.
 - Keep the three daily tasks about 3 hours apart, in this order. Finding can take over an hour, and all four write the same table.
 - All four or none by default: without the email task nobody answers a yes, and without lead finding the emails run dry. If they want fewer, say what stops working and create the ones they pick.
 - Finding and sending are separate tasks: finding works to its daily target, first emails to the warm-up Ramp. Follow-ups have no daily cap.
 
 If yes:
-1. The project must be a private git repo on GitHub (it holds leads), with this skill committed at `.claude/skills/email-skill-pack/`. Each run clones it, works, then commits `leads/` and pushes. Check both first.
+1. The project must be a private git repo on GitHub (it holds leads), with this skill committed at `.claude/skills/email-skill-pack/`. Each run clones it, works, then commits `data/leads/` and pushes. Check both first.
 2. An email task from the inbox part already exists: keep that one, check its prompt and connectors, and create the other three. Never two on one mailbox.
    Create the rest with the scheduling tool this environment offers (a scheduled-task or trigger tool, or the `/schedule` command), using the prompts in `scheduling.md`, filled in (the email task: `references/scheduling.md` in the skill's main folder). Each run is a fresh session on the repo's main branch. Only a tool whose tasks survive the session counts.
 3. Connectors per task: none for lead finding; the sending mailbox for the other three, plus Google Calendar and the inquiry inbox (if any) for the email task, and Slack if the owner wants the report there. No personal mailboxes.
 4. If connectors, the repo or the cloud environment can't be attached from here, tell the user to open each task and add them, one line per task.
 5. No suitable scheduling tool here: give the user the four filled prompts and times to paste into their scheduler (for example claude.ai, Scheduled).
-6. Save the exact prompts to `leads/scheduled-tasks.md` and the table to `leads/sending.md` under "Schedule". Update both whenever a task changes.
+6. Save the exact prompts to `data/leads/scheduled-tasks.md` and the table to `data/leads/sending.md` under "Schedule". Update both whenever a task changes.
 7. Check: list the tasks and confirm there are four, each switched on, with the right time and connectors. Say which one runs next and when.
 
 If no: write "Schedule: run by hand (asked <date>)" under "Schedule". They can say "schedule lead generation" later.

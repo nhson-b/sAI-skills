@@ -4,7 +4,7 @@ Usage (from the project root):
     python .claude/skills/email-skill-pack/outreach/scripts/due_interested.py
     python .claude/skills/email-skill-pack/outreach/scripts/due_interested.py --today 2027-01-15 --csv path/to/leads.csv
 
-Reads leads/leads.csv. "interested": needs a reply (or its drafted reply sent).
+Reads data/leads/leads.csv. "interested": needs a reply (or its drafted reply sent).
 Nudges for "time_asked": step 2 after 1 day, step 3 after 3 days, step 4 after
 7 days; 7 days after step 4 the lead closes as lost.
 Calls: "call_booked" with a call_date today or tomorrow.
@@ -23,7 +23,7 @@ OPEN = {"time_asked"}
 
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
-    parser.add_argument("--csv", default="leads/leads.csv", help="the shared leads table")
+    parser.add_argument("--csv", default="data/leads/leads.csv", help="the shared leads table")
     parser.add_argument("--today", default=date.today().isoformat(), help="YYYY-MM-DD")
     args = parser.parse_args()
     today = date.fromisoformat(args.today)

@@ -13,7 +13,7 @@ Tell the owner: "I'm reading all the emails you've sent, to learn how you write 
   - Open each thread in full and read only the owner's own text: not the quoted email below it, not the signature block.
   - Work in batches of about 50. After each batch, add what you learned to `data/email/style-notes.md` (patterns and counts, the date reached, no private details), so a long mailbox can continue in the next session. Delete it once the profile is written.
   - Newer emails win when their style changed over the years.
-  - Don't learn from what an AI or a tool sent: cold emails and AI replies to leads in `data/leads/leads.csv` or `leads/leads.csv`, sends in the log, mass mail, automatic replies. An email the owner typed in one of those threads still counts.
+  - Don't learn from what an AI or a tool sent: cold emails and AI replies to leads in `data/leads/leads.csv`, sends in the log, mass mail, automatic replies. An email the owner typed in one of those threads still counts.
   - Tell them how many were read. If some couldn't be read, say how many and why.
 - **People**: who they write to most. Same company domain: `team`. Guess the kind and role of the top 20 from signatures and threads.
 - **Facts**: what they answer again and again (hours, address, how to book, who handles what). Only what they wrote.
@@ -75,4 +75,4 @@ Ask once: "Do you also want me to handle leads?" More than one is fine.
 - **Answer inbound leads** from email, website forms and WhatsApp, up to a booked call or a payment. Run `inbound/references/setup.md`.
 - **No**: people who want to buy are answered from the inbox like everyone else.
 
-Both on the same mailbox: inbound owns everyone who writes first. Set `inbox_query: none` in `leads/profile.md`, so nobody gets two answers.
+Both on the same mailbox: inbound owns everyone who writes first. Set `inbox_query: none` in `data/leads/profile.md`, so nobody gets two answers.

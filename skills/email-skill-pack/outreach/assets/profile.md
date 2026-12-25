@@ -35,6 +35,8 @@ One line per signal, format "- `slug`: what it looks like. Queries: ...". `scrip
 - reply_mode: send
 - business hours: {{e.g. Mon to Fri 9:00 to 17:30}}, time zone {{zone}}
 - public prices: {{prices that may be quoted, or "none"}}
+- other_replies: draft (objections, referrals, "not now", price questions. `send`: answered without asking)
+- price_answer: {{how pricing works, in the owner's words, or "none"}}
 - inquiry inbox: {{address, or "none"}} (connector: {{name, or "not connected"}})
 - inbox_query: {{Gmail search that finds inquiries, or "none"}}
 

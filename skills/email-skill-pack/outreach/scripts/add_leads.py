@@ -1,12 +1,13 @@
-"""Add leads to leads/leads.csv, skipping duplicates.
+"""Add leads to data/leads/leads.csv, skipping duplicates.
 
 Usage (from the project root):
     python .claude/skills/email-skill-pack/outreach/scripts/add_leads.py leads.json
     python .claude/skills/email-skill-pack/outreach/scripts/add_leads.py leads.json --dir path/to/outbound
 
 Input: a JSON array of lead objects. Required keys: score, company, website,
-signal_type, signal, signal_url. signal_type must be a slug from the Hot signals
-section of leads/profile.md. Duplicates are matched by website domain.
+signal_type, signal, signal_url, contact_email, email_source (the page where the
+email is published; no email, not a lead). signal_type must be a slug from the Hot signals
+section of data/leads/profile.md. Duplicates are matched by website domain.
 """
 
 import argparse
@@ -18,7 +19,9 @@ from datetime import date
 from pathlib import Path
 from urllib.parse import urlparse
 
-DEFAULT_DIR = Path("leads")
+from find_emails import blocked
+
+DEFAULT_DIR = Path("data/leads")
 
 FIELDS = [
     "date_found",
@@ -55,7 +58,9 @@ FIELDS = [
     "event_id",
     "notes",
 ]
-REQUIRED = ["score", "company", "website", "signal_type", "signal", "signal_url"]
+REQUIRED = ["score", "company", "website", "signal_type", "signal", "signal_url", "contact_email", "email_source"]
+
+
 def load_signal_types(path: Path) -> set[str]:
     """Slugs from lines like "- `hiring`: ..." in the Hot signals section of profile.md."""
     if not path.exists():
@@ -140,8 +145,8 @@ def main() -> int:
         if str(lead.get("confidence", "")).lower() not in CONFIDENCE:
             invalid.append((lead["company"], f"bad confidence {lead['confidence']!r}"))
             continue
-        if str(lead.get("contact_email", "")).strip() and not str(lead.get("email_source", "")).strip():
-            invalid.append((lead["company"], "contact_email needs email_source (page where it is published)"))
+        if blocked(lead["contact_email"]):
+            invalid.append((lead["company"], f"{lead['contact_email']} is not for outreach (privacy, legal, complaints, support, press)"))
             continue
         has_number = any(str(lead.get(k, "")).strip() for k in ("contact_whatsapp", "contact_phone"))
         if has_number and not str(lead.get("phone_source", "")).strip():

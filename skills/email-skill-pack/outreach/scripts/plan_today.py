@@ -4,11 +4,12 @@ Usage (from the project root):
     python .claude/skills/email-skill-pack/outreach/scripts/plan_today.py
     python .claude/skills/email-skill-pack/outreach/scripts/plan_today.py --today 2027-01-15 --hour 10
 
-Reads sending.md (status, warmup_start, send_countries, max_step), profile.md
+Reads sending.md (status, warmup_start, ramp, send_countries, max_step), profile.md
 (dial_level) and leads.csv. Changes nothing. The ramp caps first emails only:
-follow-ups are limited per company (max_step), not per day. Pick order for new leads: dial level,
-then a named person's email over a shared inbox, then countries in office hours
-now, then the newest date_found. Ends with results so far, by email variant.
+follow-ups are limited per company (max_step), not per day. Pick order for new leads: the
+decision maker's own email, then a named decision maker behind another inbox, then
+nobody named; within each, countries in office hours now, then dial level, then a
+person's email over a shared inbox, then the newest date_found. Ends with results so far, by email variant.
 """
 
 import argparse
@@ -21,8 +22,8 @@ from pathlib import Path
 
 from due_followups import read_max_step, split_due
 
-DEFAULT_DIR = Path("leads")
-RAMP = [(21, 10), (14, 5), (0, 2)]  # days since warmup_start -> first emails per day
+DEFAULT_DIR = Path("data/leads")
+RAMP = [(21, 10), (14, 5), (0, 2)]  # default: days since warmup_start -> first emails per day
 # Rough offsets are enough to tell day from night.
 UTC_OFFSET = {"uk": 0, "united kingdom": 0, "ireland": 0, "australia": 10, "new zealand": 12}
 SHARED = {
@@ -41,7 +42,12 @@ def setting(text: str, key: str) -> str:
     return m.group(1).strip() if m else ""
 
 
-def cap_for(day: date, warmup_start: date) -> int:
+def cap_for(day: date, warmup_start: date, ramp: str = "") -> int:
+    """`ramp` is the owner's own dates, "YYYY-MM-DD=cap, ...". Empty: the default RAMP."""
+    if ramp:
+        steps = [part.split("=") for part in ramp.split(",")]
+        dated = sorted((date.fromisoformat(start.strip()), int(cap)) for start, cap in steps)
+        return next((cap for start, cap in reversed(dated) if day >= start), 0)
     days = (day - warmup_start).days
     return next((cap for start, cap in RAMP if days >= start), 0)
 
@@ -57,6 +63,25 @@ def email_rank(email: str) -> int:
     return 2 if local in HIRING_INBOX else 1 if local in SHARED else 0
 
 
+def reach_rank(row: dict) -> int:
+    """How likely the email reaches someone who can say yes to a call.
+    0 the decision maker's own address, 1 decision maker named but another inbox, 2 nobody named."""
+    names = re.findall(r"[a-z]{3,}", (row.get("contact_name") or "").lower())
+    if not names or not (row.get("contact_title") or "").strip():
+        return 2
+    if email_rank(row["contact_email"]):
+        return 1  # marketing@ is not Mark's own address
+    local, _, domain = row["contact_email"].lower().partition("@")
+    # stockwell@stockwell.com.au is the company's inbox, not Mark Stockwell's.
+    return 0 if any(n in local and not (n == local and n in domain) for n in names) else 1
+
+
+def waiting(row: dict, today: date) -> bool:
+    """A "wait_until:YYYY-MM-DD" in notes keeps a lead back, e.g. while the company is on a break."""
+    m = re.search(r"\bwait_until:(\d{4}-\d\d-\d\d)", row.get("notes") or "")
+    return bool(m) and today < date.fromisoformat(m.group(1))
+
+
 def in_office_hours(country: str, utc_hour: int) -> bool:
     offset = UTC_OFFSET.get(country.strip().lower())
     return offset is not None and 8 <= (utc_hour + offset) % 24 < 17
@@ -65,9 +90,10 @@ def in_office_hours(country: str, utc_hour: int) -> bool:
 def pick_order(row: dict, dial_level: int, utc_hour: int) -> tuple:
     found = row.get("date_found") or "0001-01-01"
     return (
+        reach_rank(row),
+        not in_office_hours(row.get("country", ""), utc_hour),
         max(dial_of(row), dial_level),
         email_rank(row["contact_email"]),
-        not in_office_hours(row.get("country", ""), utc_hour),
         -date.fromisoformat(found).toordinal(),
     )
 
@@ -89,9 +115,9 @@ def main() -> int:
     countries = {c.strip().lower() for c in setting(sending, "send_countries").split(",") if c.strip()}
     dial_level = int(setting(profile, "dial_level") or 3)
     try:
-        cap = cap_for(today, date.fromisoformat(setting(sending, "warmup_start")))
+        cap = cap_for(today, date.fromisoformat(setting(sending, "warmup_start")), setting(sending, "ramp"))
     except ValueError:
-        print("warmup_start is missing or not a date in sending.md: cap 0.", file=sys.stderr)
+        print("warmup_start or ramp is missing or malformed in sending.md: cap 0.", file=sys.stderr)
         cap = 0
     if setting(sending, "status") != "on":
         print("Sending is off (status in sending.md): draft only, follow-ups too.")
@@ -109,6 +135,7 @@ def main() -> int:
         r for r in rows
         if r["status"] == "new" and r.get("score") in {"hot", "warm"} and r.get("contact_email")
         and r.get("email_source") and r.get("country", "").strip().lower() in countries
+        and not waiting(r, today)
     ]
     ready.sort(key=lambda r: pick_order(r, dial_level, args.hour))
     no_email = sum(r["status"] == "new" and not r.get("contact_email") for r in rows)
@@ -119,7 +146,8 @@ def main() -> int:
     for r in ready[:slots]:
         kind = ("person", "shared inbox", "hiring inbox")[email_rank(r["contact_email"])]
         tasks = "" if r.get("role_tasks") else " | no role_tasks: read signal_url first"
-        print(f"  > dial {dial_of(r)} | {kind} | {r['country']} | {r['company']} ({r['domain']}){tasks}")
+        reach = ("decision maker's own email", "decision maker named", "nobody named")[reach_rank(r)]
+        print(f"  > {reach} | dial {dial_of(r)} | {kind} | {r['country']} | {r['company']} ({r['domain']}){tasks}")
 
     results = defaultdict(Counter)
     for r in rows:

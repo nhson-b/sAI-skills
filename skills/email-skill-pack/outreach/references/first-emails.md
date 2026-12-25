@@ -4,12 +4,13 @@ Goal: one personalized first email per ready lead, grouped into one campaign per
 
 ## 1. Pick leads
 - Status `new`, score `hot` or `warm`, a `contact_email` with an `email_source`.
-- Run `python .claude/skills/email-skill-pack/outreach/scripts/plan_today.py`. It prints the free slots and the leads to fill them, best first: dial level, a named person's email over a shared inbox, office hours in their country, newest. Draft those.
-- No email: list as "needs contact" in the report, leave `new`.
+- Run `python .claude/skills/email-skill-pack/outreach/scripts/plan_today.py`. It prints the free slots and the leads to fill them, best first: the decision maker's own email, a named decision maker, nobody named; then office hours in their country, dial level, newest. Draft those.
+- No email: not a lead (`find-leads.md`). Set `not_a_fit` and note why.
 - Skip consent-only leads (`sending-rules.md`, Countries).
+- Check the inbox belongs to an office in `send_countries` (contact page), above all for big or foreign companies. It doesn't: `status` = `hold`, note why, take the next lead.
 
 ## 2. One campaign per signal
-Group leads by `signal_type`. Each group is a campaign named `YYYY-MM-<signal_type>` (e.g. `2027-01-hiring`), in `leads/campaigns/<campaign>/`.
+Group leads by `signal_type`. Each group is a campaign named `YYYY-MM-<signal_type>` (e.g. `2027-01-hiring`), in `data/leads/campaigns/<campaign>/`.
 Each campaign names the problem that signal points to, in the prospect's words, and links it to the part of the offer that solves it.
 
 ## 3. Write the sequence once per campaign
@@ -36,11 +37,11 @@ Check before saving:
 - No invented facts, results or clients.
 - Count "we" and "our": at most one sentence about us.
 - No AI tells: "I hope this finds you well", "it's not X, it's Y", triple lists of adjectives, em dashes.
-- Follows the Voice in `leads/profile.md`.
+- Follows the Voice in `data/leads/profile.md`.
 
 ## 5. Send
 - After drafting: lead `status` = `drafted`, `campaign` = the campaign, `step` = `0`. Stops a lead being drafted twice.
-- If `leads/sending.md` allows (see `sending-rules.md`), send each drafted lead's email in the cap. The user's switch (`status: on`) is their standing approval.
+- If `data/leads/sending.md` allows (see `sending-rules.md`), send each drafted lead's email in the cap. The user's switch (`status: on`) is their standing approval.
 - Only offer what a yes will really get: the write-up in `teardown.md`, or a call at a time they give. Never "I'll send two times".
 - After each send: `status` = `contacted`, `step` = `1`, `last_contacted` = today, and `Sent: <date time UTC>` under the draft.
 - Leads in countries not in `send_countries`: `status` = `hold`.

@@ -1,17 +1,17 @@
 # Handle leads
 
 Goal: every interested lead gets a fast, specific reply that asks when they're free for a call.
-The table is `leads/leads.csv`. Change rows in place; never copy a lead.
+The table is `data/leads/leads.csv`. Change rows in place; never copy a lead.
 
 ## 1. Collect
 - **Fresh replies to cold emails, first**: search the sending mailbox for new messages from every `contacted` lead since `last_contacted`, and classify them with the table in `follow-ups.md`. A yes or a question becomes `interested` and gets its reply in this same run. Don't leave it for the daily follow-ups run: that can cost a day.
 - **Outbound "yes"**: rows with `status: interested` and `origin: outbound`. The follow-up stage set them; they already fit the ideal client, so no scoring.
-- **Someone emails first**: search the inquiry inbox with `inbox_query` from `leads/profile.md`, since the last run. Also take anything the user pasted. Skip anyone already in the table (same email): if they're there, it's a reply, see below.
+- **Someone emails first**: search the inquiry inbox with `inbox_query` from `data/leads/profile.md`, since the last run. Also take anything the user pasted. Skip anyone already in the table (same email): if they're there, it's a reply, see below.
   Score each new one from what they wrote, their website and the fit rules in the profile:
   - fits (`hot` or `warm`): add with `scripts/add_inbound.py` as `status: interested`, `origin: inbound`.
   - weak fit (`cold`): add as `not_a_fit`, and draft a kind "not a fit" reply for the user.
   - `spam` (bots, link-building pitches, scams): don't add, no reply. Count them in the report.
-- **Replies**: for every `interested` or `time_asked` row, check its mailbox for new messages in its `thread` since `last_contacted`.
+- **Replies**: for every `interested`, `time_asked` or `replied` row, check its mailbox for new messages in its `thread` since `last_contacted`.
 - Skip newsletters, vendors pitching the business, job applicants, and existing clients (list those in the report).
 - Only take people who want to buy, or who send a problem or a job ad to solve. Email from co-workers, employees, suppliers or anyone else in the company is not a lead: don't add it, answer it or draft for it. `data/email/profile.md` exists: the inbox part of this skill handles that mail, and everyone in its People table marked `team`, `client` or `supplier` is skipped here.
 
@@ -23,10 +23,10 @@ Reply in the run that finds the message, at any hour. Same mailbox, same thread.
 - Confirm you can help with it (only what the profile says you do).
 - Ask whether a 30-minute or 1-hour call suits them, and when they're free in the next week or two (`booking.md`).
 - If it helps the call, one question to prep it.
-- 60 to 120 words, plain text, their first name, the Voice in the profile. No prices unless listed as public. No promises on dates or results.
+- 60 to 120 words, plain text, their first name, the Voice in the profile. No prices unless listed as public; asked about price: with `other_replies: send`, answer as `price_answer` in the profile says, then ask for their time; otherwise draft it. No promises on dates or results.
 
 `reply_mode: send`: send it. `reply_mode: draft`: save it as a draft and put it at the top of the report.
-Where drafts go: a Gmail draft in the lead's mailbox (its connector) if connected, else `leads/drafts/YYYY-MM-DD-<name>.md`.
+Where drafts go: a Gmail draft in the lead's mailbox (its connector) if connected, else `data/leads/drafts/YYYY-MM-DD-<name>.md`.
 - Drafted, not sent yet: leave `status: interested`, add "reply drafted <date>" to `notes`.
 - Sent (by you, or by the user: check that mailbox's Sent mail, or the user says so): `status` = `time_asked`, `step` = `1`, `last_contacted` = the send date.
 

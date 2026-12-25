@@ -51,7 +51,7 @@ After editing, re-render the image: `npx -p @mermaid-js/mermaid-cli mmdc -i map.
 
 </details>
 
-Runs on its own as four scheduled tasks, and setup always asks a new user to create them: find leads daily (100 a day by default), follow-ups daily, one email task every hour (check, sort, act: reply, nudge and book, then report, with the everyday inbox in the same run), first emails daily on the warm-up ramp.
+Runs on its own as four scheduled tasks in total (five before, when the inbox had its own), and setup always asks a new user to create them: find leads daily (100 a day by default), follow-ups daily, one email task every hour (check, sort, act: reply, nudge and book, then report, with the everyday inbox in the same run), first emails daily on the warm-up ramp.
 
 ### email-skill-pack, inbound leads: from inbound lead to booked call or sale
 
@@ -137,7 +137,7 @@ template/
 ## Rules
 
 - This repo is public. No client names, client data, leads, pricing, accounts or credentials. Those stay in private repos.
-- Web: skills search and open web pages with [Obscura](https://github.com/h4ckf0r0day/obscura) (default build, never stealth). Built-in web tools are fallbacks only. LinkedIn job search (public, logged out, capped) is the first hiring-signal source.
+- Web: skills use whichever web tool fits. Blocked, a captcha or thin results: switch to [Obscura](https://github.com/h4ckf0r0day/obscura) (default build, never stealth). LinkedIn job search (public, logged out, capped) is the first hiring-signal source.
 - Skills are generic know-how: steps, checklists, prompts, scripts. Business-specific settings go in the project that uses the skill.
 - Skills copied from other repos keep their license and a `SOURCE.md` with the link and date.
 

@@ -34,6 +34,6 @@ python .claude/skills/email-skill-pack/outreach/scripts/check_domain.py <domain>
 - No script access? Check the same four records with a public tool such as MXToolbox and read the results to the user.
 
 ## Then
-- Connect the mailbox as a connector, fill `from_account`, `gmail_connector` and `domain` in `leads/sending.md`.
+- Connect the mailbox as a connector, fill `from_account`, `gmail_connector` and `domain` in `data/leads/sending.md`.
 - `warmup_start` = the first send day. Same ramp as any new mailbox.
 - More volume later: add more mailboxes on the same domain, each with its own ramp, rather than pushing one past 10 a day.

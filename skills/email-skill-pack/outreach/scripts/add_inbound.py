@@ -1,4 +1,4 @@
-"""Add leads who emailed first to the shared leads table (leads/leads.csv).
+"""Add leads who emailed first to the shared leads table (data/leads/leads.csv).
 
 Usage (from the project root):
     python .claude/skills/email-skill-pack/outreach/scripts/add_inbound.py inquiries.json
@@ -36,7 +36,7 @@ def domain_of(url: str) -> str:
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument("input")
-    parser.add_argument("--csv", default="leads/leads.csv", help="the shared leads table")
+    parser.add_argument("--csv", default="data/leads/leads.csv", help="the shared leads table")
     args = parser.parse_args()
 
     csv_path = Path(args.csv)

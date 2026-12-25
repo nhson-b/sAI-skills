@@ -12,7 +12,7 @@ The owner stops doing email. It runs on autopilot from the first day, sounds lik
 | Part | Does | Start at | On when this exists |
 |---|---|---|---|
 | Inbox | answers, forwards, books and files all everyday email | this file | `data/email/profile.md` |
-| Outreach | finds leads, cold emails, follow-ups, interested leads to a booked call | `outreach/GUIDE.md` | `leads/sending.md` |
+| Outreach | finds leads, cold emails, follow-ups, interested leads to a booked call | `outreach/GUIDE.md` | `data/leads/sending.md` |
 | Inbound leads | leads from Gmail, forms and WhatsApp to a booked call or a sale | `inbound/GUIDE.md` | `inbound/switch.md` |
 
 - Each part works alone, with its own setup, switch and schedule. Use only what the owner wants.

@@ -16,9 +16,10 @@ Set `status` = `time_asked`.
 ## 2. Book when they answer
 When the lead gives a time (or a few):
 1. Take the first time they gave, at the length they chose (no choice: `call_length` from the profile).
-2. Read the profile's calendar for that slot (needs the Google Calendar connector).
+2. The profile has `free_hours`: the whole call must fit inside them, else follow what it says there.
+   Then read the profile's calendar for that slot (needs the Google Calendar connector).
    - Nothing booked there: book it.
-   - Something already there: don't book. Put it at the top of the report for the user ("Priya asked for Tue 10:00; your calendar has X then: book anyway, or ask for another time?") and draft a reply asking for another time.
+   - Something already there: try the next time they gave. None free: don't book. Reply asking for another time (per `reply_mode`), without saying what's in the calendar, and note it in the report.
    - A vague answer ("next week sometime"): reply asking for one or two specific times.
 3. Create the event in the profile's calendar:
    - Title: `<business> x <company>: intro call`
@@ -28,7 +29,7 @@ When the lead gives a time (or a few):
    - Description: one-line summary of what they want, and the prep notes below.
    - Send invitations to guests.
 4. Reply in the thread: confirm the time in their time zone and say an invite is on its way.
-5. Update the lead's row in `leads/leads.csv`: `status` = `call_booked`, `call_date` = the start (ISO), `event_id` = the event's id, `last_contacted` = today. Add what they wrote about times to `notes`.
+5. Update the lead's row in `data/leads/leads.csv`: `status` = `call_booked`, `call_date` = the start (ISO), `event_id` = the event's id, `last_contacted` = today. Add what they wrote about times to `notes`.
 
 `reply_mode: draft`: don't create the event yet. Put "ready to book" at the top of the report with the slot, the guest and the draft confirmation. Book it when the user says go.
 No calendar connector: draft the confirmation, list the slot in the report, and ask the user to add it to their calendar or connect Google Calendar.

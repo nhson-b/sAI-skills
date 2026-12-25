@@ -15,7 +15,7 @@ Left to right. Skip a stage the business doesn't have; never invent one.
 
 Name each stage the way the business would. Merge small steps.
 
-## Questions (a few at a time)
+## Questions (what the audit needs to know)
 - Where do new customers come from today? Who does it, with what tool?
 - What happens when someone says yes? And after that?
 - Who sets the price, and when? How do they pay?
@@ -23,7 +23,7 @@ Name each stage the way the business would. Merge small steps.
 - What runs without you? What breaks when you're away?
 - What's the goal this quarter?
 
-Ask only what the files don't answer. Take the owner's words over a file when they disagree, and update the file if it's the business's own context.
+Answer them from the files first. What's left goes in the report as one list, after the map is built. Take the owner's words over a file when they disagree, and update the file if it's the business's own context.
 
 ## Classes
 | Class | Means | Test |
@@ -33,7 +33,7 @@ Ask only what the files don't answer. Take the owner's words over a file when th
 | `pain` | a bottleneck | it costs hours, money or deals, or caps the goal |
 | `gap` | not defined or not set up yet | nobody owns it, or it's planned but not built |
 
-- A human step done on purpose (a sales call, pricing on value) is `owner`, not `pain`. Ask before calling the owner's own choice a bottleneck.
+- A human step done on purpose (a sales call, pricing on value) is `owner`, not `pain`. Looks like the owner's own choice: class it `owner`, and raise it in the report if it costs them.
 - An AI step that waits on a missing setting (no payment details, no connector) stays `ai`; list what it waits on in the report.
 - Label the person in the box's small line: the owner's name inside the business, "Human" on anything client-facing.
 

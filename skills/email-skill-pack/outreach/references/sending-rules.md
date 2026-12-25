@@ -1,6 +1,6 @@
 # Sending rules
 
-Every stage that sends follows these. `leads/sending.md` holds the settings.
+Every stage that sends follows these. `data/leads/sending.md` holds the settings.
 
 ## The switch
 Send only if `status: on` and these are filled: `from_account`, `gmail_connector`, `sender_name`, `send_countries`, `opt_out_line`, `warmup_start`. `postal_address` may be empty (see Countries).
@@ -16,6 +16,7 @@ The ramp caps first emails: the new companies emailed per day. Follow-ups are ou
 | 2 | 14 to 20 | 5 |
 | 3 | 21 and later | 10 |
 
+- The owner chose other dates: a `ramp` line in `data/leads/sending.md` (`YYYY-MM-DD=cap, ...`) replaces this table for that mailbox. Only the owner's clear yes changes it.
 - Count today's first emails: outbound leads with `step` = `1` and `last_contacted` = today. Follow-ups and replies to interested leads (`interested-leads.md`) don't count.
 - `scripts/plan_today.py` does this count and picks the new leads for the free slots. Trust its numbers over a count by hand.
 - Follow-ups never use a slot. With `max_step: 2` a mailbox sends about twice the ramp in total (4, then 10, then 20 a day), so watch bounces and Gmail warnings when a step starts.
@@ -32,7 +33,7 @@ The ramp caps first emails: the new companies emailed per day. Follow-ups are ou
 
 ## Never send to
 - A lead whose `country` isn't in `send_countries`.
-- Status `hold`, `replied`, `interested`, `time_asked`, `call_booked`, `do_not_contact`, `not_a_fit`, `lost`, `spam` or `won`. (`interested` onwards are handled by `interested-leads.md`.)
+- Status `hold`, `replied`, `interested`, `time_asked`, `call_booked`, `do_not_contact`, `not_a_fit`, `lost`, `spam` or `won`. (`interested` onwards are handled by `interested-leads.md`. This is about cold emails: answering a message they sent us follows `follow-ups.md`.)
 - Countries that need prior consent for B2B email (for example Germany, Italy).
 - UK sole traders and partnerships (they count as individuals).
 

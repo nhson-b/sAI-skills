@@ -17,7 +17,7 @@ import sys
 from datetime import date
 from pathlib import Path
 
-DEFAULT_DIR = Path("leads")
+DEFAULT_DIR = Path("data/leads")
 
 # step already sent -> days to wait before the next step
 GAP_AFTER_STEP = {1: 3, 2: 4, 3: 7, 4: 7}
