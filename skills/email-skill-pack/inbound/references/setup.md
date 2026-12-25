@@ -61,17 +61,17 @@ Recommend `reply_mode: draft` for the first week or two: the owner sees every re
 Then a dry run: set `status: off`, run the full run (`run.md`) on the last 3 days of leads. Everything is drafted, nothing sent. Show the owner the drafts. Fix the profile where a draft is wrong. Then set `status: on`.
 The dry run catches the last 3 days' leads into the table. Old ones the owner already handled: mark `skip` before going live, so autopilot doesn't reply to them twice.
 
-## 10. Scheduled task (always ask)
-Ask: "Do you want this to run on its own, every hour in business hours?" Explain: speed is the point. A lead answered in an hour is far more likely to book than one answered tomorrow.
+## 10. Scheduled task (automatic)
+Setup creates it itself, once the dry run in step 9 looks right to the owner. Say so at the start of the questions; "no schedule" skips it. Speed is the point. A lead answered in an hour is far more likely to book than one answered tomorrow.
 
 | Task | When | What |
 |---|---|---|
 | Inbound run | hourly, business hours, at a minute off the hour (e.g. :07). Plus one run at the start of the day to catch the night. | the full run (`run.md`) |
 
 - One task only, so runs never overlap (they all write the table). Hourly is usually the shortest interval a scheduler allows.
-- Weekends: ask. Leads come in on weekends too; replying then is an edge.
+- Weekends: ask in step 2, with the business hours. Leads come in on weekends too; replying then is an edge.
 
-If yes:
+Create it:
 1. The project must be a private git repo with this skill committed at `.claude/skills/email-skill-pack/`. Each run clones it, works, commits `inbound/` and pushes. Check first.
 2. Create the task with the scheduling tool this environment offers (a scheduled-task or trigger tool, or the `/schedule` command), using the prompt in `scheduling.md`, filled in. Only a tool whose tasks survive the session counts.
 3. Connectors for the task: the business Gmail and Google Calendar, plus Google Drive for a Google Forms sheet. Credentials for Twilio and the form tool must be on the task's cloud environment as network secrets.
@@ -79,7 +79,7 @@ If yes:
 5. No suitable scheduling tool: give the filled prompt and times to paste into their scheduler, and save them to `inbound/schedule-prompt.md`.
 6. Write the schedule into `inbound/switch.md` under "Schedule".
 
-If no: write "Schedule: run by hand". They can say "schedule inbound leads management" later.
+They said no: write "Schedule: run by hand". They can say "schedule inbound leads management" later.
 
 ## 11. Wrap up
 Show the filled files for a quick check. List what's still missing (connectors, the WhatsApp approval, packages without links) and when the first live run is.

@@ -8,7 +8,7 @@ One task per owner for everything that comes in: replies from leads and everyday
 - Inbound part on: it keeps its own task at :07 (`inbound/references/scheduling.md`).
 - An older setup has a separate `leads check`: update `<Name> email` to this prompt first, then switch the leads check off.
 
-Fill in the `<...>` parts. No Slack: replace step 4's first line with "Report in the run's own summary", and keep the rest. Slack goes to a private message to the owner or a private channel they picked, never a shared one.
+Fill in the `<...>` parts. No Slack: replace step 4's first line with "Report in the run's own summary", and keep the rest. They want a report after every run: replace step 4's "Only when..." sentence with "After every run, this wins over INBOX/run.md section 6. Nothing new: one line saying so." Slack goes to a private message to the owner or a private channel they picked, never a shared one.
 
 ## <Name> email (every hour at :01)
 ```

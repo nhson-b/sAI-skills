@@ -15,6 +15,7 @@ The owner stops doing email. It runs on autopilot from the first day, sounds lik
 | Outreach | finds leads, cold emails, follow-ups, interested leads to a booked call | `outreach/GUIDE.md` | `data/leads/sending.md` |
 | Inbound leads | leads from Gmail, forms and WhatsApp to a booked call or a sale | `inbound/GUIDE.md` | `inbound/switch.md` |
 
+- Nothing set up yet, or they pasted the link to this skill ("set this up"): follow `README.md`, "Setup steps for Claude".
 - Each part works alone, with its own setup, switch and schedule. Use only what the owner wants.
 - About finding leads, cold email, follow-ups, a sending domain: open `outreach/GUIDE.md` and follow it.
 - About people who contact the business to buy, forms, WhatsApp, payment links: inbound is on, or they ask for it: `inbound/GUIDE.md`. Only outreach is on: `outreach/GUIDE.md`, stage 4.

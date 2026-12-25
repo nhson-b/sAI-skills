@@ -48,8 +48,8 @@ Starting copies are in `assets/`. Scripts:
 - `check_domain.py`: check a sending domain.
 
 ## What to do
-1. If `data/leads/profile.md` or `data/leads/sending.md` is missing, or still has `{{` placeholders: run setup first (`references/setup.md`). Setup always ends with the scheduled-task question: create the 4 tasks or not (`references/setup.md` step 8).
-   - `sending.md` filled in, but its "Schedule" is empty or still a placeholder: setup was cut short. Do what was asked first, then ask the scheduled-task question at the end.
+1. If `data/leads/profile.md` or `data/leads/sending.md` is missing, or still has `{{` placeholders: run setup first (`references/setup.md`). Setup always ends by creating the 4 scheduled tasks, unless they said no (`references/setup.md` step 8).
+   - `sending.md` filled in, but its "Schedule" is empty or still a placeholder: setup was cut short. Do what was asked first, then say you're finishing the setup and create the tasks.
 2. Otherwise match the request:
    - "find leads", "fill the pipeline" → stage 1.
    - "write emails", "draft outreach" → stage 2.

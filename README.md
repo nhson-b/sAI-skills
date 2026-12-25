@@ -3,7 +3,19 @@
 The skills sAI builds to remove bottlenecks in digital service businesses with AI.
 One folder per skill. Every skill works with Claude (Claude Code, Claude apps, the Agent SDK).
 
-Built by sAI. Portfolio: https://sai-portfolio-swart.vercel.app
+Built by sAI. Portfolio: https://saihq.vercel.app
+
+## Set up a skill
+
+Open your project in Claude Code and paste the skill's link:
+
+```
+Set this up: https://github.com/nhson-b/sAI-skills/tree/main/skills/email-skill-pack
+```
+
+Claude installs it, asks what it needs to know, and creates the scheduled tasks itself. What to have ready, and every step: [email-skill-pack README](skills/email-skill-pack/README.md).
+
+**For Claude:** given a link to this repo and asked to set it up, use the skill they name. None named: `email-skill-pack`. Follow "Setup steps for Claude" in its `README.md`. A skill without a README: copy its folder to the project's `.claude/skills/` and follow its `SKILL.md`.
 
 ## What's inside
 
@@ -51,7 +63,7 @@ After editing, re-render the image: `npx -p @mermaid-js/mermaid-cli mmdc -i map.
 
 </details>
 
-Runs on its own as four scheduled tasks in total (five before, when the inbox had its own), and setup always asks a new user to create them: find leads daily (100 a day by default), follow-ups daily, one email task every hour (check, sort, act: reply, nudge and book, then report, with the everyday inbox in the same run), first emails daily on the warm-up ramp.
+Runs on its own as four scheduled tasks in total (five before, when the inbox had its own), which setup creates itself: find leads daily (100 a day by default), follow-ups daily, one email task every hour (check, sort, act: reply, nudge and book, then report, with the everyday inbox in the same run), first emails daily on the warm-up ramp.
 
 ### email-skill-pack, inbound leads: from inbound lead to booked call or sale
 
@@ -105,7 +117,7 @@ After editing, re-render the image: `npx -p @mermaid-js/mermaid-cli mmdc -i map.
 
 Runs on its own as one scheduled task, hourly in business hours, one run at a time. Safety: kill switch (`status: off`), draft mode for the first weeks, a cap on sends per run, prices and links only from the Packages table.
 
-## Use a skill
+## Install by hand
 
 Copy the skill's folder into your project's `.claude/skills/` folder:
 
@@ -122,6 +134,7 @@ Claude picks it up in the next session. Ask for the task in your own words, or t
 skills/
   <skill-name>/
     SKILL.md        # what the skill does and the steps Claude follows
+    README.md       # optional: setup from a pasted link, for skills that need one
     references/     # optional: longer guides, checklists, examples
     scripts/        # optional: helper scripts the skill runs
 template/

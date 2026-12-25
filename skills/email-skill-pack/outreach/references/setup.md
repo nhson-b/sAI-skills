@@ -58,10 +58,10 @@ Explain: when a lead says yes, the reply goes out from the same mailbox and thre
 - Does anyone email you first (contact form, inbox)? Which inbox, is it connected, and which emails count as inquiries: write a Gmail search in `inbox_query` (for example `subject:"New enquiry from website"`). None: write "none".
 - Google Calendar: connect the connector for the calendar calls go in. Which calendar, default call length (30 minutes), video link (Google Meet).
 
-## 8. Scheduled tasks (required question)
-Every new user gets this question. Setup isn't finished until they have answered it, and a yes isn't done until all four tasks exist.
+## 8. Scheduled tasks (automatic)
+Setup creates these itself. Say at the start of the questions that the answers are the OK for it, and that "no schedule" skips it. Setup isn't done until all four exist, or they said no.
 
-Ask: "Shall I create the 4 scheduled tasks that run this for you?" Show this table with the times in their own zone, next to the prospects' zone:
+Show this table with the times in their own zone, next to the prospects' zone:
 
 | Task | When (prospects' time) | What |
 |---|---|---|
@@ -73,10 +73,10 @@ Ask: "Shall I create the 4 scheduled tasks that run this for you?" Show this tab
 - 4 is the total, everyday inbox included: the email task covers both. An older setup had 5 (a separate leads check and inbox task).
 - These are the recommended times. Prospects in several countries: use the zone most of them are in. The user can move any time.
 - Keep the three daily tasks about 3 hours apart, in this order. Finding can take over an hour, and all four write the same table.
-- All four or none by default: without the email task nobody answers a yes, and without lead finding the emails run dry. If they want fewer, say what stops working and create the ones they pick.
+- All four by default: without the email task nobody answers a yes, and without lead finding the emails run dry. If they want fewer, say what stops working and create the ones they pick.
 - Finding and sending are separate tasks: finding works to its daily target, first emails to the warm-up Ramp. Follow-ups have no daily cap.
 
-If yes:
+Create them:
 1. The project must be a private git repo on GitHub (it holds leads), with this skill committed at `.claude/skills/email-skill-pack/`. Each run clones it, works, then commits `data/leads/` and pushes. Check both first.
 2. An email task from the inbox part already exists: keep that one, check its prompt and connectors, and create the other three. Never two on one mailbox.
    Create the rest with the scheduling tool this environment offers (a scheduled-task or trigger tool, or the `/schedule` command), using the prompts in `scheduling.md`, filled in (the email task: `references/scheduling.md` in the skill's main folder). Each run is a fresh session on the repo's main branch. Only a tool whose tasks survive the session counts.
@@ -86,7 +86,7 @@ If yes:
 6. Save the exact prompts to `data/leads/scheduled-tasks.md` and the table to `data/leads/sending.md` under "Schedule". Update both whenever a task changes.
 7. Check: list the tasks and confirm there are four, each switched on, with the right time and connectors. Say which one runs next and when.
 
-If no: write "Schedule: run by hand (asked <date>)" under "Schedule". They can say "schedule lead generation" later.
+They said no: write "Schedule: run by hand (asked <date>)" under "Schedule". They can say "schedule lead generation" later.
 
 ## 9. Wrap up
 Show the filled files for a quick check. List what's still missing (connectors, empty fields: sending waits for them) and the next run time.

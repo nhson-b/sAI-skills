@@ -46,7 +46,7 @@ Starting copies are in `assets/`. Scripts (run from the project root):
 - `scripts/whatsapp.py`: read and send WhatsApp messages through Twilio.
 
 ## What to do
-1. If `inbound/profile.md` or `inbound/switch.md` is missing, or still has `{{` placeholders: run setup first (`references/setup.md`). Setup always ends with the scheduled-task question.
+1. If `inbound/profile.md` or `inbound/switch.md` is missing, or still has `{{` placeholders: run setup first (`references/setup.md`). Setup always ends by creating the scheduled task, unless they said no.
 2. Otherwise match the request:
    - "run it", "check new leads", "handle inbound" → the full run.
    - "reply to X", a pasted message from a lead → steps 3 and 4 for that lead.
