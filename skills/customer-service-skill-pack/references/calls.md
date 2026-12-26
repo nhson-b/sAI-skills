@@ -1,6 +1,6 @@
 # Calls
 
-Claude doesn't answer the phone. It does everything after.
+This is everything after a call, whether a person or a voice agent (`phone.md`) took it.
 
 Input: a recording, transcript or rough notes in `data/support/calls/`, or pasted. A recording it can't open: ask for the transcript.
 
