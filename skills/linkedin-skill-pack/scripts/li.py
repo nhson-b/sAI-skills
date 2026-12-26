@@ -195,9 +195,22 @@ def profiles(rows, today):
     return len(todo)
 
 
+def page_profile(obscura, company_url, name):
+    """The one /in/ link on a public company page that matches the name, else empty."""
+    try:
+        out = subprocess.run([obscura, "fetch", company_url, "--wait-until", "networkidle0",
+                              "--timeout", "40", "--dump", "links"], capture_output=True, timeout=90).stdout
+    except subprocess.TimeoutExpired:
+        return ""
+    hits = sorted({u for u in re.findall(r"https?://(?:[a-z]{2,3}\.)?linkedin\.com/in/[A-Za-z0-9_%\-]+",
+                                         out.decode("utf-8", "replace")) if same_person(u, name)})
+    return hits[0] if len(hits) == 1 else ""
+
+
 def company_pages(rows, folder, today, pause=5):
     """The founder's profile link from the company's public LinkedIn page, logged out, for the next sheet only."""
-    todo = [r for r in choose(rows, folder, today) if r["name"] and r["company_linkedin"] and not r["profile_url"]]
+    todo = [r for r in choose(rows, folder, today, need_profile=False)
+            if r["name"] and r["company_linkedin"] and not r["profile_url"]]
     if not todo:
         return 0
     from web_search import find_obscura
@@ -209,16 +222,8 @@ def company_pages(rows, folder, today, pause=5):
     for i, row in enumerate(todo):
         if i:
             time.sleep(pause)
-        try:
-            out = subprocess.run([obscura, "fetch", row["company_linkedin"], "--wait-until", "networkidle0",
-                                  "--timeout", "40", "--dump", "links"], capture_output=True, timeout=90).stdout
-        except subprocess.TimeoutExpired:
-            continue
-        hits = sorted({u for u in re.findall(r"https?://(?:[a-z]{2,3}\.)?linkedin\.com/in/[A-Za-z0-9_%\-]+",
-                                             out.decode("utf-8", "replace")) if same_person(u, row["name"])})
-        if len(hits) == 1:
-            row["profile_url"] = hits[0]
-            found += 1
+        row["profile_url"] = page_profile(obscura, row["company_linkedin"], row["name"])
+        found += bool(row["profile_url"])
     return found
 
 
@@ -295,7 +300,11 @@ def stale(row, today):
     return (today - seen).days > 30
 
 
-def choose(rows, folder, today):
+def flag(folder, name):
+    return words(folder, name)[:1] == ["yes"]
+
+
+def choose(rows, folder, today, need_profile=None):
     """Who the next sheet takes. Changes nothing, so the picks can be researched first."""
     fresh = [r for r in rows if r["status"] == "new"]
     fresh.sort(key=lambda r: r["date_found"], reverse=True)
@@ -305,7 +314,10 @@ def choose(rows, folder, today):
     fresh.sort(key=lambda r: not any(w in f"{r['role']} {r['signal']}".lower() for w in top))
     # Listed a week ago and never sent: back in the queue, after the new ones.
     waiting = [r for r in rows if r["status"] == "ready" and r["status_date"] <= (today - dt.timedelta(7)).isoformat()]
-    return [r for r in fresh + waiting if not stale(r, today)][:setting(folder, "list_per_day", 20)]
+    if need_profile is None:
+        need_profile = flag(folder, "require_profile")
+    return [r for r in fresh + waiting if not stale(r, today) and (r["profile_url"] or not need_profile)
+            ][:setting(folder, "list_per_day", 20)]
 
 
 def chunks(head, blocks, size=4500):

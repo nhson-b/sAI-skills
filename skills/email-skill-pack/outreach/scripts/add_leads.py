@@ -126,6 +126,10 @@ def main() -> int:
         print("No signal slugs in the Hot signals section of profile.md. Run setup first.", file=sys.stderr)
         return 1
 
+    # "- require_linkedin: yes" in profile.md: a lead needs the buyer's own LinkedIn profile.
+    profile = (out_dir / "profile.md").read_text(encoding="utf-8")
+    need_profile = bool(re.search(r"^- require_linkedin:\s*yes\b", profile, re.M | re.I))
+
     fields = upgrade_header(csv_path)
     seen = load_existing(csv_path)
     added, skipped, invalid = [], [], []
@@ -144,6 +148,9 @@ def main() -> int:
             continue
         if str(lead.get("confidence", "")).lower() not in CONFIDENCE:
             invalid.append((lead["company"], f"bad confidence {lead['confidence']!r}"))
+            continue
+        if need_profile and "linkedin.com/in/" not in str(lead.get("contact_linkedin", "")):
+            invalid.append((lead["company"], "no buyer's LinkedIn profile (contact_linkedin), require_linkedin is on"))
             continue
         if blocked(lead["contact_email"]):
             invalid.append((lead["company"], f"{lead['contact_email']} is not for outreach (privacy, legal, complaints, support, press)"))
