@@ -98,15 +98,12 @@ def due(rows, folder, today):
         out = [{**r, "link": link(r)} for r in rows if r["status"] == status and age(r) >= days]
         return out[:cap] if cap is not None else out
 
-    per_day = setting(folder, "connects_per_day", 10)
-    listed = sum(1 for r in rows if r["status"] == "ready")
-    # Profile known first, then newest. Never pile up more than three days of unsent requests.
+    # Each person is listed once (status ready). Email already sent first, then profile known.
     fresh = sorted((r for r in rows if r["status"] == "new" and r["name"]),
-                   key=lambda r: (not r["profile_url"], r["date_found"]))
-    room = max(0, min(per_day, per_day * 3 - listed))
+                   key=lambda r: ("emailed" not in r["notes"], not r["profile_url"], r["date_found"]))
+    today_list = fresh[:setting(folder, "connects_per_day", 10)]
     return {
-        "connect": [{**r, "link": link(r)} for r in fresh[:room]],
-        "waiting_to_connect": listed,
+        "connect": [{**r, "link": link(r)} for r in today_list],
         "dm1": pick("connected"),
         "followup1": pick("dm1", setting(folder, "followup1_days", 4)),
         "followup2": pick("fu1", setting(folder, "followup2_days", 7)),

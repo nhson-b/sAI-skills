@@ -12,7 +12,8 @@ LinkedIn emails the account owner about accepts and messages. That is the only w
    - Text not shown: say who wrote and ask the owner to paste it.
    - `replied` stops all follow-ups.
 5. Once a day (first run at or after 9:00 in the owner's time zone): the day's sheet from `li.py due`:
-   connect list, first DMs, follow-ups, and `close` rows set to `lost`.
+   connect list (then `li.py set "<company>" ready` for each, so nobody is listed twice), first DMs, follow-ups, and `close` rows set to `lost`.
+   - First DM written: the owner says `sent` (`dm1`). Until then it stays on the sheet. Same for follow-ups (`fu1`, `fu2`).
 6. Write drafts and the sheet to `data/linkedin/today.md`. Commit and push.
 7. Report where the profile says (Slack: the owner's private DM). What needs them first. Nothing new: one line.
    The daily sheet goes in full (names, links, messages) to that private DM only, never a shared channel.
