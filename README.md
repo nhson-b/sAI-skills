@@ -13,7 +13,7 @@ Open your project in Claude Code and paste the skill's link:
 Set this up: https://github.com/nhson-b/sAI-skills/tree/main/skills/email-skill-pack
 ```
 
-Two short messages from you. Claude installs it, works out the settings, and creates the scheduled tasks itself. For another skill, swap the name at the end of the link. What to have ready is in each skill's README: [email-skill-pack](skills/email-skill-pack/README.md), [business-audit](skills/business-audit/README.md).
+Two short messages from you. Claude installs it, works out the settings, and creates the scheduled tasks itself. For another skill, swap the name at the end of the link. What to have ready is in each skill's README: [email-skill-pack](skills/email-skill-pack/README.md), [business-audit](skills/business-audit/README.md), [linkedin-skill-pack](skills/linkedin-skill-pack/README.md).
 
 Want the whole system, with your business context and these skills built in? Use [aios-template](https://github.com/nhson-b/aios-template).
 
@@ -24,6 +24,7 @@ Want the whole system, with your business context and these skills built in? Use
 | Skill | What it does |
 |---|---|
 | [email-skill-pack](skills/email-skill-pack/) | All of a business's email on autopilot, in three parts you can use alone or together. **Inbox**: team, clients, suppliers, invoices and newsletters, answered in the owner's own style, cloned from every email they've sent. **Outreach**: finds leads with a buying signal, sends cold emails and follow-ups on a warm-up ramp, replies to every yes, books the call in Google Calendar. **Inbound leads**: from Gmail, website forms (Typeform, Tally, Google Forms) and WhatsApp (Twilio), answered within the hour, to a booked call or a payment-link sale. The inbox part is new: not yet tested on a live inbox. |
+| [linkedin-skill-pack](skills/linkedin-skill-pack/) | Clients through LinkedIn: finds companies with a signal and names the buyer, keeps a LinkedIn lead list, writes the daily connect list, first DMs and follow-ups, and watches LinkedIn's emails for accepts and messages. You press Connect and Send (LinkedIn bans automation). New: not yet run for a full week. |
 | [business-audit](skills/business-audit/) | Maps how a whole business runs, from getting customers to getting paid: every step marked as AI, human, bottleneck or not set up, the share of steps on AI, and a card per bottleneck with its fix. Any kind of business. |
 
 The full list lives in [`skills/README.md`](skills/README.md).

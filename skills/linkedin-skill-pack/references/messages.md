@@ -1,0 +1,34 @@
+# Connect, first DM, follow-ups, replies
+
+`python .claude/skills/linkedin-skill-pack/scripts/li.py due --date <today>` says what's due.
+
+## Connect
+- No note. It reads less like a pitch and free accounts have few notes.
+- After listing them: `li.py set "<company>" ready`. The owner says "sent": `invited`.
+
+## First DM (status `connected`)
+Under 60 words. Three short parts:
+1. The real reason: what you saw (the role they're hiring for), in your own words.
+2. One useful thing about one task from `role_tasks`: how you'd take it off that person's plate.
+3. A yes-or-no question offering the free first step.
+
+No link, no pitch of services, no "hope you're well", no compliments you can't back.
+
+Example shape:
+> Thanks for connecting, Sam. Saw you're hiring an ops person, and the weekly client report is in the ad. That part can usually run on its own. Want a one-page plan for it, free?
+
+## Follow-ups
+- Follow-up 1 (`followup1_days` after the DM): a new, concrete angle on a second task. Under 40 words.
+- Follow-up 2 (`followup2_days` later): short and easy to say no to. "Should I leave this with you?"
+- After that: `lost`. Never a third.
+- A company already emailed: don't send the same text twice; say you also wrote by email.
+
+## Replies
+- Yes: thank them, deliver what was offered, ask when they're free for a call. Status `replied`.
+- Question: answer from the profile and the lead's row only. Unknown: ask the owner.
+- Price: only what the profile allows.
+- "No" or "stop": one kind line, then `do_not_contact`.
+- A booked time: `booked`.
+
+## Format
+Each message in its own block, ready to copy, under the person's name linked to `link`.
