@@ -1,33 +1,41 @@
 #!/usr/bin/env python3
-"""The case log: one row per customer case.
+"""The case log: one row per customer case. One email thread or call = one case.
 
-  cases.py log --customer a@b.com --type known --summary "..." [--status open|waiting|solved|closed]
-               [--id N] [--owner Sam] [--due YYYY-MM-DD] [--card "..."] [--channel email]
-               [--auto] [--replied ISO] [--received ISO]
+  cases.py log --thread T --msg M --customer a@b.com --type known --summary "..."
+               [--status open|waiting|solved|closed] [--owner Sam] [--due YYYY-MM-DD]
+               [--card "..."] [--channel email] [--received ISO] [--replied ISO]
+               [--answered ISO] [--auto] [--id N]
+  cases.py seen MSG             exit 0 if that message was already handled, else 1
   cases.py find a@b.com
+  cases.py show N
   cases.py due [--date YYYY-MM-DD]
+  cases.py stale --days 7       waiting on the customer and quiet that long
   cases.py report [--days 7] [--date YYYY-MM-DD]
 
---id updates a case; without it a new one is added. File: data/support/cases.csv (--file).
+--replied is the first message back (an acknowledgement counts). --answered is the real answer.
+A known --thread or --id updates that case; otherwise a new one is added.
+Run it from the project root. File: data/support/cases.csv (--file).
 """
 import argparse
 import csv
 import datetime as dt
 import os
+import re
 import statistics
 import sys
 
 TYPES = ["known", "lookup", "change", "complaint", "sensitive", "unknown"]
 STATUS = ["open", "waiting", "solved", "closed"]
-FIELDS = ["id", "customer", "channel", "type", "summary", "status", "owner", "due",
-          "card", "auto", "received", "replied", "updated", "reopened"]
+FIELDS = ["id", "thread", "msgs", "customer", "channel", "type", "summary", "status", "owner",
+          "due", "card", "auto", "auto_count", "received", "replied", "answered", "updated", "reopened"]
+TEXT = ("thread", "customer", "channel", "summary", "owner", "card")
 
 
 def load(path):
     if not os.path.exists(path):
         return []
     with open(path, newline="", encoding="utf-8") as f:
-        return list(csv.DictReader(f))
+        return [{k: r.get(k) or "" for k in FIELDS} for r in csv.DictReader(f)]
 
 
 def save(path, rows):
@@ -47,19 +55,32 @@ def when(s):
     return t if t.tzinfo else t.replace(tzinfo=dt.timezone.utc)
 
 
+def clean(s):
+    """No card or bank numbers in the log, no spreadsheet formulas, one line."""
+    s = re.sub(r"\b(?:\d[ -]?){8,}\d\b", "[number removed]", " ".join(s.split()))
+    return "'" + s if s[:1] in "=+-@" else s
+
+
+def hours(rows, key):
+    w = [(when(r[key]) - when(r["received"])).total_seconds() / 3600 for r in rows if r[key]]
+    return f"{statistics.median(w):.1f} h" if w else "unknown"
+
+
 def main():
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     p.add_argument("--file", default="data/support/cases.csv")
     sub = p.add_subparsers(dest="cmd", required=True)
     lg = sub.add_parser("log")
-    lg.add_argument("--id")
-    for name in ("customer", "channel", "summary", "owner", "due", "card", "received", "replied"):
+    for name in ("id", "msg", "due", "received", "replied", "answered") + TEXT:
         lg.add_argument("--" + name)
     lg.add_argument("--type", choices=TYPES)
     lg.add_argument("--status", choices=STATUS)
-    lg.add_argument("--auto", action="store_true", help="answered with no person")
+    lg.add_argument("--auto", action="store_true", help="an answer sent with no person")
+    sub.add_parser("seen").add_argument("msg")
     sub.add_parser("find").add_argument("customer")
+    sub.add_parser("show").add_argument("id")
     sub.add_parser("due").add_argument("--date")
+    sub.add_parser("stale").add_argument("--days", type=int, default=7)
     rp = sub.add_parser("report")
     rp.add_argument("--days", type=int, default=7)
     rp.add_argument("--date")
@@ -67,54 +88,88 @@ def main():
     rows = load(a.file)
     now = dt.datetime.now(dt.timezone.utc).replace(microsecond=0)
 
+    def line(r):
+        return (f'{r["id"]} {r["status"]} {r["type"]} {r["owner"] or "no owner"} due {r["due"] or "-"} '
+                f'auto_replies {r["auto_count"] or 0}: {r["summary"]} ({r["customer"]})')
+
     if a.cmd == "log":
-        for v in (a.due,):
-            if v:
-                dt.date.fromisoformat(v)
-        for v in (a.received, a.replied):
-            when(v)
+        try:
+            if a.due:
+                dt.date.fromisoformat(a.due)
+            for v in (a.received, a.replied, a.answered):
+                when(v)
+        except ValueError as e:
+            sys.exit(f"bad date: {e}")
+        row = None
         if a.id:
             row = next((r for r in rows if r["id"] == a.id), None)
             if not row:
                 sys.exit(f"no case {a.id}")
-        else:
+        elif a.thread:
+            row = next((r for r in rows if r["thread"] == clean(a.thread)), None)
+        if not row:
             if not (a.customer and a.type and a.summary):
                 sys.exit("a new case needs --customer, --type and --summary")
             row = dict.fromkeys(FIELDS, "")
             row.update(id=str(max([int(r["id"]) for r in rows] or [0]) + 1), status="open",
-                       received=now.isoformat())
+                       received=a.received or now.isoformat())
             rows.append(row)
-        if a.status == "open" and row["status"] in ("solved", "closed"):
+        if a.status in ("open", "waiting") and row["status"] in ("solved", "closed"):
             row["reopened"] = "yes"
-        for name in ("customer", "channel", "type", "summary", "owner", "due", "card", "status", "received", "replied"):
+            row["due"] = ""
+        for name in TEXT:
+            if getattr(a, name):
+                row[name] = clean(getattr(a, name))
+        for name in ("type", "status", "due"):
             if getattr(a, name):
                 row[name] = getattr(a, name)
+        for name in ("replied", "answered"):
+            if getattr(a, name) and not row[name]:
+                row[name] = getattr(a, name)
+        if a.msg and a.msg not in row["msgs"].split():
+            row["msgs"] = (row["msgs"] + " " + a.msg).strip()
         if a.auto:
             row["auto"] = "yes"
+            row["auto_count"] = str(int(row["auto_count"] or 0) + 1)
+        if row["status"] == "open" and not row["due"]:
+            row["due"] = (now.date() + dt.timedelta(days=1)).isoformat()
         row["updated"] = now.isoformat()
         save(a.file, rows)
         print(row["id"])
+        if row["status"] == "open" and not row["owner"]:
+            print(f'warning: case {row["id"]} is open with no owner, add --owner', file=sys.stderr)
+    elif a.cmd == "seen":
+        sys.exit(0 if any(a.msg in r["msgs"].split() for r in rows) else 1)
     elif a.cmd == "find":
         for r in rows:
             if r["customer"].lower() == a.customer.lower():
-                print(f'{r["id"]} {r["status"]} {r["type"]}: {r["summary"]}')
+                print(line(r))
+    elif a.cmd == "show":
+        for r in rows:
+            if r["id"] == a.id:
+                print("\n".join(f"{k}: {v}" for k, v in r.items()))
     elif a.cmd == "due":
         today = a.date or now.date().isoformat()
         for r in rows:
             if r["status"] in ("open", "waiting") and r["due"] and r["due"] <= today:
-                print(f'{r["id"]} due {r["due"]} {r["owner"] or "no owner"}: {r["summary"]} ({r["customer"]})')
+                print(line(r))
+    elif a.cmd == "stale":
+        for r in rows:
+            if r["status"] == "waiting" and r["updated"] and now - when(r["updated"]) >= dt.timedelta(days=a.days):
+                print(line(r))
     else:
         end = (when(a.date) + dt.timedelta(days=1)) if a.date else now + dt.timedelta(seconds=1)
         start = end - dt.timedelta(days=a.days)
         got = [r for r in rows if r["received"] and start <= when(r["received"]) < end]
-        waits = [(when(r["replied"]) - when(r["received"])).total_seconds() / 3600 for r in got if r["replied"]]
         print(f"cases: {len(got)}")
         print(f"not replied: {sum(1 for r in got if not r['replied'])}")
-        print(f"median first reply: {statistics.median(waits):.1f} h" if waits else "median first reply: unknown")
+        print(f"median first reply (acknowledgements count): {hours(got, 'replied')}")
+        print(f"median real answer: {hours(got, 'answered')}")
+        print(f"no real answer yet: {sum(1 for r in got if not r['answered'] and r['status'] in ('open', 'waiting'))}")
         print(f"solved: {sum(1 for r in got if r['status'] in ('solved', 'closed'))}")
         print(f"answered with no person: {sum(1 for r in got if r['auto'] == 'yes' and r['reopened'] != 'yes')}")
         print(f"reopened: {sum(1 for r in got if r['reopened'] == 'yes')}")
-        print(f"no card: {sum(1 for r in got if not r['card'])}")
+        print(f"how-to with no card: {sum(1 for r in got if not r['card'] and r['type'] in ('known', 'unknown'))}")
         print("by type: " + ", ".join(f"{t} {n}" for t in TYPES if (n := sum(1 for r in got if r["type"] == t))))
 
 

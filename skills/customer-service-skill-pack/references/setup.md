@@ -29,6 +29,9 @@ Rounds of up to 5 questions, plain words, each with a suggested answer. Skip wha
 4. Do you book visits or appointments? From which calendar?
 5. Should AI answer the phone too? (`phone.md`)
 6. Which systems hold orders, accounts and customer history?
+7. What may I do without asking? Refunds up to how much, what to give for a complaint, which changes a customer can request (`autonomy.md`). Suggest a small refund limit and one remedy.
+8. Who is the backup when the first person doesn't answer?
+9. Where do payments and subscriptions live (Stripe, a billing system), and where are outages posted? Connect billing, or refunds and changes wait for a person.
 
 **Round 3, the answers**
 For each top question with no written answer: "When someone asks X, what do you say?" Write the card from their words.

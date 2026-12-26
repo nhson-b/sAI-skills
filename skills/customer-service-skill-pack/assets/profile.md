@@ -18,6 +18,7 @@ close_days: 7
 - complaints:
 - money decisions:
 - alerts_to: (Slack channel or email)
+- backup_owner:
 
 ## Rules
 - returns, refunds, cancellations:
@@ -25,8 +26,16 @@ close_days: 7
 - urgent means:
 - first reply target, urgent / normal:
 
+## Limits (references/autonomy.md)
+- refund_limit: 0
+- refunds_per_day: 3
+- remedies: none
+- self_changes: none
+
 ## Systems
 - orders, accounts, history:
+- billing and subscriptions:
+- status page or incident log:
 - calendar and bookable hours:
 - voice agent: (none / service, when it answers)
 
