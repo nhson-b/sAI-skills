@@ -60,7 +60,7 @@ Something isn't working and no card solves it:
 - Only facts from the card, the product guide or their record.
 - How-to: give the guide's steps with its exact button and menu names, a few at a time, and ask what they see. Not in the guide: don't guess the screen, hand over, and add it to the guide once answered.
 - `mode: send` (default): send as the table says, up to `send_cap` a run. A card marked `auto: no` (it failed the test) is a draft. `mode: draft`: draft everything.
-- Never send to an automatic address. "Stop emailing me": one short confirmation, add the address to `data/support/blocked.txt`, tell the owner.
+- Never send to an automatic address. "Stop emailing me": one short confirmation, add the address to `data/support/blocked.txt`, tell the owner. They write again with a question: no automatic reply; tell the owner once and `CASES skip` it.
 - They sent a card or bank number: don't repeat it. Ask them to use the billing page, and tell the owner to delete that message.
 - Never answer the same message twice: just before sending, open the thread again. Already answered (by a run that stopped before logging, or by a person): log it and skip.
 - No more than 3 automatic messages to one address in a day, across all threads (`CASES limits <address>`). Then a person.
