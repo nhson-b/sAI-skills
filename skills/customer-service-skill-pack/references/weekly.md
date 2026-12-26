@@ -5,6 +5,6 @@
 3. List the top 3 questions with no card, with a draft card for each.
 4. List the top 3 causes of contact, and who could fix each.
 5. List cards that drafts were edited on, and update them.
-6. Card types sent unchanged every time for 2 weeks: suggest `auto: yes`. The owner decides.
+6. A card marked `auto: no` whose drafts went out unchanged for 2 weeks: set `auto: yes`. A sent reply was wrong or reopened: set its card to `auto: no`. List both.
 
 One page. The numbers first.

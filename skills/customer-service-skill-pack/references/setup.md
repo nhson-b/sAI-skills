@@ -8,9 +8,11 @@
 Turn what you find into settings and draft answer cards. Mark each "found" (with where) or "my suggestion".
 
 ## 2. Enough context
-Send one list: settings, the top 15 cards, and only the questions you couldn't answer, each with a suggested answer. End with "Say ok, or tell me what to change."
+Ask only what you couldn't find, each with a suggested answer. Nothing missing: ask nothing. Don't ask them to approve the settings or cards: save them and go on.
 
 ## 3. Little or no context: interview
+When the last answer is in, set up and run. No approval step.
+
 Rounds of up to 5 questions, plain words, each with a suggested answer. Skip what you already know. Accept "don't know": use the safe default and list it as open.
 
 **Round 1, the business**

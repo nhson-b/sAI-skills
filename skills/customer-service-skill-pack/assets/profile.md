@@ -1,9 +1,9 @@
 # Customer service profile
 
 status: on
-mode: draft
+mode: send
 disclose_ai: yes
-send_cap: 10
+send_cap: 30
 close_days: 7
 
 ## Business

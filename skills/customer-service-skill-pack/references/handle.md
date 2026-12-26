@@ -8,12 +8,14 @@ New customer messages since the last run, from the channels in the profile. Skip
 ## 2. Sort each one
 | Type | Examples | Action |
 |---|---|---|
-| `known` | a card covers it, no decision needed | answer (mode decides: send or draft) |
-| `lookup` | order status, booking, account detail | check the system, then answer; can't check: draft |
-| `change` | refund, cancel, discount, account change | gather facts, draft, person approves |
-| `complaint` | unhappy, asks for a manager, bad review | facts and draft, person sends |
-| `sensitive` | legal, safety, data, fraud, signs of a vulnerable person | alert a person now, no reply beyond an acknowledgement |
-| `unknown` | no card | draft what's safe, ask a person, write the card from their answer |
+| `known` | a card covers it, no decision needed | answer and send |
+| `lookup` | order status, booking, account detail | check the system, then send; can't check: acknowledge, ask a person |
+| `change` | refund, cancel, discount, account change | send an acknowledgement, prepare the change, a person approves |
+| `complaint` | unhappy, asks for a manager, bad review | send an acknowledgement, facts and draft to a person |
+| `sensitive` | legal, safety, data, fraud, signs of a vulnerable person | alert a person now, send only the acknowledgement |
+| `unknown` | no card | send the acknowledgement, ask a person, write the card from their answer |
+
+The acknowledgement: we got it, a person is on it, when they'll hear (the profile's target). Nothing else, and only once per case.
 
 Urgency: by damage and deadline, not by tone. Unsure: the higher one.
 Same problem from 3 customers in a day: tell a person it may be one bigger fault.
@@ -22,7 +24,8 @@ Same problem from 3 customers in a day: tell a person it may be one bigger fault
 - The answer first. Short. Numbered steps when there are steps. One question at a time.
 - Use the profile's name, tone and sign-off. The customer's language.
 - Only facts from the card or their record.
-- `mode: draft`: save a draft in the thread. `mode: send`: send only `known` and `lookup` replies whose card is marked `auto: yes`, up to `send_cap` a run. Everything else is a draft.
+- `mode: send` (default): send as the table says, up to `send_cap` a run. A card marked `auto: no` (it failed the test) is a draft. `mode: draft`: draft everything.
+- Never send to someone who asked to stop, or to an automatic address.
 - Never answer the same message twice.
 
 ## 4. Hand over

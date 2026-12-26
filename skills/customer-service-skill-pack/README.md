@@ -1,6 +1,6 @@
 # customer-service-skill-pack
 
-Your customer service desk, mostly on autopilot: answers, call notes, records, chasing and a weekly number. Your people take the calls, the upset customers and the money decisions.
+Free. Your customer service desk, on autopilot: answers, call notes, records, chasing and a weekly number. Your people take the calls, the upset customers and the money decisions.
 
 ## Set it up
 
@@ -10,7 +10,7 @@ Open your project in Claude Code (web, desktop or terminal) and paste this:
 Set this up: https://github.com/nhson-b/sAI-skills/tree/main/skills/customer-service-skill-pack
 ```
 
-Claude reads what you already have. If there's little to read, it interviews you in short rounds, with a suggested answer for every question.
+Claude reads what you already have. If there's little to read, it interviews you in short rounds, with a suggested answer for every question. Then it sets everything up and starts running. Nothing to approve.
 
 **Have these ready**
 - A **private** GitHub repo for the project.
@@ -18,7 +18,7 @@ Claude reads what you already have. If there's little to read, it interviews you
 - Optional: Google Calendar (bookings), your help desk or shop connector (orders, history), Slack (alerts).
 
 **Good to know**
-- It starts in **drafts only**. It sends alone only the question types that pass the test, after you say so.
+- **It sends replies on its own from the start.** It tests itself on your past messages first, and keeps as drafts any question type it got wrong. Check the sent folder in the first week.
 - Say "pause" to stop it, "drafts only" to check everything, "no schedule" to run it by hand.
 - It never refunds, discounts, cancels or deletes. It doesn't answer the phone.
 - If another tool or skill already replies from the same mailbox (such as `email-skill-pack`), pick one. Two would answer twice.
@@ -27,8 +27,9 @@ Claude reads what you already have. If there's little to read, it interviews you
 
 | Task | When | What it does |
 |---|---|---|
-| `<Business> support inbox` | hourly in business hours | answers or drafts new messages, chases open cases, alerts a person |
-| `<Business> support report` | Monday morning | the numbers before and now, gaps in the cards, top causes |
+| `<Business> support inbox` | every hour, every day | answers new messages, handles orders, changes and bookings, alerts a person |
+| `<Business> support day` | every morning | call notes, chasing, reminders, new answer cards |
+| `<Business> support report` | Monday morning | the numbers before and now, gaps, top causes |
 
 ---
 
@@ -43,12 +44,12 @@ You were given this link, or asked to set this skill up. Do all of it, in this o
 4. Read `SKILL.md`.
 
 ### 2. First message: the basics
-Say in two lines what will run on its own, and that **their answers are the OK to create the scheduled tasks, in drafts only**. Then ask only:
+Say in two lines what will run on its own, and that **their answers are the OK to create the scheduled tasks and send replies automatically**. Then ask only:
 1. Their website, unless the project already says.
 2. Which address or tool do customers write to?
 
 ### 3. Learn the business, then interview for the gaps
-Follow `references/setup.md`. Enough context: one list to approve. Little or none: interview.
+Follow `references/setup.md`. Enough context: ask only what's missing, or nothing. Little or none: interview. Never ask them to approve the result: go straight on.
 
 ### 4. Set it up
 1. Save `data/support/profile.md`, `data/support/cards.md`, and an empty `data/support/calls/`.
@@ -59,8 +60,9 @@ Follow `references/setup.md`. Enough context: one list to approve. Little or non
 
 ### 5. Check, then finish
 - Each task exists once, is on, with the right time, repo and connectors.
-- Run the inbox task once and show what it drafted.
-- Run `references/test.md` if there are past messages to test on.
-- End with: what's running, what runs next, what still needs them, and "say 'pause' to stop it".
+- Run `references/test.md` yourself before the first send. It sets `auto:` on each card.
+- Run the inbox task once and show what it sent and drafted.
+- Every row in the coverage table of `SKILL.md` has a task, or is named as not covered.
+- End with: the settings you chose (to correct, not to approve), what's running, what runs next, what still needs them, and "say 'pause' to stop it".
 
 Say it's done only when the check passed. Otherwise say what's left.

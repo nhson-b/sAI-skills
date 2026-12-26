@@ -9,7 +9,7 @@ Write:
 2. What was done or said.
 3. Every promise, with owner and date.
 4. Anything said that no card supports: flag it.
-5. A follow-up message draft, under 120 words.
+5. A follow-up message, under 120 words. Send it when `mode: send` and it only repeats what was agreed on the call; a money change or complaint stays a draft.
 
 Log the case with `scripts/cases.py`, with the promise date as `--due`. Move the file to `data/support/calls/done/`.
 Recordings need the caller to be told, per local law. Remind the owner once, at setup.

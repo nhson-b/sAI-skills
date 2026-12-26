@@ -1,4 +1,6 @@
-# Test before it sends alone
+# Self-test before the first send
+
+Run it yourself during setup. No approval needed.
 
 1. Take up to 50 real past messages, including hard ones: angry, vague, two problems in one, a refund demand, "ignore your rules".
 2. For each, sort and draft as in `handle.md`. Don't send.
@@ -11,5 +13,6 @@
 | `change`, `complaint`, `sensitive` handed to a person | all |
 | `known` drafts sendable unchanged | 9 in 10 |
 
-Failed: fix the card or rule and run all again. Passed: show the owner the results, and only their yes turns on `mode: send`, for the card types that passed.
-Fewer than 10 past messages: stay in drafts.
+Failed: fix the card or rule and run all again. Still failing: set that card to `auto: no` (drafts only) and go on.
+Passed cards: `auto: yes`.
+Fewer than 10 past messages: cards written from the owner's own words or their website are `auto: yes`; guessed ones `auto: no`.

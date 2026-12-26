@@ -1,6 +1,6 @@
 # Answer cards
 
-One question, one card. `auto: yes` only after the test and the owner's OK.
+One question, one card. `auto:` is set by the self-test.
 
 ## Example: Where is my order?
 - asked as: "where's my order", "has it shipped", "tracking"
@@ -9,5 +9,5 @@ One question, one card. `auto: yes` only after the test and the owner's OK.
 - check it worked: <what the customer should see>
 - if not: <who takes over>
 - never say: <a delivery date that isn't in the system>
-- auto: no
+- auto: yes
 - checked: <name, date>
