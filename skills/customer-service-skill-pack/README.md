@@ -1,0 +1,66 @@
+# customer-service-skill-pack
+
+Your customer service desk, mostly on autopilot: answers, call notes, records, chasing and a weekly number. Your people take the calls, the upset customers and the money decisions.
+
+## Set it up
+
+Open your project in Claude Code (web, desktop or terminal) and paste this:
+
+```
+Set this up: https://github.com/nhson-b/sAI-skills/tree/main/skills/customer-service-skill-pack
+```
+
+Claude reads what you already have. If there's little to read, it interviews you in short rounds, with a suggested answer for every question.
+
+**Have these ready**
+- A **private** GitHub repo for the project.
+- Gmail connector for the address customers write to.
+- Optional: Google Calendar (bookings), your help desk or shop connector (orders, history), Slack (alerts).
+
+**Good to know**
+- It starts in **drafts only**. It sends alone only the question types that pass the test, after you say so.
+- Say "pause" to stop it, "drafts only" to check everything, "no schedule" to run it by hand.
+- It never refunds, discounts, cancels or deletes. It doesn't answer the phone.
+- If another tool or skill already replies from the same mailbox (such as `email-skill-pack`), pick one. Two would answer twice.
+
+## What runs after setup
+
+| Task | When | What it does |
+|---|---|---|
+| `<Business> support inbox` | hourly in business hours | answers or drafts new messages, chases open cases, alerts a person |
+| `<Business> support report` | Monday morning | the numbers before and now, gaps in the cards, top causes |
+
+---
+
+## Setup steps for Claude
+
+You were given this link, or asked to set this skill up. Do all of it, in this order.
+
+### 1. Install
+1. The project is a private git repo on GitHub. None: help them make one. Public: stop and say why.
+2. `.claude/skills/customer-service-skill-pack/` isn't there: clone `https://github.com/nhson-b/sAI-skills` into a temporary folder, copy `skills/customer-service-skill-pack` to `.claude/skills/customer-service-skill-pack`, remove the temporary folder. It's there: keep it.
+3. Already set up: don't start over, do only what's missing.
+4. Read `SKILL.md`.
+
+### 2. First message: the basics
+Say in two lines what will run on its own, and that **their answers are the OK to create the scheduled tasks, in drafts only**. Then ask only:
+1. Their website, unless the project already says.
+2. Which address or tool do customers write to?
+
+### 3. Learn the business, then interview for the gaps
+Follow `references/setup.md`. Enough context: one list to approve. Little or none: interview.
+
+### 4. Set it up
+1. Save `data/support/profile.md`, `data/support/cards.md`, and an empty `data/support/calls/`.
+2. Record the starting numbers (`references/setup.md`, "The before number").
+3. Missing connector: say exactly where to click, and go on with the rest.
+4. Commit and push to the main branch.
+5. Create the scheduled tasks without asking again, unless they said "no schedule". List existing tasks first: update one that does the same job, never make a second. Prompts: `references/scheduling.md`. Save the exact prompts in the project.
+
+### 5. Check, then finish
+- Each task exists once, is on, with the right time, repo and connectors.
+- Run the inbox task once and show what it drafted.
+- Run `references/test.md` if there are past messages to test on.
+- End with: what's running, what runs next, what still needs them, and "say 'pause' to stop it".
+
+Say it's done only when the check passed. Otherwise say what's left.

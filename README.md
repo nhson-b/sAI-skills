@@ -13,7 +13,7 @@ Open your project in Claude Code and paste the skill's link:
 Set this up: https://github.com/nhson-b/sAI-skills/tree/main/skills/email-skill-pack
 ```
 
-Two short messages from you. Claude installs it, works out the settings, and creates the scheduled tasks itself. For another skill, swap the name at the end of the link. What to have ready is in each skill's README: [email-skill-pack](skills/email-skill-pack/README.md), [business-audit](skills/business-audit/README.md), [linkedin-skill-pack](skills/linkedin-skill-pack/README.md).
+Two short messages from you (a few more when a skill has to interview you). Claude installs it, works out the settings, and creates the scheduled tasks itself. For another skill, swap the name at the end of the link. What to have ready is in each skill's README: [email-skill-pack](skills/email-skill-pack/README.md), [business-audit](skills/business-audit/README.md), [linkedin-skill-pack](skills/linkedin-skill-pack/README.md), [customer-service-skill-pack](skills/customer-service-skill-pack/README.md).
 
 Want the whole system, with your business context, email-skill-pack and business-audit built in? Use [aios-template](https://github.com/nhson-b/aios-template).
 
@@ -25,6 +25,7 @@ Want the whole system, with your business context, email-skill-pack and business
 |---|---|
 | [email-skill-pack](skills/email-skill-pack/) | All of a business's email on autopilot, in three parts you can use alone or together. **Inbox**: team, clients, suppliers, invoices and newsletters, answered in the owner's own style, cloned from every email they've sent. **Outreach**: finds leads with a buying signal, sends cold emails and follow-ups on a warm-up ramp, replies to every yes, books the call in Google Calendar. **Inbound leads**: from Gmail, website forms (Typeform, Tally, Google Forms) and WhatsApp (Twilio), answered within the hour, to a booked call or a payment-link sale. The inbox part is new: not yet tested on a live inbox. |
 | [linkedin-skill-pack](skills/linkedin-skill-pack/) | Clients through LinkedIn: finds companies with a signal and names the buyer, keeps a LinkedIn lead list, posts a daily numbered list (link, the job, a ready first DM) and who to follow up in Slack, writes and schedules your LinkedIn posts through Buffer, and watches LinkedIn's emails for accepts and messages. You press Connect and Send (LinkedIn bans automation). New: not yet run for a full week. |
+| [customer-service-skill-pack](skills/customer-service-skill-pack/) | The customer service job, ready to plug in: answers from your own answer cards, call notes, complaints and changes prepared for a person, chasing, a case log and a weekly before-and-now number. Interviews you if there's nothing to read. New: not yet tested on a live inbox. |
 | [business-audit](skills/business-audit/) | Maps how a whole business runs, from getting customers to getting paid: every step marked as AI, human, bottleneck or not set up, the share of steps on AI, and a card per bottleneck with its fix. Any kind of business. |
 
 The full list lives in [`skills/README.md`](skills/README.md).
@@ -158,7 +159,7 @@ template/
 Every skill sets itself up from a pasted link. `template/README.md` is the base.
 
 - **One line to start**: "Set this up: <link>". The skill's `README.md` holds the whole setup.
-- **Two messages from the owner, no more.** First: what they want, and their website. Second: they approve one list of settings that Claude worked out, and answer only what couldn't be found.
+- **Two messages from the owner, no more** (job skill packs may interview in short rounds when there's no context). First: what they want, and their website. Second: they approve one list of settings that Claude worked out, and answer only what couldn't be found.
 - **Look before asking.** Project files, website, connected tools. A suggested answer for every question, a sensible default for the rest.
 - **Scheduled tasks are created automatically.** Say up front that the answers are the OK for it. As few tasks as possible, never two for the same job.
 - **Nothing to edit by hand.** Settings live in the project, never in the skill.

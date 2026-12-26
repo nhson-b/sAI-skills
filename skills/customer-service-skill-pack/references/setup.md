@@ -1,0 +1,41 @@
+# Setup: learn first, then interview
+
+## 1. Read before asking
+- Project files (`CLAUDE.md`, `context/`, docs), the website (help, FAQ, pricing, returns, terms, contact).
+- The last 90 days of customer mail: the questions asked, how the team answers, tone, who handles what, what gets escalated.
+- Help desk, shop or calendar connectors, if connected.
+
+Turn what you find into settings and draft answer cards. Mark each "found" (with where) or "my suggestion".
+
+## 2. Enough context
+Send one list: settings, the top 15 cards, and only the questions you couldn't answer, each with a suggested answer. End with "Say ok, or tell me what to change."
+
+## 3. Little or no context: interview
+Rounds of up to 5 questions, plain words, each with a suggested answer. Skip what you already know. Accept "don't know": use the safe default and list it as open.
+
+**Round 1, the business**
+1. What do you sell, and to whom?
+2. Where do customers write or call? What hours do you work?
+3. What do they ask most? (Any 5.)
+4. Who handles what? Who gets the upset ones?
+5. What name and tone should replies use?
+
+**Round 2, the rules**
+1. Returns, refunds, cancellations: what's the policy, and who decides?
+2. What may never be promised?
+3. What's urgent here? How fast should urgent and normal get a reply?
+4. Do you book visits or appointments? From which calendar?
+5. Which systems hold orders, accounts and customer history?
+
+**Round 3, the answers**
+For each top question with no written answer: "When someone asks X, what do you say?" Write the card from their words.
+
+Stop when the top questions have cards. The rest get written as they arrive.
+
+## The before number
+Do this before anything is sent, from the last 30 days:
+- messages received, and how many never got a reply
+- median time to first reply (working it out from mail timestamps)
+- hours a week spent on replies and notes (ask; label it their estimate)
+
+Save under `## Before` in the profile with the date and where each came from. Unknown: write `unknown`, never guess.
