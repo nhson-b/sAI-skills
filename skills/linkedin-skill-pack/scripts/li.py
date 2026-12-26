@@ -3,7 +3,7 @@
 
   python li.py add leads.json          add new companies (keys: company, name, title, profile_url, ...)
   python li.py import other.csv        copy the companies from an email lead list (named or not)
-  python li.py profiles                look for profile and company-page links on each new lead's own website
+  python li.py profiles                profile links: new leads' websites, then the next sheet's company LinkedIn pages
   python li.py picks                who the next sheet takes, to research first (changes nothing)
   python li.py sheet --out DIR         today's numbered list (list_per_day), link + job + ready first DM
   python li.py followups --out DIR     who gets a DM or follow-up today, with the message
@@ -22,6 +22,7 @@ import json
 import re
 import subprocess
 import sys
+import time
 import urllib.parse
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
@@ -61,6 +62,16 @@ def setting(folder, name, default):
     return default
 
 
+def words(folder, name):
+    """A comma list setting, such as first_roles."""
+    p = folder / "profile.md"
+    if p.exists():
+        for line in p.read_text(encoding="utf-8").splitlines():
+            if line.startswith(f"- {name}:"):
+                return [w.strip().lower() for w in line.split(":", 1)[1].split("(")[0].split(",") if w.strip()]
+    return []
+
+
 def add(rows, new, today):
     seen = {key(r["company"]): r for r in rows}
     added = 0
@@ -73,10 +84,6 @@ def add(rows, new, today):
             old = seen[key(company)]
             for k in ("website", "name", "title", "role", "role_tasks", "company_linkedin"):
                 old[k] = old[k] or str(lead.get(k, "") or "").strip()
-            # A first task too long to quote in a DM counts as missing.
-            tasks = str(lead.get("role_tasks", "") or "").strip()
-            if tasks and len(old["role_tasks"].split(";")[0]) > 90:
-                old["role_tasks"] = tasks
             if not old["profile_url"] and "linkedin.com/in/" in str(lead.get("profile_url", "")):
                 old["profile_url"] = lead["profile_url"].strip()
             continue
@@ -187,6 +194,33 @@ def profiles(rows, today):
     return len(todo)
 
 
+def company_pages(rows, folder, today, pause=5):
+    """The founder's profile link from the company's public LinkedIn page, logged out, for the next sheet only."""
+    todo = [r for r in choose(rows, folder, today) if r["name"] and r["company_linkedin"] and not r["profile_url"]]
+    if not todo:
+        return 0
+    from web_search import find_obscura
+    obscura = find_obscura()
+    if not obscura:
+        print("No Obscura: company pages skipped.", file=sys.stderr)
+        return 0
+    found = 0
+    for i, row in enumerate(todo):
+        if i:
+            time.sleep(pause)
+        try:
+            out = subprocess.run([obscura, "fetch", row["company_linkedin"], "--wait-until", "networkidle0",
+                                  "--timeout", "40", "--dump", "links"], capture_output=True, timeout=90).stdout
+        except subprocess.TimeoutExpired:
+            continue
+        hits = sorted({u for u in re.findall(r"https?://(?:[a-z]{2,3}\.)?linkedin\.com/in/[A-Za-z0-9_%\-]+",
+                                             out.decode("utf-8", "replace")) if same_person(u, row["name"])})
+        if len(hits) == 1:
+            row["profile_url"] = hits[0]
+            found += 1
+    return found
+
+
 def mend(text):
     """UTF-8 once read as Windows text ("â€”") back to what it was."""
     try:
@@ -206,34 +240,33 @@ def role_of(row):
     return role if 0 < len(role) <= 60 else "digital"
 
 
-def task_of(row, i):
-    tasks = [t.strip().rstrip(".") for t in row["role_tasks"].split(";") if t.strip()]
-    task = mend(tasks[i]) if i < len(tasks) and len(tasks[i]) <= 90 else ""
-    # Mid-sentence now: lower the first letter, unless the word is a name or an acronym (CRM, HubSpot).
-    return task[0].lower() + task[1:] if task and task.split()[0][1:].islower() else task
-
-
 def first_name(row):
     return row["name"].split()[0] if row["name"] else ""
+
+
+def a_role(row):
+    """"a Customer Service Advisor", "an SEO Lead", "Full Stack Engineers", "for a digital role"."""
+    role = role_of(row)
+    if role == "digital":
+        return "for a digital role"
+    if re.search(r"[^s]s$", role):
+        return role
+    return f"{'an' if re.match(r'(?i)[aeio]|(SEO|HR|IT|ML)\b', role) else 'a'} {role}"
 
 
 def first_dm(row):
     hello = f"Thanks for connecting, {first_name(row)}." if row["name"] else "Thanks for connecting."
     also = " I also emailed about it." if "emailed" in row["notes"] else ""
-    opening = f"{hello} I saw the {role_of(row)} opening at {row['company']}.{also}"
-    task = task_of(row, 0)
-    middle = (f' The ad mentions "{task}". Part of work like that can often run on its own.' if task
-              else " Part of that job can often run on its own.")
-    return f"{opening}{middle} Want a one-page plan for it, free?"
+    return (f"{hello} Saw you're hiring {a_role(row)}.{also} Before that person starts, I can show you which parts of "
+            "the job could run automatically, so they spend their time on the rest. Want it on one page, free?")
 
 
 def followup(row, step):
     hello = f"Hi {first_name(row)}" if row["name"] else "Hi"
     if step == 2:
         return f"{hello}, should I leave this with you?"
-    task = task_of(row, 1)
-    idea = f'another one from the {role_of(row)} ad: "{task}".' if task else f"one more thought on the {role_of(row)} role."
-    return f"{hello}, {idea} That could be taken off the new hire's plate too. Worth a look?"
+    return (f"{hello}, on the {role_of(row)} role: the repeat work can often be set up before the new person starts. "
+            "Want to see which parts?")
 
 
 def person(row):
@@ -257,6 +290,9 @@ def choose(rows, folder, today):
     fresh = [r for r in rows if r["status"] == "new"]
     fresh.sort(key=lambda r: r["date_found"], reverse=True)
     fresh.sort(key=lambda r: (not r["profile_url"], not r["name"], not r["company_linkedin"], not r["role_tasks"]))
+    # The strongest signal goes first, whatever else is known about it.
+    top = words(folder, "first_roles")
+    fresh.sort(key=lambda r: not any(w in f"{r['role']} {r['signal']}".lower() for w in top))
     # Listed a week ago and never sent: back in the queue, after the new ones.
     waiting = [r for r in rows if r["status"] == "ready" and r["status_date"] <= (today - dt.timedelta(7)).isoformat()]
     return (fresh + waiting)[:setting(folder, "list_per_day", 20)]
@@ -358,7 +394,9 @@ def main():
         print(f"Added {n}, {len(rows)} on the list, {stopped} stopped by email.")
     elif a.cmd == "profiles":
         n = profiles(rows, today.isoformat())
+        found = company_pages(rows, folder, today)
         write(path, rows)
+        print(f"Profiles from company LinkedIn pages: {found}.")
         print(f"Checked {n} websites. New leads with a profile: {sum(r['status'] == 'new' and bool(r['profile_url']) for r in rows)}, "
               f"with a company page: {sum(r['status'] == 'new' and bool(r['company_linkedin']) for r in rows)}.")
     elif a.cmd == "picks":

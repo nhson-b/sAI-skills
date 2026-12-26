@@ -17,7 +17,7 @@ Not set up yet, or they pasted this skill's link ("set this up"): follow `README
 LinkedIn's User Agreement bans bots and automated messaging, and accounts get restricted for it. So:
 - Never log in to LinkedIn, never ask for the password or a cookie, never drive a logged-in browser.
 - Never send a connection request or a message through any tool. Prepare it; the owner sends it.
-- Finding uses only LinkedIn's public, logged-out job search, ordinary web search and each company's own website.
+- Finding uses only LinkedIn's public, logged-out job search, public company pages and each company's own website.
 
 ## The parts
 

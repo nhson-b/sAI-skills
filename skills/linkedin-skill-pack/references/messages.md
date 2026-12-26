@@ -8,21 +8,21 @@
 - The owner says `sent 1-20`: `li.py sent "1-20"`.
 - LinkedIn limits connection requests (about 100 a week on a normal account). A list longer than that is for choosing from: say so once.
 
-`li.py` writes the standard DMs and follow-ups from the job ad's tasks. Write by hand, under the same rules, for replies and anything it can't know.
+`li.py` writes the standard DMs and follow-ups from the role they're hiring for. Write by hand, under the same rules, for replies and anything it can't know.
 
 ## First DM (status `connected`)
 Under 60 words. Three short parts:
-1. The real reason: what you saw (the role they're hiring for), in your own words.
-2. One useful thing about one task from `role_tasks`: how you'd take it off that person's plate.
+1. The real reason: the role they're hiring for.
+2. What you'd do: show which parts of that job could run automatically, before the new person starts.
 3. A yes-or-no question offering the free first step.
 
-No link, no pitch of services, no "hope you're well", no compliments you can't back.
+Don't quote a line from the ad and claim it can run on its own. No link, no pitch of services, no "hope you're well", no compliments you can't back.
 
-Example shape:
-> Thanks for connecting, Sam. Saw you're hiring an ops person, and the weekly client report is in the ad. That part can usually run on its own. Want a one-page plan for it, free?
+Example:
+> Thanks for connecting, Sam. Saw you're hiring a Customer Service Advisor. Before that person starts, I can show you which parts of the job could run automatically, so they spend their time on the rest. Want it on one page, free?
 
 ## Follow-ups
-- Follow-up 1 (`followup1_days` after the DM): a new, concrete angle on a second task. Under 40 words.
+- Follow-up 1 (`followup1_days` after the DM): the same role, one new angle. Under 40 words.
 - Follow-up 2 (`followup2_days` later): short and easy to say no to. "Should I leave this with you?"
 - After that: `lost`. Never a third.
 - A company already emailed: don't send the same text twice; say you also wrote by email.

@@ -19,6 +19,7 @@ status: off
 
 ## Limits
 - leads_per_day: 20
+- first_roles: (roles listed first on the sheet, comma separated, such as customer service)
 - list_per_day: 20 (leads on the daily sheet)
 - list_channel: {{Slack channel id for the lists, or empty for the private DM}}
 - followup1_days: 4
