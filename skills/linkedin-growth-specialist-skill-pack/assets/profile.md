@@ -30,9 +30,10 @@ status: off
 - posts: off (auto: scheduled with no draft check; review: Buffer drafts; off)
 - buffer_organization: {{Buffer organization id, or empty: posts come to list_channel to paste}}
 - post_times: 16:30, 20:30 (owner's time zone; one time = one post a day)
-- post_kinds: problem, job (one per slot, in order; one slot: take turns)
-- posts_topics: {{the roles and problems the ideal client has}}
-- post_cta: {{the last line, such as "Send me your job ad and I'll send back one free page: you@example.com"}}
+- post_mix: top 50, middle 30, bottom 20 (percent of the week)
+- posts_job: {{the one job your posts are about now, such as customer support}}
+- posts_offer: {{what you really do for that job, in short lines; posts claim nothing else}}
+- post_cta: {{the last line of a bottom post, such as "If this gets 100 likes, I'll pin the link to the skill that runs this job."}}
 
 ## Voice
 - {{how they write, with one short example}}

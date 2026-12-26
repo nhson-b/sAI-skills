@@ -35,7 +35,7 @@ You answer in the same Slack channel: `sent 1-20`, `dm Name`, `fu Name`, `replie
 ---
 
 ## The posts
-Two kinds a day by default: a problem your client knows, with a fix they set up once, and "about to hire a <job>?" with the part to put on autopilot. Real client results come first when you have them. Every post must pass a five-question stranger test. Rules: [posts/GUIDE.md](posts/GUIDE.md).
+Two a day by default, about one job your buyers hire for: 50% to reach people who don't follow you, 30% to win the ones interested, 20% to sell to the ones ready. Real client results take a selling slot when you have them. Rules: [posts/GUIDE.md](posts/GUIDE.md).
 
 ---
 
@@ -59,7 +59,7 @@ Asked for "posts only" or "leads only": set the other part off (`leads_per_day: 
 Read the project, the website and the connected tools. Find which Gmail holds `from:linkedin.com` mail. Fill every setting in `assets/profile.md`, defaults where needed. Never invent a fact, result or price.
 
 ### 4. Second message: one page to approve
-All settings in one short list, marked "found" or "my suggestion". Ask only what you couldn't find, each with a suggested answer. Posts on: show one sample post of each kind and say they publish with no draft check (`posts: auto`) unless they pick `review`. End with: "Say ok, or tell me what to change."
+All settings in one short list, marked "found" or "my suggestion". Ask only what you couldn't find, each with a suggested answer. Posts on: show one sample post of each level and say they publish with no draft check (`posts: auto`) unless they pick `review`. End with: "Say ok, or tell me what to change."
 
 ### 5. Set it up
 1. No list channel yet and Slack is connected: create a private `#linkedin-leads` and use it (can't create: their DM).

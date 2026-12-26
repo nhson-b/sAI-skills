@@ -11,6 +11,7 @@ LinkedIn emails the account owner about accepts and messages. That is the only w
    - Text shown in the email: set `replied` and draft the answer.
    - Text not shown (common): say who wrote, or that someone did, give the thread link from the email, and ask the owner to paste it. Report each such email once.
    - `replied` stops all follow-ups.
+   - Likes and comments on the owner's posts (`from:notifications-noreply@linkedin.com newer_than:2d`): for each new named person, post one opener in `list_channel`, per `messages.md`, "Connect with people who engage". No name in the email: give the post link and ask who it was. Never log in to find out.
 5. The owner's replies: read `list_channel` since the time saved in `data/linkedin/channel_ts.txt` (no file: the last 24 hours). Only messages from the owner count. Then save the newest time there.
    - `sent 1-20` (also `sent 1-20,25`, `sent all`): `li.py sent "1-20"` for connect requests on the newest sheet (`--sheet <date>` for an older one).
    - `dm <name>` / `fu <name>` / `replied <name>` / `no <name>`: `li.py set "<name>" dm1` / `fu1` (or `fu2` after `fu1`) / `replied` / `do_not_contact`.

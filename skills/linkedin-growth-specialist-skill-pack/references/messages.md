@@ -36,3 +36,9 @@ Example:
 
 ## Format
 Each message in its own block, ready to copy, under the person's name linked to `link`.
+
+## Connect with people who engage
+Someone likes or comments on the owner's post:
+- A message with no pitch: thank them for the specific post, ask one question about them or their view. Under 40 words. No link, no offer.
+- Each person once. Stop at `do_not_contact`. The goal is TRUST: see where the conversation goes.
+
