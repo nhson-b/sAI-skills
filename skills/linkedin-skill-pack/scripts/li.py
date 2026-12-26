@@ -85,11 +85,35 @@ def add(rows, new, today):
     return added
 
 
+# Email statuses that keep a company off LinkedIn (closed, or already talking by email).
+STOP = ("lost", "do_not_contact", "not_a_fit", "interested", "time_asked", "replied", "call_booked", "hold", "spam", "nurture")
+
+
+def sync_email_list(rows, path, today):
+    """What happened by email after the import: opt-outs and replies stop LinkedIn too."""
+    with open(path, newline="", encoding="utf-8") as f:
+        emails = {key(r.get("company") or ""): r for r in csv.DictReader(f)}
+    stopped = 0
+    for row in rows:
+        r = emails.get(key(row["company"]))
+        if not r:
+            continue
+        status = r.get("status")
+        new = ("do_not_contact" if status in ("do_not_contact", "spam")
+               else "lost" if status in STOP and row["status"] not in ("replied", "booked") else "")
+        if new and row["status"] not in (new, "do_not_contact"):
+            row.update(status=new, status_date=today, notes=f"{row['notes']}; email: {status}".strip("; "))
+            stopped += 1
+        if r.get("last_contacted") and "emailed" not in row["notes"]:
+            row["notes"] = f"{row['notes']}; emailed".strip("; ")
+    return stopped
+
+
 def from_email_list(path):
     with open(path, newline="", encoding="utf-8") as f:
         for r in csv.DictReader(f):
             name = (r.get("contact_name") or "").split(";")[0].strip()
-            if r.get("status") in ("lost", "do_not_contact", "not_a_fit", "interested", "time_asked", "replied", "call_booked", "hold"):
+            if r.get("status") in STOP:
                 continue
             yield {**{k: r.get(k, "") for k in ("company", "website", "country", "signal", "signal_url", "role_tasks", "role")},
                    "name": name, "title": r.get("contact_title", ""), "profile_url": r.get("contact_linkedin", ""),
@@ -169,7 +193,11 @@ def mend(text):
 def role_of(row):
     role = mend(row["role"] or re.sub(r"^Hiring:?\s*", "", row["signal"]))
     role = re.sub(r"\s*\(.*?\)", "", role)
-    role = re.split(r"\s*(?:\||:|,| - | – | — )", role)[0].strip()
+    parts = re.split(r"\s*(?:\||:|,| - | – | — )", role)
+    # "ACME - Senior Designer" at Acme Ltd: the first part is the company, not the job.
+    if len(parts) > 1 and plain(parts[0]) and plain(parts[0]) in [plain(w) for w in row["company"].split()]:
+        parts = parts[1:]
+    role = parts[0].strip()
     return role if 0 < len(role) <= 60 else "digital"
 
 
@@ -268,6 +296,8 @@ def followup_messages(rows, folder, today):
 
 
 def numbers(text):
+    if text.strip().lower() == "all":
+        return set(range(1, 1000))
     out = set()
     for part in text.replace(" ", "").split(","):
         a, _, b = part.partition("-")
@@ -313,8 +343,9 @@ def main():
         new = (json.loads(Path(a.args[0]).read_text(encoding="utf-8")) if a.cmd == "add"
                else from_email_list(a.args[0]))
         n = add(rows, new, today.isoformat())
+        stopped = sync_email_list(rows, a.args[0], today.isoformat()) if a.cmd == "import" else 0
         write(path, rows)
-        print(f"Added {n}, {len(rows)} on the list.")
+        print(f"Added {n}, {len(rows)} on the list, {stopped} stopped by email.")
     elif a.cmd == "profiles":
         n = profiles(rows, today.isoformat())
         write(path, rows)
@@ -354,6 +385,11 @@ def main():
             sys.exit(f"Status must be one of: {', '.join(STATUSES)}")
         hits = ([r for r in rows if key(r["company"]) == key(company)]
                 or [r for r in rows if r["name"] and key(r["name"]) == key(company)])
+        if not hits:
+            # "dm Sam": a first name, among the people already listed or in touch.
+            hits = [r for r in rows if r["name"] and r["status"] != "new" and key(first_name(r)) == key(company)]
+            if len(hits) > 1:
+                sys.exit("Which one? " + "; ".join(f"{r['name']} ({r['company']})" for r in hits))
         if not hits:
             sys.exit(f"Not on the list: {company}")
         for r in hits:
