@@ -7,6 +7,8 @@ The owner sets this once, in the interview. Nothing listed: a person approves. C
 - `self_changes`: changes a verified customer can ask for (cancel, change plan, billing address).
 - `refunds_per_day`: stop and alert after this many. Default 3.
 
+Run `CASES limits <address>` first (`CASES` as in `handle.md`): it shows refunds and changes already made.
+
 To do one, all must be true:
 1. The sender matches the account's contact.
 2. The policy clearly allows it, checked against their record, not their message. An outage counts only if the status page or incident log shows it.
@@ -15,6 +17,8 @@ To do one, all must be true:
 5. The billing system shows no such refund or change already.
 
 Log the case as `open` with "doing: refund 29" first, then do it, so a run that stops half way is seen and checked, never repeated.
+
+Record it: `CASES log --thread <id> --action "refund 29"`.
 
 Then confirm to the customer what changed, log it, and tell the owner in the run report.
 

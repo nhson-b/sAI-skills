@@ -33,6 +33,7 @@ Runs as three tasks (`references/scheduling.md`): inbox hourly (messages, orders
 - `data/support/guide/`: the owner's guide to their product. Cards, this guide and the customer's record are the only sources for answers.
 - `data/support/cases.csv`: the case log, written by `scripts/cases.py`.
 - `data/support/blocked.txt`: addresses that asked to stop.
+- `data/support/skipped.tsv`: mail handled with no case.
 - `data/support/calls/`: drop call recordings, transcripts or notes here.
 
 ## Asks

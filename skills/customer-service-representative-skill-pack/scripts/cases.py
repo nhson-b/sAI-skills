@@ -6,11 +6,16 @@
                [--card "..."] [--channel email] [--received ISO] [--replied ISO]
                [--answered ISO] [--auto] [--id N]
   cases.py seen MSG             exit 0 if that message was already handled, else 1
+  cases.py skip MSG --why "..." handled with no case (spam, phishing, legal): never picked up again
   cases.py find a@b.com
   cases.py show N
   cases.py due [--date YYYY-MM-DD]
   cases.py stale --days 7       waiting on the customer and quiet that long
   cases.py report [--days 7] [--date YYYY-MM-DD]
+  cases.py open                 every open and waiting case, with its thread
+  cases.py limits a@b.com       automatic messages today, refunds and changes in 30 days, refunds today
+
+--sent records one message sent with no person. --action "refund 29" records money or a change made.
 
 --replied is the first message back (an acknowledgement counts). --answered is the real answer.
 A known --thread or --id updates that case; otherwise a new one is added.
@@ -30,7 +35,8 @@ import time
 TYPES = ["known", "lookup", "change", "complaint", "sensitive", "unknown"]
 STATUS = ["open", "waiting", "solved", "closed"]
 FIELDS = ["id", "thread", "msgs", "customer", "channel", "type", "summary", "status", "owner",
-          "due", "card", "auto", "auto_count", "received", "replied", "answered", "updated", "reopened"]
+          "due", "card", "auto", "auto_count", "received", "replied", "answered", "updated", "reopened",
+          "sends", "actions"]
 TEXT = ("thread", "customer", "channel", "summary", "owner", "card")
 
 
@@ -76,6 +82,10 @@ def locked(path):
             os.remove(lock)
 
 
+def skipped(path):
+    return os.path.join(os.path.dirname(path) or ".", "skipped.tsv")
+
+
 def key(s):
     """Ids and addresses: kept exactly, only whitespace removed, so they always match."""
     return "".join((s or "").split())
@@ -109,7 +119,14 @@ def main():
     lg.add_argument("--type", choices=TYPES)
     lg.add_argument("--status", choices=STATUS)
     lg.add_argument("--auto", action="store_true", help="an answer sent with no person")
+    lg.add_argument("--sent", action="store_true", help="a message just went out with no person")
+    lg.add_argument("--action", help='money or account change made, such as "refund 29"')
+    sub.add_parser("open")
+    sub.add_parser("limits").add_argument("customer")
     sub.add_parser("seen").add_argument("msg")
+    sk = sub.add_parser("skip")
+    sk.add_argument("msg")
+    sk.add_argument("--why", required=True)
     sub.add_parser("find").add_argument("customer")
     sub.add_parser("show").add_argument("id")
     sub.add_parser("due").add_argument("--date")
@@ -119,7 +136,7 @@ def main():
     rp.add_argument("--date")
     a = p.parse_args()
     try:
-        if a.cmd == "log":
+        if a.cmd in ("log", "skip"):
             with locked(a.file):
                 run(a)
         else:
@@ -176,13 +193,38 @@ def run(a):
             row["auto_count"] = str(int(row["auto_count"] or 0) + 1)
         if row["status"] == "open" and not row["due"]:
             row["due"] = (now.date() + dt.timedelta(days=1)).isoformat()
+        if a.sent:
+            row["sends"] = (row["sends"] + " " + now.isoformat()).strip()
+        if a.action:
+            entry = now.isoformat() + "=" + "_".join(a.action.split())
+            row["actions"] = (row["actions"] + " " + entry).strip()
         row["updated"] = now.isoformat()
         save(a.file, rows)
         print(row["id"])
         if row["status"] == "open" and not row["owner"]:
             print(f'warning: case {row["id"]} is open with no owner, add --owner', file=sys.stderr)
+    elif a.cmd == "open":
+        for r in rows:
+            if r["status"] in ("open", "waiting"):
+                print(line(r) + f' thread {r["thread"] or "-"}')
+    elif a.cmd == "limits":
+        who, today = key(a.customer).lower(), now.date()
+        sends = [when(t) for r in rows if r["customer"].lower() == who for t in r["sends"].split()]
+        acts = [(when(t), v, r["customer"].lower()) for r in rows for t, v in
+                (x.split("=", 1) for x in r["actions"].split())]
+        mine = [f"{t.date()} {v}" for t, v, c in acts if c == who and now - t <= dt.timedelta(days=30)]
+        print(f"messages today: {sum(1 for t in sends if t.date() == today)}")
+        print(f"actions in 30 days: {', '.join(mine) or 'none'}")
+        print(f"refunds today, all customers: {sum(1 for t, v, c in acts if t.date() == today and v.startswith('refund'))}")
+    elif a.cmd == "skip":
+        with open(skipped(a.file), "a", encoding="utf-8") as f:
+            f.write(f"{key(a.msg)}\t{now.isoformat()}\t{clean(a.why)}\n")
     elif a.cmd == "seen":
-        sys.exit(0 if any(key(a.msg) in r["msgs"].split() for r in rows) else 1)
+        done = any(key(a.msg) in r["msgs"].split() for r in rows)
+        if not done and os.path.exists(skipped(a.file)):
+            with open(skipped(a.file), encoding="utf-8") as f:
+                done = any(x.split("\t")[0] == key(a.msg) for x in f)
+        sys.exit(0 if done else 1)
     elif a.cmd == "find":
         for r in rows:
             if r["customer"].lower() == key(a.customer).lower():

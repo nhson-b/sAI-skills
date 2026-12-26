@@ -72,6 +72,23 @@ class Cases(unittest.TestCase):
         self.assertIn("answered with no person: 0", self.run_("report").stdout)
         self.assertIn("1 open", self.run_("due", "--date", "2999-01-01").stdout)
 
+    def test_open_list_and_limits(self):
+        self.new("t1", "a@x.com", "s", "--sent", "--action", "refund 29")
+        self.new("t2", "a@x.com", "s", "--sent")
+        self.new("t3", "b@x.com", "s", "--status", "solved")
+        opened = self.run_("open").stdout
+        self.assertIn("thread t1", opened)
+        self.assertNotIn("thread t3", opened)
+        out = self.run_("limits", "A@x.com").stdout
+        self.assertIn("messages today: 2", out)
+        self.assertIn("refund_29", out)
+        self.assertIn("refunds today, all customers: 1", out)
+
+    def test_skipped_mail_is_not_picked_up_again(self):
+        self.assertEqual(self.run_("seen", "spam1").returncode, 1)
+        self.run_("skip", "spam1", "--why", "phishing")
+        self.assertEqual(self.run_("seen", "spam1").returncode, 0)
+
     def test_report_times(self):
         start = dt.datetime.now(dt.timezone.utc) - dt.timedelta(hours=5)
         self.new("t", "a@x.com", "s", "--received", start.isoformat(),

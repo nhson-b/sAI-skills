@@ -11,6 +11,7 @@ close_days: 7
 - sells:
 - channels: (mailbox, forms, chat, social, phone)
 - hours and time_zone:
+- country (for emergency numbers):
 - reply_name, tone, sign-off:
 
 ## People
