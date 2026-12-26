@@ -17,6 +17,7 @@ LinkedIn emails the account owner about accepts and messages. That is the only w
    - A bare `sent` under a follow-up list means every item on it.
 6. `list_per_day: 0` (posts only): skip the lists. The day's two lists, once, on the first run at or after 9:00 in the owner's time zone:
    - `li.py import <the email lead list>` if the profile names one, then `li.py profiles` (LinkedIn links from each company's own site).
+   - Research the day's picks before the sheet (`find-leads.md`, "Research the picks").
    - `li.py followups --date <today> --out <temp folder>`, then `li.py sheet --date <today> --out <temp folder>`. The sheet picks `list_per_day` new leads, numbers them, marks them ready and writes `data/linkedin/today.md`.
    - Post to `list_channel`: each `followups-*.md` file first, then each `sheet-*.md` file, one Slack message per file, the text unchanged. Already posted today (look in the channel): don't post again.
    - Fewer leads than `list_per_day`: say how many and why.

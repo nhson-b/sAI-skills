@@ -18,3 +18,12 @@ A lead here is a company with a signal and a buyer to message. No email needed.
    `python .claude/skills/linkedin-skill-pack/scripts/li.py add <file.json>`
 
 Blocked, a captcha or thin results: switch tools (Obscura, default build). Never `--stealth`, never a proxy, never solve a captcha.
+
+## Research the picks
+Do this for the day's list only, not the whole queue. `li.py picks --date <today>` shows who the next sheet takes. For each one with something missing:
+1. `name`, `title`: the founder or owner, from the company's own site, then web search.
+2. `profile_url`: a `linkedin.com/in/` link on their site, else your built-in web search for `"<name>" "<company>" LinkedIn`, saved only when the result shows the same name and company. Never open the profile page.
+3. `role_tasks`: open `signal_url` and note 2 or 3 repeatable tasks in the ad's words, separated by `;`, each under 90 characters (longer ones can't be quoted).
+4. Save all of it in one JSON array with `li.py add <file.json>` (same `company` spelling; it fills only what's empty).
+
+Not found: leave it empty. Never guess. Profile links are often not findable this way: the sheet then links to the company's people page filtered by the name.

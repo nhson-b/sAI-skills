@@ -4,6 +4,7 @@
   python li.py add leads.json          add new companies (keys: company, name, title, profile_url, ...)
   python li.py import other.csv        copy the companies from an email lead list (named or not)
   python li.py profiles                look for profile and company-page links on each new lead's own website
+  python li.py picks                who the next sheet takes, to research first (changes nothing)
   python li.py sheet --out DIR         today's numbered list (list_per_day), link + job + ready first DM
   python li.py followups --out DIR     who gets a DM or follow-up today, with the message
   python li.py sent "1-20,25"          the owner sent connect requests for these numbers on the sheet
@@ -72,6 +73,10 @@ def add(rows, new, today):
             old = seen[key(company)]
             for k in ("website", "name", "title", "role", "role_tasks", "company_linkedin"):
                 old[k] = old[k] or str(lead.get(k, "") or "").strip()
+            # A first task too long to quote in a DM counts as missing.
+            tasks = str(lead.get("role_tasks", "") or "").strip()
+            if tasks and len(old["role_tasks"].split(";")[0]) > 90:
+                old["role_tasks"] = tasks
             if not old["profile_url"] and "linkedin.com/in/" in str(lead.get("profile_url", "")):
                 old["profile_url"] = lead["profile_url"].strip()
             continue
@@ -241,15 +246,20 @@ def sheet(rows, folder, today):
     done = [r for r in rows if r["sheet"].startswith(f"{today.isoformat()}#")]
     if done:
         return sorted(done, key=lambda r: int(r["sheet"].split("#")[1])), False
+    picked = choose(rows, folder, today)
+    for n, r in enumerate(picked, 1):
+        r.update(status="ready", status_date=today.isoformat(), sheet=f"{today.isoformat()}#{n}")
+    return picked, True
+
+
+def choose(rows, folder, today):
+    """Who the next sheet takes. Changes nothing, so the picks can be researched first."""
     fresh = [r for r in rows if r["status"] == "new"]
     fresh.sort(key=lambda r: r["date_found"], reverse=True)
     fresh.sort(key=lambda r: (not r["profile_url"], not r["name"], not r["company_linkedin"], not r["role_tasks"]))
     # Listed a week ago and never sent: back in the queue, after the new ones.
     waiting = [r for r in rows if r["status"] == "ready" and r["status_date"] <= (today - dt.timedelta(7)).isoformat()]
-    picked = (fresh + waiting)[:setting(folder, "list_per_day", 20)]
-    for n, r in enumerate(picked, 1):
-        r.update(status="ready", status_date=today.isoformat(), sheet=f"{today.isoformat()}#{n}")
-    return picked, True
+    return (fresh + waiting)[:setting(folder, "list_per_day", 20)]
 
 
 def chunks(head, blocks, size=4500):
@@ -327,7 +337,7 @@ def due(rows, folder, today):
 
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("cmd", choices=["add", "import", "due", "set", "no-profile", "profiles", "sheet", "followups", "sent"])
+    ap.add_argument("cmd", choices=["add", "import", "due", "set", "no-profile", "profiles", "picks", "sheet", "followups", "sent"])
     ap.add_argument("args", nargs="*")
     ap.add_argument("--dir", default="data/linkedin")
     ap.add_argument("--date", help="today, YYYY-MM-DD, in the owner's time zone")
@@ -351,6 +361,9 @@ def main():
         write(path, rows)
         print(f"Checked {n} websites. New leads with a profile: {sum(r['status'] == 'new' and bool(r['profile_url']) for r in rows)}, "
               f"with a company page: {sum(r['status'] == 'new' and bool(r['company_linkedin']) for r in rows)}.")
+    elif a.cmd == "picks":
+        keys = ("company", "website", "country", "name", "title", "profile_url", "company_linkedin", "role", "signal_url", "role_tasks")
+        print(json.dumps([{k: r[k] for k in keys} for r in choose(rows, folder, today)], indent=1, ensure_ascii=False))
     elif a.cmd == "sheet":
         picked, new = sheet(rows, folder, today)
         messages = sheet_messages(picked, today)
