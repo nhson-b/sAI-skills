@@ -1,11 +1,13 @@
 ---
 name: linkedin-skill-pack
-description: Gets clients through LinkedIn without the busywork. Finds companies with a buying signal through LinkedIn's public job search, keeps a LinkedIn lead list, writes the connection list, first DMs and follow-ups ready to paste, and watches LinkedIn's notification emails for accepts and messages. Use when the user says "LinkedIn leads", "my LinkedIn list", "who do I connect with today", "write the DMs", "LinkedIn follow-ups", "check my LinkedIn messages", or pastes a LinkedIn conversation to answer. On first use it runs setup.
+description: Gets clients through LinkedIn without the busywork. Finds companies with a buying signal through LinkedIn's public job search, keeps a LinkedIn lead list, writes the connection list, first DMs and follow-ups ready to paste, and watches LinkedIn's notification emails for accepts and messages. Use when the user says "LinkedIn leads", "my LinkedIn list", "who do I connect with today", "write the DMs", "LinkedIn follow-ups", "check my LinkedIn messages", or pastes a LinkedIn conversation to answer, or wants LinkedIn posts written and scheduled. On first use it runs setup.
 ---
 
 # LinkedIn skill pack
 
 Claude does the finding, the writing and the tracking. The owner taps Connect and Send.
+
+Two parts, set up from one link: **leads** (lists and messages) and **posts** (`posts/GUIDE.md`). Either works alone.
 
 Every day: a numbered list of `list_per_day` leads (LinkedIn link, the job they're hiring for, a ready first DM) and a list of who to follow up.
 
@@ -28,12 +30,12 @@ LinkedIn's User Agreement bans bots and automated messaging, and accounts get re
 | a pasted conversation | the reply, per `references/messages.md` |
 | "sent 1-20" | `scripts/li.py sent "1-20"` |
 | "done", "dm <name>", "they accepted" | `scripts/li.py set "<name or company>" <status>` |
+| "posts", "write my posts", "schedule posts" | `posts/GUIDE.md` |
 | "pause" | `status: off` in the profile |
-
-Posting is not part of this skill. Use the owner's posting tool.
 
 ## Files
 - `data/linkedin/profile.md`: settings (start: `assets/profile.md`).
+- `data/linkedin/stories.md`: optional client results the owner may share (see the posts guide).
 - `data/linkedin/leads.csv`: one row per company (start: `assets/leads.csv`).
 - Paths to scripts are inside this skill's folder; run them from the project root.
 

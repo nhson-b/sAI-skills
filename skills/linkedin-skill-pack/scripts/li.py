@@ -216,7 +216,9 @@ def sheet(rows, folder, today):
     fresh = [r for r in rows if r["status"] == "new"]
     fresh.sort(key=lambda r: r["date_found"], reverse=True)
     fresh.sort(key=lambda r: (not r["profile_url"], not r["name"], not r["company_linkedin"], not r["role_tasks"]))
-    picked = fresh[:setting(folder, "list_per_day", 100)]
+    # Listed a week ago and never sent: back in the queue, after the new ones.
+    waiting = [r for r in rows if r["status"] == "ready" and r["status_date"] <= (today - dt.timedelta(7)).isoformat()]
+    picked = (fresh + waiting)[:setting(folder, "list_per_day", 20)]
     for n, r in enumerate(picked, 1):
         r.update(status="ready", status_date=today.isoformat(), sheet=f"{today.isoformat()}#{n}")
     return picked, True

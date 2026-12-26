@@ -25,6 +25,14 @@ status: off
 - followup2_days: 7
 - close_days: 14
 
+## Posts
+- posts: off (auto: scheduled with no draft check; review: Buffer drafts; off)
+- buffer_organization: {{Buffer organization id, or empty: posts come to list_channel to paste}}
+- post_times: 16:30, 20:30 (owner's time zone; one time = one post a day)
+- post_kinds: problem, job (one per slot, in order; one slot: take turns)
+- posts_topics: {{the roles and problems the ideal client has}}
+- post_cta: {{the last line, such as "Send me your job ad and I'll send back one free page: you@example.com"}}
+
 ## Voice
 - {{how they write, with one short example}}
 
