@@ -66,10 +66,10 @@ All settings in one short list, marked "found" or "my suggestion". Ask only what
    Save `data/linkedin/profile.md` (`status: on`, `list_channel` set) and `data/linkedin/leads.csv`. An email lead list exists: `li.py import <that csv>`.
 2. Missing connector: say exactly where to click, go on with the rest.
 3. Commit and push to the main branch.
-4. Create the task in `references/scheduling.md` without asking again, unless they said "no schedule". List existing tasks first; update one that does the same job, never a second. Save the exact prompts in `data/linkedin/scheduled-tasks.md`.
+4. Create the tasks in `references/scheduling.md` without asking again, unless they said "no schedule". List existing tasks first; update one that does the same job, never a second. Save the exact prompts in `data/linkedin/scheduled-tasks.md`.
    - A task comes back without the repo or the connectors: delete it, create one session on the project's repo (title `<Business> LinkedIn`), check it has the connectors, and bind the task to that session.
 
 ### 6. Check, then finish
-- The task exists once, is on, with the right time, repo and connectors.
+- Each task exists once, is on, with the right time, repo and connectors.
 - Run the check once now and show the result: the list, the follow-ups and the scheduled posts.
 - End with: what's running, what runs next, what still needs them, and "say 'pause' to stop it".
