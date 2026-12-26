@@ -27,7 +27,8 @@ Rounds of up to 5 questions, plain words, each with a suggested answer. Skip wha
 2. What may never be promised?
 3. What's urgent here? How fast should urgent and normal get a reply?
 4. Do you book visits or appointments? From which calendar?
-5. Which systems hold orders, accounts and customer history?
+5. Should AI answer the phone too? (`phone.md`)
+6. Which systems hold orders, accounts and customer history?
 
 **Round 3, the answers**
 For each top question with no written answer: "When someone asks X, what do you say?" Write the card from their words.

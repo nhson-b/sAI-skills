@@ -15,12 +15,13 @@ Claude reads what you already have. If there's little to read, it interviews you
 **Have these ready**
 - A **private** GitHub repo for the project.
 - Gmail connector for the address customers write to.
-- Optional: Google Calendar (bookings), your help desk or shop connector (orders, history), Slack (alerts).
+- Optional: a voice agent service (to answer calls), Google Calendar (bookings), your help desk or shop connector (orders, history), Slack (alerts).
 
 **Good to know**
 - **It sends replies on its own from the start.** It tests itself on your past messages first, and keeps as drafts any question type it got wrong. Check the sent folder in the first week.
 - Say "pause" to stop it, "drafts only" to check everything, "no schedule" to run it by hand.
-- It never refunds, discounts, cancels or deletes. It doesn't answer the phone.
+- It never refunds, discounts, cancels or deletes.
+- Answering the phone needs an AI voice agent service on your own account. It costs money; the pack is free.
 - If another tool or skill already replies from the same mailbox (such as `email-skill-pack`), pick one. Two would answer twice.
 
 ## What runs after setup

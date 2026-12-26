@@ -14,7 +14,9 @@ Not set up yet, or they pasted this skill's link ("set this up"): follow `README
 | Part of the job | What Claude does | Where |
 |---|---|---|
 | Emails, forms, chat and social messages | Answers and sends; what needs a decision goes to a person | `references/handle.md` |
-| Phone calls | Writes the note and follow-up from a recording, transcript or rough notes. It doesn't answer the phone | `references/calls.md` |
+| Answering the phone | An AI voice agent answers from the same cards and passes on the rest (paid service, the owner's account) | `references/phone.md` |
+| After a call | Writes the note and follow-up from a recording, transcript or rough notes | `references/calls.md` |
+| Problems that need investigating | Collects the facts, checks past cases, finds the fix or escalates with a full report | `references/handle.md` |
 | Complaints and difficult customers | Gathers the facts, drafts, hands to a person | `references/handle.md` |
 | Orders, refunds, account changes | Checks, prepares the change; a person approves money | `references/handle.md` |
 | Appointments | Offers free slots, books, confirms, reminds | `references/handle.md` |

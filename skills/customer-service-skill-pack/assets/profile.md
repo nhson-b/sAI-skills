@@ -28,6 +28,7 @@ close_days: 7
 ## Systems
 - orders, accounts, history:
 - calendar and bookable hours:
+- voice agent: (none / service, when it answers)
 
 ## Before
 (filled at setup: date, messages, unanswered, median first reply, hours a week)

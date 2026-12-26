@@ -20,6 +20,13 @@ The acknowledgement: we got it, a person is on it, when they'll hear (the profil
 Urgency: by damage and deadline, not by tone. Unsure: the higher one.
 Same problem from 3 customers in a day: tell a person it may be one bigger fault.
 
+## 2b. Investigate a problem
+Something isn't working and no card solves it:
+1. Ask only for what's missing: what they tried to do, what happened, the exact error or screenshot, when it last worked, steps to repeat it.
+2. Check their record, past cases and cards for the same problem. A known fix: use it.
+3. Still open: hand over with steps, expected, actual, who else is affected, and what is only a guess. Log it with a due date.
+4. Fixed: tell every customer with that problem, and write the card.
+
 ## 3. Reply
 - The answer first. Short. Numbered steps when there are steps. One question at a time.
 - Use the profile's name, tone and sign-off. The customer's language.
