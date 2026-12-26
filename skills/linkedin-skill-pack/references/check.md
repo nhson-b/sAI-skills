@@ -24,4 +24,4 @@ LinkedIn emails the account owner about accepts and messages. That is the only w
    - `posts` not `off`: write and schedule today's posts as `posts/GUIDE.md` says.
 7. An accept or a message found between sheets: post that one DM or draft to `list_channel`.
 8. Commit and push `data/linkedin/`.
-9. Report where the profile says: what needs the owner first, in 1 to 4 lines. The lists themselves go only to `list_channel` (no list channel: the owner's private DM). Nothing new: one line.
+9. Report where the profile says: what needs the owner first, in 1 to 4 lines. The lists themselves go only to `list_channel` (no list channel: the owner's private DM). Nothing new: one line. Today's connects, DMs or follow-ups not marked done yet: say how many are waiting, never "nothing needs you".
