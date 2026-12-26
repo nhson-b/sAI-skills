@@ -4,7 +4,7 @@ Goal: one personalized first email per ready lead, grouped into one campaign per
 
 ## 1. Pick leads
 - Status `new`, score `hot` or `warm`, a `contact_email` with an `email_source`.
-- Run `python .claude/skills/email-skill-pack/outreach/scripts/plan_today.py`. It prints the free slots and the leads to fill them, best first: the decision maker's own email, a named decision maker, nobody named; then office hours in their country, dial level, newest. Draft those.
+- Run `python .claude/skills/email-skill-pack/outreach/scripts/plan_today.py`. It prints the free slots and the leads to fill them, best first: the decision maker's own email, a named decision maker, nobody named; then office hours in their country, dial level, newest. Leads whose job ad or signal is over 30 days old are skipped. Draft those.
 - No email: not a lead (`find-leads.md`). Set `not_a_fit` and note why.
 - Skip consent-only leads (`sending-rules.md`, Countries).
 - Check the inbox belongs to an office in `send_countries` (contact page), above all for big or foreign companies. It doesn't: `status` = `hold`, note why, take the next lead.

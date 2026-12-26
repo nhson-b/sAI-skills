@@ -8,7 +8,7 @@ Reads sending.md (status, warmup_start, ramp, send_countries, max_step), profile
 (dial_level) and leads.csv. Changes nothing. The ramp caps first emails only:
 follow-ups are limited per company (max_step), not per day. Pick order for new leads: the
 decision maker's own email, then a named decision maker behind another inbox, then
-nobody named; within each, countries in office hours now, then dial level, then a
+nobody named (leads whose signal is over 30 days old are skipped); within each, countries in office hours now, then dial level, then a
 person's email over a shared inbox, then the newest date_found. Ends with results so far, by email variant.
 """
 
@@ -82,6 +82,18 @@ def waiting(row: dict, today: date) -> bool:
     return bool(m) and today < date.fromisoformat(m.group(1))
 
 
+MAX_AD_AGE = 30  # days: after that "saw you're hiring" is probably wrong
+
+
+def stale(row: dict, today: date) -> bool:
+    """The job ad (or other signal) is too old to write about. No signal date: the day it was found."""
+    try:
+        seen = date.fromisoformat((row.get("signal_date") or row.get("date_found") or "")[:10])
+    except ValueError:
+        return False
+    return (today - seen).days > MAX_AD_AGE
+
+
 def in_office_hours(country: str, utc_hour: int) -> bool:
     offset = UTC_OFFSET.get(country.strip().lower())
     return offset is not None and 8 <= (utc_hour + offset) % 24 < 17
@@ -135,14 +147,15 @@ def main() -> int:
         r for r in rows
         if r["status"] == "new" and r.get("score") in {"hot", "warm"} and r.get("contact_email")
         and r.get("email_source") and r.get("country", "").strip().lower() in countries
-        and not waiting(r, today)
+        and not waiting(r, today) and not stale(r, today)
     ]
     ready.sort(key=lambda r: pick_order(r, dial_level, args.hour))
     no_email = sum(r["status"] == "new" and not r.get("contact_email") for r in rows)
 
     print(f"Follow-ups due {len(due)}: send all, no daily cap")
     print(f"First emails: cap {cap} | sent today {sent_today} | slots left {slots}")
-    print(f"Ready new leads {len(ready)} | need an email address {no_email}")
+    old = sum(r["status"] == "new" and stale(r, today) for r in rows)
+    print(f"Ready new leads {len(ready)} | need an email address {no_email} | skipped, signal over {MAX_AD_AGE} days {old}")
     for r in ready[:slots]:
         kind = ("person", "shared inbox", "hiring inbox")[email_rank(r["contact_email"])]
         tasks = "" if r.get("role_tasks") else " | no role_tasks: read signal_url first"

@@ -28,7 +28,7 @@ from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
 FIELDS = ["date_found", "company", "website", "country", "name", "title", "profile_url", "company_linkedin",
-          "signal", "signal_url", "role_tasks", "status", "status_date", "notes", "role", "checked", "sheet"]
+          "signal", "signal_url", "role_tasks", "status", "status_date", "notes", "role", "checked", "sheet", "signal_date"]
 STATUSES = ["new", "ready", "invited", "connected", "dm1", "fu1", "fu2", "replied", "booked", "lost", "do_not_contact"]
 
 
@@ -116,6 +116,7 @@ def sync_email_list(rows, path, today):
         if new and row["status"] not in (new, "do_not_contact"):
             row.update(status=new, status_date=today, notes=f"{row['notes']}; email: {status}".strip("; "))
             stopped += 1
+        row["signal_date"] = row["signal_date"] or r.get("signal_date") or ""
         if r.get("last_contacted") and "emailed" not in row["notes"]:
             row["notes"] = f"{row['notes']}; emailed".strip("; ")
     return stopped
@@ -127,7 +128,7 @@ def from_email_list(path):
             name = (r.get("contact_name") or "").split(";")[0].strip()
             if r.get("status") in STOP:
                 continue
-            yield {**{k: r.get(k, "") for k in ("company", "website", "country", "signal", "signal_url", "role_tasks", "role")},
+            yield {**{k: r.get(k, "") for k in ("company", "website", "country", "signal", "signal_url", "signal_date", "role_tasks", "role")},
                    "name": name, "title": r.get("contact_title", ""), "profile_url": r.get("contact_linkedin", ""),
                    "notes": "emailed" if r.get("last_contacted") else ""}
 
@@ -285,6 +286,15 @@ def sheet(rows, folder, today):
     return picked, True
 
 
+def stale(row, today):
+    """A job ad over 30 days old is probably filled. No ad date: the day it was found."""
+    try:
+        seen = dt.date.fromisoformat((row["signal_date"] or row["date_found"])[:10])
+    except ValueError:
+        return False
+    return (today - seen).days > 30
+
+
 def choose(rows, folder, today):
     """Who the next sheet takes. Changes nothing, so the picks can be researched first."""
     fresh = [r for r in rows if r["status"] == "new"]
@@ -295,7 +305,7 @@ def choose(rows, folder, today):
     fresh.sort(key=lambda r: not any(w in f"{r['role']} {r['signal']}".lower() for w in top))
     # Listed a week ago and never sent: back in the queue, after the new ones.
     waiting = [r for r in rows if r["status"] == "ready" and r["status_date"] <= (today - dt.timedelta(7)).isoformat()]
-    return (fresh + waiting)[:setting(folder, "list_per_day", 20)]
+    return [r for r in fresh + waiting if not stale(r, today)][:setting(folder, "list_per_day", 20)]
 
 
 def chunks(head, blocks, size=4500):
