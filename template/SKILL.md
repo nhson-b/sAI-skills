@@ -17,7 +17,7 @@ Not set up yet, or they pasted this skill's link ("set this up"): follow `README
 - Ask only for what's missing.
 
 ## Web (only if the skill searches or opens web pages)
-- Use whichever web tool fits. Blocked, a captcha or thin results: switch to Obscura, `python scripts/web_search.py "<query>"` (copy it from `skills/email-outreach-skill-pack/outreach/scripts/`) and `obscura fetch <url> --dump text`.
+- Use whichever web tool fits. Blocked, a captcha or thin results: switch to Obscura, `python scripts/web_search.py "<query>"` (copy it from `skills/email-outreach-specialist-skill-pack/outreach/scripts/`) and `obscura fetch <url> --dump text`.
 - Obscura is blocked too: use another source. Never solve a captcha, never `--stealth` or a proxy.
 - Delete this section if the skill doesn't use the web.
 
