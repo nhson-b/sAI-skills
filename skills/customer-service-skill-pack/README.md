@@ -23,7 +23,7 @@ Claude reads what you already have. If there's little to read, it interviews you
 - Say "pause" to stop it, "drafts only" to check everything, "no schedule" to run it by hand.
 - It refunds, cancels or compensates only inside limits you set. Set none, and a person approves each one. It never deletes.
 - Answering the phone needs an AI voice agent service on your own account. It costs money; the pack is free.
-- If another tool or skill already replies from the same mailbox (such as `email-outreach-specialist-skill-pack`), pick one. Two would answer twice.
+- If another tool or skill already replies from the same mailbox (such as `email-outreach-skill-pack`), pick one. Two would answer twice.
 
 ## What runs after setup
 
