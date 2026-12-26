@@ -1,6 +1,6 @@
 # Find leads
 
-A lead here is a company with a signal and a named buyer to message. No email needed.
+A lead here is a company with a signal and a buyer to message. No email needed.
 
 1. Count today's adds (`date_found` = today). At `leads_per_day`: stop.
 2. LinkedIn's public job search, the only job source:
@@ -12,7 +12,7 @@ A lead here is a company with a signal and a named buyer to message. No email ne
    - a `linkedin.com/in/` link on the company's own team, about or footer (most reliable);
    - a web search: `"<name>" "<company>" LinkedIn`, saved only when the result shows the same name and company.
    - Never open the profile page. Not found (common): keep the lead, leave `profile_url` empty, the list links to a people search.
-6. No buyer named: skip the company.
+6. No buyer named: keep the company with `name` empty. The sheet links to its people page for the owner to pick the founder.
 7. While the ad is open, note 2 or 3 repeatable tasks from it in `role_tasks`.
 8. Save: a JSON array with `company, website, country, name, title, profile_url, company_linkedin, signal, signal_url, role_tasks`, then
    `python .claude/skills/linkedin-skill-pack/scripts/li.py add <file.json>`

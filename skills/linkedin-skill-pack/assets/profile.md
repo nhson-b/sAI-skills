@@ -19,7 +19,8 @@ status: off
 
 ## Limits
 - leads_per_day: 20
-- connects_per_day: 10
+- list_per_day: 20 (leads on the daily sheet)
+- list_channel: {{Slack channel id for the lists, or empty for the private DM}}
 - followup1_days: 4
 - followup2_days: 7
 - close_days: 14

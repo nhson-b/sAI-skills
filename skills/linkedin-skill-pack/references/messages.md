@@ -3,8 +3,12 @@
 `python .claude/skills/linkedin-skill-pack/scripts/li.py due --date <today>` says what's due.
 
 ## Connect
+- `li.py sheet` makes the day's list: name, link, the job they're hiring for, a ready first DM.
 - No note. It reads less like a pitch and free accounts have few notes.
-- After listing them: `li.py set "<company>" ready`. The owner says "sent": `invited`.
+- The owner says `sent 1-20`: `li.py sent "1-20"`.
+- LinkedIn limits connection requests (about 100 a week on a normal account). A list longer than that is for choosing from: say so once.
+
+`li.py` writes the standard DMs and follow-ups from the job ad's tasks. Write by hand, under the same rules, for replies and anything it can't know.
 
 ## First DM (status `connected`)
 Under 60 words. Three short parts:

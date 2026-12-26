@@ -1,6 +1,6 @@
 # linkedin-skill-pack
 
-Stop hunting for people and writing DMs: every day you get who to connect with, what to send and who answered. You tap Connect and Send.
+Stop hunting for people and writing DMs: every day you get who to connect with, what to send, who to follow up and who answered. You tap Connect and Send.
 
 ## Set it up
 
@@ -15,7 +15,7 @@ Two short messages from you, and Claude does the rest.
 **Have these ready**
 - A **private** GitHub repo for the project.
 - The Gmail that gets LinkedIn's notification emails, connected in Claude (Settings > Connectors). In LinkedIn: keep email notifications on for invitations and messages.
-- Slack connected, if you want the daily sheet there.
+- Slack connected, with a channel for the lists (say `#linkedin-leads`).
 
 **Good to know**
 - It never logs in to LinkedIn and never sends anything there. LinkedIn bans automated messaging, so the two taps stay yours.
@@ -26,8 +26,9 @@ Two short messages from you, and Claude does the rest.
 
 | Task | When | What it does |
 |---|---|---|
-| `<Business> LinkedIn leads` | daily | finds companies with a signal and names the buyer |
-| `<Business> LinkedIn DMs` | hourly, 8:00 to 23:00 | spots accepts and messages, drafts replies, sends you the day's sheet |
+| `<Business> LinkedIn` | hourly, 8:00 to 23:00 | once a day posts your list (LinkedIn link, the job they're hiring for, a ready first DM) and who to follow up; all day spots accepts and messages and records your replies |
+
+You answer in the same Slack channel: `sent 1-20`, `dm Name`, `fu Name`, `replied Name`.
 
 ---
 
@@ -42,7 +43,7 @@ You were given this link, or asked to set this skill up. Do all of it, in this o
 4. Read `SKILL.md`.
 
 ### 2. First message: the basics
-Say in two lines what will run on its own, that they press Connect and Send themselves, and that **their answers are the OK to create the two scheduled tasks**. Then ask only:
+Say in two lines what will run on its own, that they press Connect and Send themselves, and that **their answers are the OK to create the scheduled task**. Then ask only:
 1. Who do you want as clients? (suggest from their website)
 2. Your website and first name. Skip what the project already says.
 
@@ -53,13 +54,13 @@ Read the project, the website and the connected tools. Find which Gmail holds `f
 All settings in one short list, marked "found" or "my suggestion". Ask only what you couldn't find, each with a suggested answer. End with: "Say ok, or tell me what to change."
 
 ### 5. Set it up
-1. Save `data/linkedin/profile.md` (`status: on`) and `data/linkedin/leads.csv`. An email lead list exists: `li.py import <that csv>`.
+1. Save `data/linkedin/profile.md` (`status: on`, `list_channel` set) and `data/linkedin/leads.csv`. An email lead list exists: `li.py import <that csv>`.
 2. Missing connector: say exactly where to click, go on with the rest.
 3. Commit and push to the main branch.
-4. Create the tasks in `references/scheduling.md` without asking again, unless they said "no schedule". List existing tasks first; update one that does the same job, never a second. Save the exact prompts in `data/linkedin/scheduled-tasks.md`.
-   - A task comes back without the repo or the connectors: delete it, create one session on the project's repo (title `<Business> LinkedIn DMs`), check it has the connectors, and bind the task to that session.
+4. Create the task in `references/scheduling.md` without asking again, unless they said "no schedule". List existing tasks first; update one that does the same job, never a second. Save the exact prompts in `data/linkedin/scheduled-tasks.md`.
+   - A task comes back without the repo or the connectors: delete it, create one session on the project's repo (title `<Business> LinkedIn`), check it has the connectors, and bind the task to that session.
 
 ### 6. Check, then finish
-- Each task exists once, is on, with the right time, repo and connectors.
+- The task exists once, is on, with the right time, repo and connectors.
 - Run the check once now and show the result.
 - End with: what's running, what runs next, what still needs them, and "say 'pause' to stop it".

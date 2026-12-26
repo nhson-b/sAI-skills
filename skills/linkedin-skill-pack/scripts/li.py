@@ -2,7 +2,11 @@
 """The LinkedIn lead list (data/linkedin/leads.csv): add leads, say what's due, record what happened.
 
   python li.py add leads.json          add new companies (keys: company, name, title, profile_url, ...)
-  python li.py import other.csv        copy leads with a named person from an email lead list
+  python li.py import other.csv        copy the companies from an email lead list (named or not)
+  python li.py profiles                look for profile and company-page links on each new lead's own website
+  python li.py sheet --out DIR         today's numbered list (list_per_day), link + job + ready first DM
+  python li.py followups --out DIR     who gets a DM or follow-up today, with the message
+  python li.py sent "1-20,25"          the owner sent connect requests for these numbers on the sheet
   python li.py no-profile              rows still missing a profile URL
   python li.py due                     what to do today, inside the daily limits (JSON)
   python li.py set "<company>" <status> [--date YYYY-MM-DD] [--note "..."]
@@ -14,12 +18,15 @@ import argparse
 import csv
 import datetime as dt
 import json
+import re
+import subprocess
 import sys
 import urllib.parse
+from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
 FIELDS = ["date_found", "company", "website", "country", "name", "title", "profile_url", "company_linkedin",
-          "signal", "signal_url", "role_tasks", "status", "status_date", "notes"]
+          "signal", "signal_url", "role_tasks", "status", "status_date", "notes", "role", "checked", "sheet"]
 STATUSES = ["new", "ready", "invited", "connected", "dm1", "fu1", "fu2", "replied", "booked", "lost", "do_not_contact"]
 
 
@@ -54,18 +61,26 @@ def setting(folder, name, default):
 
 
 def add(rows, new, today):
-    seen = {key(r["company"]) for r in rows}
+    seen = {key(r["company"]): r for r in rows}
     added = 0
     for lead in new:
         company = str(lead.get("company", "")).strip()
-        if not company or key(company) in seen:
+        if not company:
             continue
-        seen.add(key(company))
+        if key(company) in seen:
+            # Fill what was missing, never overwrite.
+            old = seen[key(company)]
+            for k in ("website", "name", "title", "role", "role_tasks", "company_linkedin"):
+                old[k] = old[k] or str(lead.get(k, "") or "").strip()
+            if not old["profile_url"] and "linkedin.com/in/" in str(lead.get("profile_url", "")):
+                old["profile_url"] = lead["profile_url"].strip()
+            continue
         row = {k: str(lead.get(k, "") or "").strip() for k in FIELDS}
         row.update(date_found=today, status="new", status_date=today)
         if "linkedin.com/in/" not in row["profile_url"]:
             row["profile_url"] = ""
         rows.append(row)
+        seen[key(company)] = row
         added += 1
     return added
 
@@ -74,17 +89,188 @@ def from_email_list(path):
     with open(path, newline="", encoding="utf-8") as f:
         for r in csv.DictReader(f):
             name = (r.get("contact_name") or "").split(";")[0].strip()
-            if not name or r.get("status") in ("lost", "do_not_contact", "not_a_fit", "interested", "time_asked", "replied", "call_booked"):
+            if r.get("status") in ("lost", "do_not_contact", "not_a_fit", "interested", "time_asked", "replied", "call_booked", "hold"):
                 continue
-            yield {**{k: r.get(k, "") for k in ("company", "website", "country", "signal", "signal_url", "role_tasks")},
+            yield {**{k: r.get(k, "") for k in ("company", "website", "country", "signal", "signal_url", "role_tasks", "role")},
                    "name": name, "title": r.get("contact_title", ""), "profile_url": r.get("contact_linkedin", ""),
                    "notes": "emailed" if r.get("last_contacted") else ""}
 
 
 def link(row):
-    """The profile, or a LinkedIn people search the owner can tap when the profile isn't known."""
-    return row["profile_url"] or ("https://www.linkedin.com/search/results/people/?keywords="
-                                  + urllib.parse.quote(f"{row['name']} {row['company']}"))
+    """The profile; else the company's people page; else a people search. Never a guessed profile."""
+    if row["profile_url"]:
+        return row["profile_url"]
+    if row["company_linkedin"]:
+        who = row["name"] or "founder"
+        return f"{row['company_linkedin'].rstrip('/')}/people/?keywords={urllib.parse.quote(who)}"
+    return ("https://www.linkedin.com/search/results/people/?keywords="
+            + urllib.parse.quote(f"{row['name'] or 'founder'} {row['company']}"))
+
+
+def plain(text):
+    return re.sub(r"[^a-z]", "", text.lower())
+
+
+def fetch(url):
+    p = subprocess.run(["curl", "-sL", "--compressed", "-m", "10", "--connect-timeout", "5", "--max-filesize", "4000000",
+                        "-A", "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 Chrome/130 Safari/537.36", "--", url],
+                       capture_output=True)
+    return p.stdout.decode("utf-8", "replace")
+
+
+def links_on_site(row):
+    """LinkedIn links the company itself publishes on its website. LinkedIn is not opened."""
+    site = row["website"] if "://" in row["website"] else "https://" + row["website"]
+    base = site.rstrip("/")
+    found_in, found_co = set(), set()
+    for path in ("", "/about", "/about-us", "/team", "/our-team", "/contact"):
+        body = fetch(base + path)
+        found_in |= set(re.findall(r"https?://(?:[a-z]{2,3}\.)?linkedin\.com/in/[A-Za-z0-9_%\-]+", body))
+        found_co |= set(re.findall(r"https?://(?:[a-z]{2,3}\.)?linkedin\.com/company/[A-Za-z0-9_%\-.]+", body))
+        if not body and not path:
+            break
+    return found_in, found_co
+
+
+def same_person(url, name):
+    """Surname and first name (or its initial) both in the profile's address."""
+    parts = [plain(x) for x in name.split() if plain(x)]
+    if len(parts) < 2:
+        return False
+    slug = plain(urllib.parse.unquote(url.rsplit("/", 1)[-1]))
+    first, last = parts[0], parts[-1]
+    return last in slug and (first[:3] in slug or slug.startswith(first[0] + last))
+
+
+def profiles(rows, today):
+    todo = [r for r in rows if r["status"] == "new" and not r["checked"] and r["website"] and not r["profile_url"]]
+    with ThreadPoolExecutor(24) as pool:
+        for row, (people, companies) in zip(todo, pool.map(links_on_site, todo)):
+            row["checked"] = today
+            hits = sorted({u.rstrip("/") for u in people if row["name"] and same_person(u, row["name"])})
+            if hits:
+                row["profile_url"] = hits[0]
+            # One company page is theirs. Several are usually clients or partners, unless one carries the name.
+            pages = sorted({u.rstrip("/.") for u in companies})
+            named = [u for u in pages if plain(row["company"])[:8] in plain(u.rsplit("/", 1)[-1])]
+            if not row["company_linkedin"] and (named or len(pages) == 1):
+                row["company_linkedin"] = (named or pages)[0]
+    return len(todo)
+
+
+def mend(text):
+    """UTF-8 once read as Windows text ("â€”") back to what it was."""
+    try:
+        return text.encode("cp1252").decode("utf-8") if "â€" in text or "Ã" in text else text
+    except UnicodeError:
+        return text
+
+
+def role_of(row):
+    role = mend(row["role"] or re.sub(r"^Hiring:?\s*", "", row["signal"]))
+    role = re.sub(r"\s*\(.*?\)", "", role)
+    role = re.split(r"\s*(?:\||:|,| - | – | — )", role)[0].strip()
+    return role if 0 < len(role) <= 60 else "digital"
+
+
+def task_of(row, i):
+    tasks = [t.strip().rstrip(".") for t in row["role_tasks"].split(";") if t.strip()]
+    task = mend(tasks[i]) if i < len(tasks) and len(tasks[i]) <= 90 else ""
+    # Mid-sentence now: lower the first letter, unless the word is a name or an acronym (CRM, HubSpot).
+    return task[0].lower() + task[1:] if task and task.split()[0][1:].islower() else task
+
+
+def first_name(row):
+    return row["name"].split()[0] if row["name"] else ""
+
+
+def first_dm(row):
+    hello = f"Thanks for connecting, {first_name(row)}." if row["name"] else "Thanks for connecting."
+    also = " I also emailed about it." if "emailed" in row["notes"] else ""
+    opening = f"{hello} I saw the {role_of(row)} opening at {row['company']}.{also}"
+    task = task_of(row, 0)
+    middle = (f' The ad mentions "{task}". Part of work like that can often run on its own.' if task
+              else " Part of that job can often run on its own.")
+    return f"{opening}{middle} Want a one-page plan for it, free?"
+
+
+def followup(row, step):
+    hello = f"Hi {first_name(row)}" if row["name"] else "Hi"
+    if step == 2:
+        return f"{hello}, should I leave this with you?"
+    task = task_of(row, 1)
+    idea = f'another one from the {role_of(row)} ad: "{task}".' if task else f"one more thought on the {role_of(row)} role."
+    return f"{hello}, {idea} That could be taken off the new hire's plate too. Worth a look?"
+
+
+def person(row):
+    label = row["name"] or f"{row['company']}: pick the founder"
+    return f"[{label.replace('[', '(').replace(']', ')')}]({link(row)})"
+
+
+def sheet(rows, folder, today):
+    """Pick today's list once, mark it ready and number it."""
+    done = [r for r in rows if r["sheet"].startswith(f"{today.isoformat()}#")]
+    if done:
+        return sorted(done, key=lambda r: int(r["sheet"].split("#")[1])), False
+    fresh = [r for r in rows if r["status"] == "new"]
+    fresh.sort(key=lambda r: r["date_found"], reverse=True)
+    fresh.sort(key=lambda r: (not r["profile_url"], not r["name"], not r["company_linkedin"], not r["role_tasks"]))
+    picked = fresh[:setting(folder, "list_per_day", 100)]
+    for n, r in enumerate(picked, 1):
+        r.update(status="ready", status_date=today.isoformat(), sheet=f"{today.isoformat()}#{n}")
+    return picked, True
+
+
+def chunks(head, blocks, size=4500):
+    out, now = [], head
+    for b in blocks:
+        if len(now) + len(b) + 2 > size:
+            out.append(now)
+            now = b
+        else:
+            now = f"{now}\n\n{b}" if now else b
+    return out + [now]
+
+
+def save_messages(folder_out, prefix, messages):
+    folder_out.mkdir(parents=True, exist_ok=True)
+    for old in folder_out.glob(f"{prefix}-*.md"):
+        old.unlink()
+    for i, m in enumerate(messages, 1):
+        (folder_out / f"{prefix}-{i:02d}.md").write_text(m + "\n", encoding="utf-8")
+
+
+def sheet_messages(picked, today):
+    direct = sum(bool(r["profile_url"]) for r in picked)
+    page = sum(not r["profile_url"] and bool(r["company_linkedin"]) for r in picked)
+    head = (f"**LinkedIn leads, {today:%a %d %b}**: {len(picked)} leads. {direct} open on the profile, {page} on the company's "
+            f"people page, {len(picked) - direct - page} on a search.\nConnect with no note. Paste the DM after they accept. "
+            "Tell me in this channel: `sent 1-20` (connects), `dm Name` (first DM sent), `fu Name` (follow-up sent), `replied Name`.")
+    blocks = [f"**{r['sheet'].split('#')[1]}.** {person(r)} · {r['company']} · hiring: {role_of(r)}\n```\n{first_dm(r)}\n```"
+              for r in picked]
+    return chunks(head, blocks)
+
+
+def followup_messages(rows, folder, today):
+    d = due(rows, folder, today)
+    blocks = []
+    for bucket, label, text in (("open_replies", "Replied, answer them", None), ("dm1", "First DM", first_dm),
+                                ("followup1", "Follow-up 1", lambda r: followup(r, 1)),
+                                ("followup2", "Follow-up 2", lambda r: followup(r, 2))):
+        for r in d[bucket]:
+            body = f"\n```\n{text(r)}\n```" if text else ""
+            blocks.append(f"**{label}:** {person(r)} · {r['company']}{body}")
+    head = f"**LinkedIn follow-ups, {today:%a %d %b}**: " + (f"{len(blocks)} to do." if blocks else "nobody due today.")
+    return chunks(head, blocks)
+
+
+def numbers(text):
+    out = set()
+    for part in text.replace(" ", "").split(","):
+        a, _, b = part.partition("-")
+        out |= set(range(int(a), int(b or a) + 1))
+    return out
 
 
 def due(rows, folder, today):
@@ -98,12 +284,7 @@ def due(rows, folder, today):
         out = [{**r, "link": link(r)} for r in rows if r["status"] == status and age(r) >= days]
         return out[:cap] if cap is not None else out
 
-    # Each person is listed once (status ready). Email already sent first, then profile known.
-    fresh = sorted((r for r in rows if r["status"] == "new" and r["name"]),
-                   key=lambda r: ("emailed" not in r["notes"], not r["profile_url"], r["date_found"]))
-    today_list = fresh[:setting(folder, "connects_per_day", 10)]
     return {
-        "connect": [{**r, "link": link(r)} for r in today_list],
         "dm1": pick("connected"),
         "followup1": pick("dm1", setting(folder, "followup1_days", 4)),
         "followup2": pick("fu1", setting(folder, "followup2_days", 7)),
@@ -114,11 +295,13 @@ def due(rows, folder, today):
 
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("cmd", choices=["add", "import", "due", "set", "no-profile"])
+    ap.add_argument("cmd", choices=["add", "import", "due", "set", "no-profile", "profiles", "sheet", "followups", "sent"])
     ap.add_argument("args", nargs="*")
     ap.add_argument("--dir", default="data/linkedin")
     ap.add_argument("--date", help="today, YYYY-MM-DD, in the owner's time zone")
     ap.add_argument("--note")
+    ap.add_argument("--out", help="folder for the Slack messages (sheet, followups)")
+    ap.add_argument("--sheet", help="date of the sheet the numbers are from (default: the newest)")
     a = ap.parse_args()
     folder = Path(a.dir)
     path = folder / "leads.csv"
@@ -130,6 +313,33 @@ def main():
         n = add(rows, new, today.isoformat())
         write(path, rows)
         print(f"Added {n}, {len(rows)} on the list.")
+    elif a.cmd == "profiles":
+        n = profiles(rows, today.isoformat())
+        write(path, rows)
+        print(f"Checked {n} websites. New leads with a profile: {sum(r['status'] == 'new' and bool(r['profile_url']) for r in rows)}, "
+              f"with a company page: {sum(r['status'] == 'new' and bool(r['company_linkedin']) for r in rows)}.")
+    elif a.cmd == "sheet":
+        picked, new = sheet(rows, folder, today)
+        messages = sheet_messages(picked, today)
+        if a.out:
+            save_messages(Path(a.out), "sheet", messages)
+        write(path, rows)
+        (folder / "today.md").write_text("\n\n".join(followup_messages(rows, folder, today) + messages) + "\n", encoding="utf-8")
+        print(f"{'New' if new else 'Already made today:'} {len(picked)} leads, {len(messages)} messages.")
+    elif a.cmd == "followups":
+        messages = followup_messages(rows, folder, today)
+        if a.out:
+            save_messages(Path(a.out), "followups", messages)
+        print("\n\n".join(messages))
+    elif a.cmd == "sent":
+        dates = [r["sheet"].split("#")[0] for r in rows if r["sheet"]]
+        day = a.sheet or (max(dates) if dates else "")
+        wanted = {f"{day}#{n}" for n in numbers(a.args[0])}
+        hits = [r for r in rows if r["sheet"] in wanted and r["status"] in ("new", "ready")]
+        for r in hits:
+            r.update(status="invited", status_date=today.isoformat())
+        write(path, rows)
+        print(f"Marked invited: {len(hits)} (sheet {day})")
     elif a.cmd == "due":
         json.dump(due(rows, folder, today), sys.stdout, indent=1, ensure_ascii=False)
         print()
@@ -140,7 +350,8 @@ def main():
         company, status = a.args
         if status not in STATUSES:
             sys.exit(f"Status must be one of: {', '.join(STATUSES)}")
-        hits = [r for r in rows if key(r["company"]) == key(company)]
+        hits = ([r for r in rows if key(r["company"]) == key(company)]
+                or [r for r in rows if r["name"] and key(r["name"]) == key(company)])
         if not hits:
             sys.exit(f"Not on the list: {company}")
         for r in hits:

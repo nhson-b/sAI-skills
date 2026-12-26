@@ -7,23 +7,27 @@ description: Gets clients through LinkedIn without the busywork. Finds companies
 
 Claude does the finding, the writing and the tracking. The owner taps Connect and Send.
 
+Every day: a numbered list of `list_per_day` leads (LinkedIn link, the job they're hiring for, a ready first DM) and a list of who to follow up.
+
 Not set up yet, or they pasted this skill's link ("set this up"): follow `README.md`, "Setup steps for Claude".
 
 ## Why the owner presses send
 LinkedIn's User Agreement bans bots and automated messaging, and accounts get restricted for it. So:
 - Never log in to LinkedIn, never ask for the password or a cookie, never drive a logged-in browser.
 - Never send a connection request or a message through any tool. Prepare it; the owner sends it.
-- Finding uses only LinkedIn's public, logged-out job search and ordinary web search.
+- Finding uses only LinkedIn's public, logged-out job search, ordinary web search and each company's own website.
 
 ## The parts
 
 | Ask | Do |
 |---|---|
 | "find leads" | `references/find-leads.md` |
-| "who today", "write the DMs", "follow-ups" | `references/messages.md` |
+| "who today", "today's list" | `scripts/li.py sheet`, per `references/check.md` step 6 |
+| "write the DMs", "follow-ups" | `scripts/li.py followups`, `references/messages.md` |
 | "check my messages", a scheduled run | `references/check.md` |
 | a pasted conversation | the reply, per `references/messages.md` |
-| "done", "sent", "they accepted" | `scripts/li.py set "<company>" <status>` |
+| "sent 1-20" | `scripts/li.py sent "1-20"` |
+| "done", "dm <name>", "they accepted" | `scripts/li.py set "<name or company>" <status>` |
 | "pause" | `status: off` in the profile |
 
 Posting is not part of this skill. Use the owner's posting tool.
