@@ -3,7 +3,7 @@ name: customer-service-skill-pack
 description: Runs a business's customer service desk - answers customer emails and messages from its own answer cards, turns call recordings or notes into records and follow-ups, handles complaints, orders, account changes and bookings on its own inside the limits the owner sets, chases other teams, keeps a case log and reports before-and-after numbers every week. Use when the user says "customer service", "customer support", "answer my customers", "check the support inbox", "handle this complaint", "write up this call", "support report", or pastes a customer message to answer. On first use it runs setup and interviews the owner about anything it can't find.
 ---
 
-# Customer service skill pack
+# customer service skill pack
 
 Claude does the reading, answering, noting, chasing and counting, and makes the decisions the owner has set limits for. People keep what is outside them, and everything risky (`references/autonomy.md`).
 

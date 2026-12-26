@@ -3,7 +3,7 @@ name: email-outreach-specialist-skill-pack
 description: Runs a person's or a company's whole email on full autopilot, so they don't have to touch it. Three parts - inbox (team, clients, suppliers, invoices, newsletters, answered in the owner's own cloned style), outreach (finds leads with a hot signal, sends cold emails and follow-ups, books calls) and inbound leads (Gmail, website forms and WhatsApp, answered within the hour, to a booked call or a payment link). Asks the owner only at the moments they chose. Use when the user says "manage my email", "run my inbox", "answer my team's emails", "what needs me in my email", "change my email style", or wants to find leads, build a lead list, write or send cold emails, send follow-ups, check replies, handle inbound leads or inquiries, reply to leads from forms or WhatsApp, qualify leads, send payment links, book calls with leads, check a sending domain (SPF, DKIM, DMARC), or put email or lead generation on autopilot. On first use it runs setup.
 ---
 
-# Email outreach specialist skill pack
+# email outreach specialist skill pack
 
 The owner stops doing email. It runs on autopilot from the first day, sounds like them, and comes to them only for what they said they want to decide.
 
