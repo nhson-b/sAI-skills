@@ -74,7 +74,7 @@ def from_email_list(path):
     with open(path, newline="", encoding="utf-8") as f:
         for r in csv.DictReader(f):
             name = (r.get("contact_name") or "").split(";")[0].strip()
-            if not name or r.get("status") in ("lost", "do_not_contact"):
+            if not name or r.get("status") in ("lost", "do_not_contact", "not_a_fit", "interested", "time_asked", "replied", "call_booked"):
                 continue
             yield {**{k: r.get(k, "") for k in ("company", "website", "country", "signal", "signal_url", "role_tasks")},
                    "name": name, "title": r.get("contact_title", ""), "profile_url": r.get("contact_linkedin", ""),

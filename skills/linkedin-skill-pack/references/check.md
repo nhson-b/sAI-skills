@@ -9,7 +9,7 @@ LinkedIn emails the account owner about accepts and messages. That is the only w
 3. "X accepted your invitation": X on the list with status `new`, `ready` or `invited`: `li.py set "<company>" connected`. Write the first DM.
 4. A message from a person (not LinkedIn's own news, job alerts or digests of trends): find them on the list.
    - Text shown in the email: set `replied` and draft the answer.
-   - Text not shown: say who wrote and ask the owner to paste it.
+   - Text not shown (common): say who wrote, or that someone did, give the thread link from the email, and ask the owner to paste it. Report each such email once.
    - `replied` stops all follow-ups.
 5. Once a day (first run at or after 9:00 in the owner's time zone): the day's sheet from `li.py due`:
    connect list (then `li.py set "<company>" ready` for each, so nobody is listed twice), first DMs, follow-ups, and `close` rows set to `lost`.
