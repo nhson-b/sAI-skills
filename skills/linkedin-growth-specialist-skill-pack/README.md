@@ -1,4 +1,4 @@
-# linkedin-skill-pack
+# linkedin-growth-specialist-skill-pack
 
 Stop hunting for people, writing DMs and thinking up posts: every day you get who to connect with, what to send, who to follow up and who answered, and your posts schedule themselves. You tap Connect and Send.
 
@@ -7,7 +7,7 @@ Stop hunting for people, writing DMs and thinking up posts: every day you get wh
 Open your project in Claude Code (web, desktop or terminal) and paste this:
 
 ```
-Set this up: https://github.com/nhson-b/sAI-skills/tree/main/skills/linkedin-skill-pack
+Set this up: https://github.com/nhson-b/sAI-skills/tree/main/skills/linkedin-growth-specialist-skill-pack
 ```
 
 Two short messages from you, and Claude does the rest. Want one half only? Add "posts only" or "leads only".
@@ -45,7 +45,7 @@ You were given this link, or asked to set this skill up. Do all of it, in this o
 
 ### 1. Install
 1. The project is a private git repo on GitHub. None: create a private one (say `linkedin`) and use it. Public: stop and say why.
-2. `.claude/skills/linkedin-skill-pack/` isn't there: clone `https://github.com/nhson-b/sAI-skills` into a temporary folder, copy `skills/linkedin-skill-pack` to `.claude/skills/linkedin-skill-pack`, remove the temporary folder. It's there: keep it, and keep their files in `data/`.
+2. `.claude/skills/linkedin-growth-specialist-skill-pack/` isn't there: clone `https://github.com/nhson-b/sAI-skills` into a temporary folder, copy `skills/linkedin-growth-specialist-skill-pack` to `.claude/skills/linkedin-growth-specialist-skill-pack`, remove the temporary folder. It's there: keep it, and keep their files in `data/`.
 3. Already set up: don't start over, do only what's missing.
 4. Read `SKILL.md`.
 

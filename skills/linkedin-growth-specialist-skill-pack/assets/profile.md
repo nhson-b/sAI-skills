@@ -1,6 +1,6 @@
 # LinkedIn profile
 
-Settings for `linkedin-skill-pack`. Filled by setup. Every run reads this file.
+Settings for `linkedin-growth-specialist-skill-pack`. Filled by setup. Every run reads this file.
 
 status: off
 

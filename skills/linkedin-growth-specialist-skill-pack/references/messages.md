@@ -1,6 +1,6 @@
 # Connect, first DM, follow-ups, replies
 
-`python .claude/skills/linkedin-skill-pack/scripts/li.py due --date <today>` says what's due.
+`python .claude/skills/linkedin-growth-specialist-skill-pack/scripts/li.py due --date <today>` says what's due.
 
 ## Connect
 - `li.py sheet` makes the day's list: name, link, the job they're hiring for, a ready first DM.

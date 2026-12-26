@@ -1,9 +1,9 @@
 ---
-name: linkedin-skill-pack
+name: linkedin-growth-specialist-skill-pack
 description: Gets clients through LinkedIn without the busywork. Finds companies with a buying signal through LinkedIn's public job search, keeps a LinkedIn lead list, writes the connection list, first DMs and follow-ups ready to paste, and watches LinkedIn's notification emails for accepts and messages. Use when the user says "LinkedIn leads", "my LinkedIn list", "who do I connect with today", "write the DMs", "LinkedIn follow-ups", "check my LinkedIn messages", or pastes a LinkedIn conversation to answer, or wants LinkedIn posts written and scheduled. On first use it runs setup.
 ---
 
-# LinkedIn skill pack
+# LinkedIn growth specialist skill pack
 
 Claude does the finding, the writing and the tracking. The owner taps Connect and Send.
 
