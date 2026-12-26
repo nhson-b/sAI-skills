@@ -57,6 +57,7 @@ All settings in one short list, marked "found" or "my suggestion". Ask only what
 2. Missing connector: say exactly where to click, go on with the rest.
 3. Commit and push to the main branch.
 4. Create the tasks in `references/scheduling.md` without asking again, unless they said "no schedule". List existing tasks first; update one that does the same job, never a second. Save the exact prompts in `data/linkedin/scheduled-tasks.md`.
+   - A task comes back without the repo or the connectors: delete it, create one session on the project's repo (title `<Business> LinkedIn DMs`), check it has the connectors, and bind the task to that session.
 
 ### 6. Check, then finish
 - Each task exists once, is on, with the right time, repo and connectors.
