@@ -1,6 +1,6 @@
 # A run: new messages, then open cases
 
-Stop if `status: off`. Read the profile and the cards first.
+Stop if `status: off`. Read the profile, the cards and `data/support/guide/` first.
 
 ## 1. Collect
 New customer messages since the last run, from the channels in the profile. Skip newsletters, suppliers, team mail and automatic replies. Read the whole thread and `python scripts/cases.py find "<customer email>"`.
@@ -8,7 +8,7 @@ New customer messages since the last run, from the channels in the profile. Skip
 ## 2. Sort each one
 | Type | Examples | Action |
 |---|---|---|
-| `known` | a card covers it, no decision needed | answer and send |
+| `known` | a card or the product guide covers it, no decision needed | answer and send |
 | `lookup` | order status, booking, account detail | check the system, then send; can't check: acknowledge, ask a person |
 | `change` | refund, cancel, discount, account change | send an acknowledgement, prepare the change, a person approves |
 | `complaint` | unhappy, asks for a manager, bad review | send an acknowledgement, facts and draft to a person |
@@ -30,7 +30,8 @@ Something isn't working and no card solves it:
 ## 3. Reply
 - The answer first. Short. Numbered steps when there are steps. One question at a time.
 - Use the profile's name, tone and sign-off. The customer's language.
-- Only facts from the card or their record.
+- Only facts from the card, the product guide or their record.
+- How-to: give the guide's steps with its exact button and menu names, a few at a time, and ask what they see. Not in the guide: don't guess the screen, hand over, and add it to the guide once answered.
 - `mode: send` (default): send as the table says, up to `send_cap` a run. A card marked `auto: no` (it failed the test) is a draft. `mode: draft`: draft everything.
 - Never send to someone who asked to stop, or to an automatic address.
 - Never answer the same message twice.

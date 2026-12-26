@@ -33,6 +33,12 @@ Rounds of up to 5 questions, plain words, each with a suggested answer. Skip wha
 **Round 3, the answers**
 For each top question with no written answer: "When someone asks X, what do you say?" Write the card from their words.
 
+**The product guide** (ask whenever they sell software or anything customers have to learn)
+"Do you have a guide on how to use your product? A manual, help pages, training docs or videos."
+- Yes: save the files or links under `data/support/guide/`. Claude walks customers through it from there.
+- Videos: ask for transcripts.
+- No: ask for screen recordings' transcripts or screenshots of the 5 most common tasks, and write the guide from them. Until then, how-to questions with no card go to a person.
+
 Stop when the top questions have cards. The rest get written as they arrive.
 
 ## The before number

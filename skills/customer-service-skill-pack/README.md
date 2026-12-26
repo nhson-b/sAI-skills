@@ -15,6 +15,7 @@ Claude reads what you already have. If there's little to read, it interviews you
 **Have these ready**
 - A **private** GitHub repo for the project.
 - Gmail connector for the address customers write to.
+- Your product guide, if customers need to learn how to use something (manual, help pages, training videos).
 - Optional: a voice agent service (to answer calls), Google Calendar (bookings), your help desk or shop connector (orders, history), Slack (alerts).
 
 **Good to know**

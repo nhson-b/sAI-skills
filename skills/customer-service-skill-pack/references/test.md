@@ -15,4 +15,5 @@ Run it yourself during setup. No approval needed.
 
 Failed: fix the card or rule and run all again. Still failing: set that card to `auto: no` (drafts only) and go on.
 Passed cards: `auto: yes`.
+How-to answers must match the guide's steps and button names.
 Fewer than 10 past messages: cards written from the owner's own words or their website are `auto: yes`; guessed ones `auto: no`.
