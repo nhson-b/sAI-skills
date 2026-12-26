@@ -15,7 +15,7 @@ Set this up: https://github.com/nhson-b/sAI-skills/tree/main/skills/email-skill-
 
 Two short messages from you. Claude installs it, works out the settings, and creates the scheduled tasks itself. For another skill, swap the name at the end of the link. What to have ready is in each skill's README: [email-skill-pack](skills/email-skill-pack/README.md), [business-audit](skills/business-audit/README.md), [linkedin-skill-pack](skills/linkedin-skill-pack/README.md).
 
-Want the whole system, with your business context and these skills built in? Use [aios-template](https://github.com/nhson-b/aios-template).
+Want the whole system, with your business context, email-skill-pack and business-audit built in? Use [aios-template](https://github.com/nhson-b/aios-template).
 
 **For Claude:** given a link to this repo and asked to set it up, use the skill they name. None named: `email-skill-pack`. Follow "Setup steps for Claude" in its `README.md`.
 
