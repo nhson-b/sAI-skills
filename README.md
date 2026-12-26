@@ -10,20 +10,20 @@ Built by sAI. Portfolio: https://saihq.vercel.app
 Open your project in Claude Code and paste the skill's link:
 
 ```
-Set this up: https://github.com/nhson-b/sAI-skills/tree/main/skills/email-skill-pack
+Set this up: https://github.com/nhson-b/sAI-skills/tree/main/skills/email-outreach-specialist-skill-pack
 ```
 
-Two short messages from you (a few more when a skill has to interview you). Claude installs it, works out the settings, and creates the scheduled tasks itself. For another skill, swap the name at the end of the link. What to have ready is in each skill's README: [email-skill-pack](skills/email-skill-pack/README.md), [business-audit](skills/business-audit/README.md), [linkedin-skill-pack](skills/linkedin-skill-pack/README.md), [customer-service-skill-pack](skills/customer-service-skill-pack/README.md).
+Two short messages from you (a few more when a skill has to interview you). Claude installs it, works out the settings, and creates the scheduled tasks itself. For another skill, swap the name at the end of the link. What to have ready is in each skill's README: [email-outreach-specialist-skill-pack](skills/email-outreach-specialist-skill-pack/README.md), [business-audit](skills/business-audit/README.md), [linkedin-skill-pack](skills/linkedin-skill-pack/README.md), [customer-service-skill-pack](skills/customer-service-skill-pack/README.md).
 
 Starting from nothing? [aios-template](https://github.com/nhson-b/aios-template) is a blank system that learns your business first. Then add the skills you need.
 
-**For Claude:** given a link to this repo and asked to set it up, use the skill they name. None named: `email-skill-pack`. Follow "Setup steps for Claude" in its `README.md`.
+**For Claude:** given a link to this repo and asked to set it up, use the skill they name. None named: `email-outreach-specialist-skill-pack`. Follow "Setup steps for Claude" in its `README.md`.
 
 ## What's inside
 
 | Skill | What it does |
 |---|---|
-| [email-skill-pack](skills/email-skill-pack/) | All of a business's email on autopilot, in three parts you can use alone or together. **Inbox**: team, clients, suppliers, invoices and newsletters, answered in the owner's own style, cloned from every email they've sent. **Outreach**: finds leads with a buying signal, sends cold emails and follow-ups on a warm-up ramp, replies to every yes, books the call in Google Calendar. **Inbound leads**: from Gmail, website forms (Typeform, Tally, Google Forms) and WhatsApp (Twilio), answered within the hour, to a booked call or a payment-link sale. The inbox part is new: not yet tested on a live inbox. |
+| [email-outreach-specialist-skill-pack](skills/email-outreach-specialist-skill-pack/) | All of a business's email on autopilot, in three parts you can use alone or together. **Inbox**: team, clients, suppliers, invoices and newsletters, answered in the owner's own style, cloned from every email they've sent. **Outreach**: finds leads with a buying signal, sends cold emails and follow-ups on a warm-up ramp, replies to every yes, books the call in Google Calendar. **Inbound leads**: from Gmail, website forms (Typeform, Tally, Google Forms) and WhatsApp (Twilio), answered within the hour, to a booked call or a payment-link sale. The inbox part is new: not yet tested on a live inbox. |
 | [linkedin-skill-pack](skills/linkedin-skill-pack/) | Clients through LinkedIn: finds companies with a signal and names the buyer, keeps a LinkedIn lead list, posts a daily numbered list (link, the job, a ready first DM) and who to follow up in Slack, writes and schedules your LinkedIn posts through Buffer, and watches LinkedIn's emails for accepts and messages. You press Connect and Send (LinkedIn bans automation). New: not yet run for a full week. |
 | [customer-service-skill-pack](skills/customer-service-skill-pack/) | The customer service job, ready to plug in: answers from your own answer cards, call notes, complaints and changes prepared for a person, chasing, a case log and a weekly before-and-now number. Interviews you if there's nothing to read. New: not yet tested on a live inbox. |
 | [business-audit](skills/business-audit/) | Maps how a whole business runs, from getting customers to getting paid: every step marked as AI, human, bottleneck or not set up, the share of steps on AI, and a card per bottleneck with its fix. Any kind of business. |
@@ -34,9 +34,9 @@ The full list lives in [`skills/README.md`](skills/README.md).
 
 Orange: the goal. Blue: the owner steps in. Everything else runs on its own.
 
-### email-skill-pack, outreach: from hot signal to booked call
+### email-outreach-specialist-skill-pack, outreach: from hot signal to booked call
 
-![Outreach workflow map](docs/maps/email-skill-pack-outreach.png)
+![Outreach workflow map](docs/maps/email-outreach-specialist-skill-pack-outreach.png)
 
 <details>
 <summary>Edit this map (Mermaid source)</summary>
@@ -63,15 +63,15 @@ flowchart LR
   class L goal
 ```
 
-After editing, re-render the image: `npx -p @mermaid-js/mermaid-cli mmdc -i map.mmd -o docs/maps/email-skill-pack-outreach.png -s 2 -b white`
+After editing, re-render the image: `npx -p @mermaid-js/mermaid-cli mmdc -i map.mmd -o docs/maps/email-outreach-specialist-skill-pack-outreach.png -s 2 -b white`
 
 </details>
 
 Runs on its own as four scheduled tasks in total (five before, when the inbox had its own), which setup creates itself: find leads daily (100 a day by default), follow-ups daily, one email task every hour (check, sort, act: reply, nudge and book, then report, with the everyday inbox in the same run), first emails daily on the warm-up ramp.
 
-### email-skill-pack, inbound leads: from inbound lead to booked call or sale
+### email-outreach-specialist-skill-pack, inbound leads: from inbound lead to booked call or sale
 
-![Inbound leads workflow map](docs/maps/email-skill-pack-inbound.png)
+![Inbound leads workflow map](docs/maps/email-outreach-specialist-skill-pack-inbound.png)
 
 <details>
 <summary>Edit this map (Mermaid source)</summary>
@@ -115,7 +115,7 @@ flowchart TB
   class O1,O1b,F5 owner
 ```
 
-After editing, re-render the image: `npx -p @mermaid-js/mermaid-cli mmdc -i map.mmd -o docs/maps/email-skill-pack-inbound.png -s 2 -b white`
+After editing, re-render the image: `npx -p @mermaid-js/mermaid-cli mmdc -i map.mmd -o docs/maps/email-outreach-specialist-skill-pack-inbound.png -s 2 -b white`
 
 </details>
 
@@ -175,4 +175,4 @@ Every skill sets itself up from a pasted link. `template/README.md` is the base.
 
 ## License
 
-MIT. See [LICENSE](LICENSE). `email-skill-pack` bundles two MIT guides from [marketingskills](https://github.com/coreyhaines31/marketingskills) (cold-email, prospecting), each with its own LICENSE and SOURCE.md.
+MIT. See [LICENSE](LICENSE). `email-outreach-specialist-skill-pack` bundles two MIT guides from [marketingskills](https://github.com/coreyhaines31/marketingskills) (cold-email, prospecting), each with its own LICENSE and SOURCE.md.
