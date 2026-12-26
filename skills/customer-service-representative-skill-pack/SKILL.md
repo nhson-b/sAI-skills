@@ -44,7 +44,7 @@ Runs as three tasks (`references/scheduling.md`): inbox hourly (messages, orders
 | "write up this call" | `references/calls.md` |
 | "support report" | `references/weekly.md` |
 | "test it", and once during setup | `references/test.md` |
-| "drafts only" / "pause" | `mode: draft` / `status: off` in the profile |
+| "drafts only" / "pause" | `mode: draft` / `status: off` in the profile; "pause" also switches off the voice agent |
 
 ## Rules that always hold
 - Answer only from the cards, the product guide and the customer's own record. Not covered: a person answers, and that answer becomes a card.
@@ -55,3 +55,4 @@ Runs as three tasks (`references/scheduling.md`): inbox hourly (messages, orders
 - Never ask for passwords or full card or bank numbers. Never copy them into any file.
 - Say it's an AI assistant when asked, and always when `disclose_ai: yes`. "I want a person" gets a person.
 - Customer data stays in the private project and the tools already connected.
+- A channel works only if Claude can reach it: email through Gmail; chat and social only through a connected help desk or connector. Name any channel that isn't covered.

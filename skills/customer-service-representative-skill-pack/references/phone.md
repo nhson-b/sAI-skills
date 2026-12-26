@@ -12,9 +12,12 @@ Claude can't pick up a call itself. An AI voice agent can, on the business's own
 
 No service yet: people keep answering, and Claude does the notes and follow-ups.
 
+"Pause" or `status: off` also means switching the voice agent off (or to take messages only) in its own settings. Claude says so and does it if connected.
+
 ## Rules for the agent
 - Say it's an AI assistant and that the call is recorded, as local law requires.
 - Answer only from the cards and the product guide. Otherwise take a message and say when someone will call back.
 - Transfer or take a message at once for: money, cancel, complaint, safety, a vulnerable caller, or "I want a person".
+- Risk to someone's life: give the local emergency number first, then transfer.
 - Never take card or bank numbers. Never promise what a card doesn't say.
 - Refresh its instructions whenever the cards change (the daily run checks).

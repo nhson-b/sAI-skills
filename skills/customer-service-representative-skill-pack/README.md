@@ -20,6 +20,7 @@ Claude reads what you already have. If there's little to read, it interviews you
 
 **Good to know**
 - **It sends replies on its own from the start.** It tests itself on your past messages first, and keeps as drafts any question type it got wrong. Check the sent folder in the first week.
+- Live chat and social messages need a help desk or connector Claude can reach. With Gmail only, it covers email and web forms.
 - Say "pause" to stop it, "drafts only" to check everything, "no schedule" to run it by hand.
 - It refunds, cancels or compensates only inside limits you set. Set none, and a person approves each one. It never deletes.
 - Answering the phone needs an AI voice agent service on your own account. It costs money; the pack is free.

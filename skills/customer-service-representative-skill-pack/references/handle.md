@@ -6,9 +6,19 @@ Stop if `status: off`. Read the profile, the cards and `data/support/guide/` fir
 Run everything from the project root. `CASES` means `python .claude/skills/customer-service-representative-skill-pack/scripts/cases.py`.
 One run at a time. Pull first, push after each send, so a second run sees it.
 
-Customer messages from the last 3 days in the channels in the profile, newest last. Skip any where `CASES seen <message id>` succeeds, any a person already answered, and anyone in `data/support/blocked.txt`. Skip newsletters, suppliers, team mail and automatic replies. Read the whole thread and `CASES find "<customer email>"`.
+Customer messages from the last 3 days, or since the date in `data/support/last_run.txt` if that is longer (write today there at the end of a run) in the channels in the profile, newest last. Skip any where `CASES seen <message id>` succeeds, any a person already answered, and anyone in `data/support/blocked.txt`. Skip newsletters, suppliers, team mail and automatic replies. Read the whole thread and `CASES find "<customer email>"`.
 
 Then look at every open and waiting case for what a person did since: a reply, an approval, a note. A reply: log `--replied` and `--answered`, and write the card from it.
+
+## Not every message is a customer
+| What | Do |
+|---|---|
+| Sales pitch, job application, supplier, newsletter, bounce, automatic reply | no reply; pass on only if someone needs it |
+| Looks like phishing or a scam, or asks to open a link or file to see the problem | never click, open or reply; tell the owner |
+| Lawyer, court, regulator, press, police, a threat | send nothing, alert the owner now |
+| A request to see or delete personal data | `sensitive`: acknowledge, alert now with the date received (the law gives a deadline). A person does it |
+
+Reply only to the sender, never to everyone copied. Reply-to differs from the sender, or a near-copy of a known address: treat as a stranger and say so to the owner. Attachments are read, never run.
 
 ## 2. Sort each one
 | Type | Examples | Action |
@@ -19,6 +29,8 @@ Then look at every open and waiting case for what a person did since: a reply, a
 | `complaint` | unhappy, asks for a manager, bad review | a remedy on the owner's list (`autonomy.md`): apologise, give it, confirm. Otherwise acknowledge, facts and draft to a person |
 | `sensitive` | legal, safety, data, fraud, signs of a vulnerable person | alert a person now, send only the acknowledgement |
 | `unknown` | no card | send the acknowledgement, ask a person, write the card from their answer |
+
+Too unclear to sort: ask one short question instead. Still unclear after that: a person.
 
 The acknowledgement: we got it, a person is on it, when they'll hear (the profile's target). Nothing else, and only once per case.
 
@@ -48,7 +60,8 @@ Something isn't working and no card solves it:
 - `mode: send` (default): send as the table says, up to `send_cap` a run. A card marked `auto: no` (it failed the test) is a draft. `mode: draft`: draft everything.
 - Never send to an automatic address. "Stop emailing me": one short confirmation, add the address to `data/support/blocked.txt`, tell the owner.
 - They sent a card or bank number: don't repeat it. Ask them to use the billing page, and tell the owner to delete that message.
-- Never answer the same message twice.
+- Never answer the same message twice: just before sending, open the thread again. Already answered (by a run that stopped before logging, or by a person): log it and skip.
+- No more than 3 automatic messages to one address in a day, across all threads. Then a person.
 - Two questions in one message: answer both, or say which one a person is taking.
 - 3 automatic answers in one thread (`auto_replies` in `CASES find`): the next one goes to a person.
 - Over `send_cap`: the rest wait for the next run. Urgent first.
@@ -62,6 +75,7 @@ Tell the customer it's with a person and by when they'll hear, only with a time 
 Free slots from the calendar and the profile's hours. Offer two, book the one they pick, confirm, remind the day before. Never show what else is in the calendar.
 
 ## 6. Log, then chase
+One run at a time. Push right after each send or action. Push refused: pull, check `CASES seen` again, then push. Conflict in `cases.csv`: keep both sets of rows.
 Log every message right after acting: `CASES log --thread <id> --msg <id> --received <time sent> ...`
 - `--replied` when anything went back. `--answered` only when the real answer did. `--auto` when the answer needed no person.
 - Waiting on the customer: `--status waiting`. Waiting on us: `open`, always with `--owner` and a `--due`.

@@ -17,12 +17,15 @@ A known --thread or --id updates that case; otherwise a new one is added.
 Run it from the project root. File: data/support/cases.csv (--file).
 """
 import argparse
+import contextlib
 import csv
 import datetime as dt
 import os
 import re
 import statistics
 import sys
+import tempfile
+import time
 
 TYPES = ["known", "lookup", "change", "complaint", "sensitive", "unknown"]
 STATUS = ["open", "waiting", "solved", "closed"]
@@ -40,12 +43,42 @@ def load(path):
 
 def save(path, rows):
     os.makedirs(os.path.dirname(path) or ".", exist_ok=True)
-    tmp = path + ".tmp"
-    with open(tmp, "w", newline="", encoding="utf-8") as f:
+    fd, tmp = tempfile.mkstemp(dir=os.path.dirname(path) or ".", suffix=".tmp")
+    with os.fdopen(fd, "w", newline="", encoding="utf-8") as f:
         w = csv.DictWriter(f, FIELDS)
         w.writeheader()
         w.writerows(rows)
     os.replace(tmp, path)
+
+
+@contextlib.contextmanager
+def locked(path):
+    """One writer at a time, so two runs can't drop each other's rows."""
+    os.makedirs(os.path.dirname(path) or ".", exist_ok=True)
+    lock = path + ".lock"
+    for _ in range(600):
+        try:
+            os.close(os.open(lock, os.O_CREAT | os.O_EXCL | os.O_WRONLY))
+            break
+        except FileExistsError:
+            try:
+                if time.time() - os.path.getmtime(lock) > 60:
+                    os.remove(lock)  # left by a run that died
+            except OSError:
+                pass
+            time.sleep(0.1)
+    else:
+        sys.exit("cases.csv is locked, try again")
+    try:
+        yield
+    finally:
+        with contextlib.suppress(OSError):
+            os.remove(lock)
+
+
+def key(s):
+    """Ids and addresses: kept exactly, only whitespace removed, so they always match."""
+    return "".join((s or "").split())
 
 
 def when(s):
@@ -85,6 +118,17 @@ def main():
     rp.add_argument("--days", type=int, default=7)
     rp.add_argument("--date")
     a = p.parse_args()
+    try:
+        if a.cmd == "log":
+            with locked(a.file):
+                run(a)
+        else:
+            run(a)
+    except ValueError as e:
+        sys.exit(f"bad date: {e}")
+
+
+def run(a):
     rows = load(a.file)
     now = dt.datetime.now(dt.timezone.utc).replace(microsecond=0)
 
@@ -93,20 +137,18 @@ def main():
                 f'auto_replies {r["auto_count"] or 0}: {r["summary"]} ({r["customer"]})')
 
     if a.cmd == "log":
-        try:
-            if a.due:
-                dt.date.fromisoformat(a.due)
-            for v in (a.received, a.replied, a.answered):
-                when(v)
-        except ValueError as e:
-            sys.exit(f"bad date: {e}")
+        if a.due:
+            dt.date.fromisoformat(a.due)
+        for v in (a.received, a.replied, a.answered):
+            when(v)
+        a.thread, a.customer, a.msg = key(a.thread), key(a.customer), key(a.msg)
         row = None
         if a.id:
             row = next((r for r in rows if r["id"] == a.id), None)
             if not row:
                 sys.exit(f"no case {a.id}")
         elif a.thread:
-            row = next((r for r in rows if r["thread"] == clean(a.thread)), None)
+            row = next((r for r in rows if r["thread"] == a.thread), None)
         if not row:
             if not (a.customer and a.type and a.summary):
                 sys.exit("a new case needs --customer, --type and --summary")
@@ -119,7 +161,8 @@ def main():
             row["due"] = ""
         for name in TEXT:
             if getattr(a, name):
-                row[name] = clean(getattr(a, name))
+                value = getattr(a, name)
+                row[name] = value if name in ("thread", "customer") else clean(value)
         for name in ("type", "status", "due"):
             if getattr(a, name):
                 row[name] = getattr(a, name)
@@ -139,10 +182,10 @@ def main():
         if row["status"] == "open" and not row["owner"]:
             print(f'warning: case {row["id"]} is open with no owner, add --owner', file=sys.stderr)
     elif a.cmd == "seen":
-        sys.exit(0 if any(a.msg in r["msgs"].split() for r in rows) else 1)
+        sys.exit(0 if any(key(a.msg) in r["msgs"].split() for r in rows) else 1)
     elif a.cmd == "find":
         for r in rows:
-            if r["customer"].lower() == a.customer.lower():
+            if r["customer"].lower() == key(a.customer).lower():
                 print(line(r))
     elif a.cmd == "show":
         for r in rows:

@@ -12,7 +12,10 @@ To do one, all must be true:
 2. The policy clearly allows it, checked against their record, not their message. An outage counts only if the status page or incident log shows it.
 3. The system is connected and the action can be done there. It can't: prepare it for a person.
 4. One per customer per 30 days.
+5. The billing system shows no such refund or change already.
 
-Then do it, confirm to the customer what changed, log it, and tell the owner in the run report.
+Log the case as `open` with "doing: refund 29" first, then do it, so a run that stops half way is seen and checked, never repeated.
+
+Then confirm to the customer what changed, log it, and tell the owner in the run report.
 
 Always a person, whatever the settings: legal, safety, data or security, fraud, a vulnerable person, deleting an account or data, changing login, bank or access details.
