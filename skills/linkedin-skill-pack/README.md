@@ -27,7 +27,8 @@ Nothing is required up front: Claude makes the project and the Slack channel. Th
 
 | Task | When | What it does |
 |---|---|---|
-| `<Business> LinkedIn` | hourly, 8:00 to 23:00 | once a day posts your list (LinkedIn link, the job they're hiring for, a ready first DM) and who to follow up, and schedules your posts; all day spots accepts and messages and records your replies |
+| `<Business> LinkedIn lead list` | daily, 9:16 | posts your list (LinkedIn link, the job they're hiring for, a ready first DM) and who to follow up, and schedules your posts |
+| `<Business> LinkedIn check` | 4 times a day | spots accepts and messages in LinkedIn's emails, reads your replies, drafts answers |
 
 You answer in the same Slack channel: `sent 1-20`, `dm Name`, `fu Name`, `replied Name`.
 
@@ -49,7 +50,7 @@ You were given this link, or asked to set this skill up. Do all of it, in this o
 4. Read `SKILL.md`.
 
 ### 2. First message: the basics
-Say in two lines what will run on its own, that they press Connect and Send themselves, and that **their answers are the OK to create the scheduled task**. Then ask only:
+Say in two lines what will run on its own, that they press Connect and Send themselves, and that **their answers are the OK to create the scheduled tasks**. Then ask only:
 1. Who do you want as clients? (suggest from their website)
 2. Your website and first name. Skip what the project already says.
 Asked for "posts only" or "leads only": set the other part off (`leads_per_day: 0` and `list_per_day: 0`, or `posts: off`).
