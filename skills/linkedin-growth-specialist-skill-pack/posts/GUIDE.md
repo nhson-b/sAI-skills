@@ -35,7 +35,7 @@ No pitch, no link.
 - Only what the offer really does today (`posts_offer`). No "paste this into ChatGPT".
 - Each bottom post has its own hook and wording.
 
-A CTA such as "If this gets 100 likes, I'll pin the link": posts can't pin. The owner adds and pins the link; say so at setup.
+A CTA such as "If this post gets 100 likes, I'll build it for you": once it is built, publish one more post, "The <job> skill is out now: <link>". Never promise to pin or comment: posts can't.
 
 ## Client stories take a bottom slot
 `data/linkedin/stories.md` holds real results, each with `ok_to_share: yes`, before, after and how. A story not posted in the last 30 days takes the next bottom slot: the number before and after, the client as named there, what was slow, how it was done in 2 or 3 steps. Copy numbers exactly, add none.
