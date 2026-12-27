@@ -345,7 +345,8 @@ def sheet_messages(picked, today):
     head = (f"**LinkedIn leads, {today:%a %d %b}**: {len(picked)} leads. {direct} open on the profile, {page} on the company's "
             f"people page, {len(picked) - direct - page} on a search.\nConnect with no note. Paste the DM after they accept. "
             "Tell me in this channel: `sent 1-20` (connects), `dm Name` (first DM sent), `fu Name` (follow-up sent), `replied Name`.")
-    blocks = [f"**{r['sheet'].split('#')[1]}.** {person(r)} · {r['company']} · hiring: {role_of(r)}\n```\n{first_dm(r)}\n```"
+    ad = lambda r: f"[{role_of(r)}]({r['signal_url']})" if r.get("signal_url") else role_of(r)
+    blocks = [f"**{r['sheet'].split('#')[1]}.** {person(r)} · {r['company']} · hiring: {ad(r)}\n```\n{first_dm(r)}\n```"
               for r in picked]
     return chunks(head, blocks)
 
