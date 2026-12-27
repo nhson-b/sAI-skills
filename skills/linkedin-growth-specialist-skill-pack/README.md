@@ -35,7 +35,7 @@ You answer in the same Slack channel: `sent 1-20`, `dm Name`, `fu Name`, `replie
 ---
 
 ## The posts
-Two a day by default, about one job your buyers hire for: 50% to reach people who don't follow you, 30% to win the ones interested, 20% to sell to the ones ready. Real client results take a selling slot when you have them. Rules: [posts/GUIDE.md](posts/GUIDE.md).
+Two a day by default, each about a different job your buyers hire for: 50% to reach people who don't follow you, 30% to win the ones interested, 20% to sell to the ones ready. Real client results take a selling slot when you have them. Rules: [posts/GUIDE.md](posts/GUIDE.md).
 
 ---
 

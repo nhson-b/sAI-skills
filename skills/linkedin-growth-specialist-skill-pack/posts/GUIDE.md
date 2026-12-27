@@ -4,8 +4,8 @@ Posts that reach strangers, win their trust and sell, written and scheduled with
 
 Read `data/linkedin/profile.md` first. `posts: off`: do nothing here.
 
-## One job at a time
-Each week is about one job your buyers hire for, one you can take off them (`posts_job`). Change it only when the profile does.
+## A different job each post
+Every post is about one job your buyers hire for (`posts_jobs`): a new job title each time, none repeated within 14 days of posts. Your offer for a job may not be built yet: post anyway to test demand, never say or hint it exists, and make the CTA promise to build it.
 
 ## Three levels
 | Level | For | Share (14 a week) | Goal |
@@ -28,12 +28,12 @@ Alternate:
 No pitch, no link.
 
 ## Bottom (short)
-1. First read one real, live job ad for `posts_job` from the last 30 days on a public page. Blocked: another source; never log in or get around a block.
+1. First read one real, live job ad for this post's job from the last 30 days on a public page. Blocked: another source; never log in or get around a block.
 2. **Hook**, 2 lines at most: plain words that answer what they're hiring for, such as "Hiring for customer support? / AI can do this job now."
 3. **Body:** what AI does for each thing the ad asks, one line each, as information. Never as questions, never quoting or mentioning the ad, never naming a company, shop or industry. Show the flow: what it learns first, what it then does, what comes to the owner.
 4. **CTA:** `post_cta`, the last line.
 - Only what the offer really does today (`posts_offer`). No "paste this into ChatGPT".
-- Each bottom post of the week opens on a different part of the job.
+- Each bottom post has its own hook and wording.
 
 A CTA such as "If this gets 100 likes, I'll pin the link": posts can't pin. The owner adds and pins the link; say so at setup.
 
