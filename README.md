@@ -158,6 +158,8 @@ template/
 
 Every skill sets itself up from a pasted link. `template/README.md` is the base.
 
+The concept: **set and forget.** Set up once, then it runs on scheduled tasks without the owner, never inside a chat. It checks its own triggers and takes the next step itself. The owner is asked only for what a person has to do.
+
 - **One line to start**: "Set this up: <link>". The skill's `README.md` holds the whole setup.
 - **Two messages from the owner, no more** (job skill packs may interview in short rounds when there's no context). First: what they want, and their website. Second: they approve one list of settings that Claude worked out, and answer only what couldn't be found.
 - **Look before asking.** Project files, website, connected tools. A suggested answer for every question, a sensible default for the rest.
