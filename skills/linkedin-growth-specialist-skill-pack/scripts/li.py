@@ -6,6 +6,7 @@
   python li.py profiles                profile links: new leads' websites, then the next sheet's company LinkedIn pages
   python li.py picks                who the next sheet takes, to research first (changes nothing)
   python li.py sheet --out DIR         today's numbered list (list_per_day), link + job + ready first DM
+  python li.py score "<company>" 80     how much of the job they are hiring for AI can do
   python li.py followups --out DIR     who gets a DM or follow-up today, with the message
   python li.py sent "1-20,25"          the owner sent connect requests for these numbers on the sheet
   python li.py no-profile              rows still missing a profile URL
@@ -28,7 +29,7 @@ from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
 FIELDS = ["date_found", "company", "website", "country", "name", "title", "profile_url", "company_linkedin",
-          "signal", "signal_url", "role_tasks", "status", "status_date", "notes", "role", "checked", "sheet", "signal_date"]
+          "signal", "signal_url", "role_tasks", "status", "status_date", "notes", "role", "checked", "sheet", "auto", "signal_date"]
 STATUSES = ["new", "ready", "invited", "connected", "dm1", "fu1", "fu2", "replied", "booked", "lost", "do_not_contact"]
 
 
@@ -312,6 +313,9 @@ def choose(rows, folder, today, need_profile=None):
     # The strongest signal goes first, whatever else is known about it.
     top = words(folder, "first_roles")
     fresh.sort(key=lambda r: not any(w in f"{r['role']} {r['signal']}".lower() for w in top))
+    # At least automatable_min of the list are jobs AI can do 70% or more (scored with `li.py score`).
+    best = [r for r in fresh if int(r["auto"] or 0) >= 70][:setting(folder, "automatable_min", 0)]
+    fresh = best + [r for r in fresh if r not in best]
     # Listed a week ago and never sent: back in the queue, after the new ones.
     waiting = [r for r in rows if r["status"] == "ready" and r["status_date"] <= (today - dt.timedelta(7)).isoformat()]
     if need_profile is None:
@@ -396,7 +400,7 @@ def due(rows, folder, today):
 
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("cmd", choices=["add", "import", "due", "set", "no-profile", "profiles", "picks", "sheet", "followups", "sent"])
+    ap.add_argument("cmd", choices=["add", "import", "due", "set", "no-profile", "profiles", "picks", "sheet", "followups", "sent", "score"])
     ap.add_argument("args", nargs="*")
     ap.add_argument("--dir", default="data/linkedin")
     ap.add_argument("--date", help="today, YYYY-MM-DD, in the owner's time zone")
@@ -453,6 +457,15 @@ def main():
     elif a.cmd == "no-profile":
         print(json.dumps([{"company": r["company"], "name": r["name"]} for r in rows
                           if r["name"] and not r["profile_url"] and r["status"] in ("new", "ready")], ensure_ascii=False))
+    elif a.cmd == "score":
+        company, percent = a.args
+        hits = [r for r in rows if key(r["company"]) == key(company)]
+        if not hits:
+            sys.exit(f"Not on the list: {company}")
+        for r in hits:
+            r["auto"] = str(int(percent))
+        write(path, rows)
+        print(f"{company}: AI can do {int(percent)}%")
     else:
         company, status = a.args
         if status not in STATUSES:
