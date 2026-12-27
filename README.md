@@ -164,6 +164,7 @@ Every skill sets itself up from a pasted link. `template/README.md` is the base.
 - **Scheduled tasks are created automatically.** Say up front that the answers are the OK for it. As few tasks as possible, never two for the same job.
 - **Nothing to edit by hand.** Settings live in the project, never in the skill.
 - **Check before "done"**: tasks are on, one real run worked, and what's left is one line each with where to click.
+- **Job skill packs prove themselves**: record the job's number before starting, report it weekly, and ask (default no) to share before and after with sAI, numbers only.
 - **Always easy to stop**: "pause", "no schedule", and "drafts only" when it sends something.
 
 ## Rules

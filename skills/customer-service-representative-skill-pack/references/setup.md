@@ -44,6 +44,8 @@ For each top question with no written answer: "When someone asks X, what do you 
 
 Stop when the top questions have cards. The rest get written as they arrive.
 
+**Sharing the result** (ask once, default no): "After two weeks, may I send sAI just your before and after numbers, never any customer data?" Save `share_results: yes` or `no` in the profile.
+
 ## The before number
 Do this before anything is sent, from the last 30 days:
 - messages received, and how many never got a reply
