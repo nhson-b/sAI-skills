@@ -237,7 +237,8 @@ def mend(text):
 
 
 def role_of(row):
-    role = mend(row["role"] or re.sub(r"^Hiring:?\s*", "", row["signal"]))
+    # From the signal sentence: "Hiring a Creative Ops Manager in London" is "Creative Ops Manager".
+    role = mend(row["role"] or re.sub(r"\s+in [A-Z].*", "", re.sub(r"^Hiring:?\s*(?:an?\s+)?", "", row["signal"])))
     role = re.sub(r"\s*\(.*?\)", "", role)
     parts = re.split(r"\s*(?:\||:|,| - | – | — )", role)
     # "ACME - Senior Designer" at Acme Ltd: the first part is the company, not the job.
